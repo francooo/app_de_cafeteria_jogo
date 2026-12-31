@@ -1,0 +1,31 @@
+name: Banco
+# A Vercel publica a API sozinha, pela integração com o GitHub. Aqui só entram as tabelas.
+# Migrações devem ser compatíveis com a versão anterior da API, porque as duas coisas correm em paralelo.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: banco-producao
+jobs:
+  migrar:
+    # Só roda com o que passou no CI, e nunca a partir de um PR.
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL_DIRETA: ${{ secrets.DATABASE_URL_DIRETA }}
+    steps:
+      - name: Conferir o segredo
+        run: |
+          if [ -z "$DATABASE_URL_DIRETA" ]; then echo "::error::Cadastre DATABASE_URL_DIRETA nos GitHub Secrets."; exit 1; fi
+      - uses: actions/checkout@v7
+        with: { ref: "${{ github.event.workflow_run.head_sha }}" }
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @bah/api db:migrar

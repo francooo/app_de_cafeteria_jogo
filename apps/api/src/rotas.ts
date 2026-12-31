@@ -1,0 +1,82 @@
+import { createHash, randomBytes } from 'node:crypto';
+import { and, asc, eq, gt } from 'drizzle-orm';
+import { Hono } from 'hono';
+import { createMiddleware } from 'hono/factory';
+import type { Banco } from './db/conexao.js';
+import { cafe, pessoa, sessao } from './db/schema.js';
+import type { ContaGoogle, VerificarGoogle } from './google.js';
+
+const DIAS_DE_SESSAO = 90;
+const hash = (token: string) => createHash('sha256').update(token).digest('hex');
+
+type Pessoa = typeof pessoa.$inferSelect;
+type Variaveis = { Variables: { eu: Pessoa; tokenHash: string } };
+
+const publica = ({ id, email, nome, time, avatar, xp }: Pessoa) =>
+  ({ id, email, nome, time, avatar, xp, cadastroCompleto: nome !== null && time !== null });
+
+async function entrarComGoogle(db: Banco, conta: ContaGoogle): Promise<Pessoa | null> {
+  const [porSub] = await db.select().from(pessoa).where(eq(pessoa.googleSub, conta.sub));
+  if (porSub) return porSub;
+  // Mesmo e-mail, já verificado pelo Google: liga à conta existente, se ela ainda não tiver outra conta Google.
+  const [criada] = await db.insert(pessoa).values({ email: conta.email, googleSub: conta.sub })
+    .onConflictDoNothing().returning();
+  if (criada) return criada;
+  const [existente] = await db.select().from(pessoa).where(eq(pessoa.email, conta.email));
+  if (existente?.googleSub === conta.sub) return existente; // dois toques ao mesmo tempo
+  if (!existente || existente.googleSub) return null; // o e-mail já é de outra conta Google
+  const [ligada] = await db.update(pessoa).set({ googleSub: conta.sub }).where(eq(pessoa.id, existente.id)).returning();
+  return ligada!;
+}
+
+export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle) {
+  const r = new Hono<Variaveis>();
+
+  const logado = createMiddleware<Variaveis>(async (c, next) => {
+    const token = /^Bearer ([\w-]{43})$/.exec(c.req.header('Authorization') ?? '')?.[1];
+    if (!token) return c.json({ erro: 'nao_autenticado' }, 401);
+    const tokenHash = hash(token);
+    const [linha] = await banco().select({ pessoa }).from(sessao)
+      .innerJoin(pessoa, eq(pessoa.id, sessao.pessoaId))
+      .where(and(eq(sessao.tokenHash, tokenHash), gt(sessao.expiraEm, new Date())));
+    if (!linha) return c.json({ erro: 'nao_autenticado' }, 401);
+    c.set('eu', linha.pessoa);
+    c.set('tokenHash', tokenHash);
+    c.header('Cache-Control', 'no-store');
+    await next();
+  });
+
+  r.post('/v1/auth/google', async (c) => {
+    const corpo: unknown = await c.req.json().catch(() => null);
+    const idToken = (corpo as { idToken?: unknown } | null)?.idToken;
+    if (typeof idToken !== 'string' || idToken.length > 4096) return c.json({ erro: 'dados_invalidos' }, 400);
+    const conta = await verificarGoogle(idToken);
+    if (!conta) return c.json({ erro: 'google_recusado' }, 401);
+
+    const eu = await entrarComGoogle(banco(), conta);
+    if (!eu) return c.json({ erro: 'conta_em_conflito' }, 409);
+    const token = randomBytes(32).toString('base64url');
+    const expiraEm = new Date(Date.now() + DIAS_DE_SESSAO * 86_400_000);
+    await banco().insert(sessao).values({ tokenHash: hash(token), pessoaId: eu.id, expiraEm });
+    c.header('Cache-Control', 'no-store');
+    return c.json({ token, expiraEm, pessoa: publica(eu) });
+  });
+
+  r.post('/v1/auth/sair', logado, async (c) => {
+    await banco().delete(sessao).where(eq(sessao.tokenHash, c.get('tokenHash')));
+    return c.body(null, 204);
+  });
+
+  r.get('/v1/eu', logado, (c) => c.json({ pessoa: publica(c.get('eu')) }));
+
+  // Dados abertos e iguais para todos: a Vercel guarda por 5 minutos.
+  r.get('/v1/cafes', async (c) => {
+    const { ativo, ...colunas } = { ativo: cafe.ativo, id: cafe.id, nome: cafe.nome, bairro: cafe.bairro,
+      endereco: cafe.endereco, latitude: cafe.latitude, longitude: cafe.longitude };
+    const cafes = await banco().select(colunas).from(cafe).where(eq(ativo, true)).orderBy(asc(cafe.id));
+    c.header('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+    return c.json({ cafes });
+  });
+
+  return r;
+}
