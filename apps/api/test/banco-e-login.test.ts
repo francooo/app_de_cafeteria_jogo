@@ -112,7 +112,7 @@ test('carga dos cafés: 623, sem duplicar, preservando os desativados', async ()
   const todos = await db.select().from(cafe);
   expect(todos).toHaveLength(623);
   expect(todos.filter((c) => c.endereco === null)).toHaveLength(9);
-  expect(new Set(todos.map((c) => c.bairro)).size).toBe(23);
+  expect(new Set(todos.map((c) => c.bairro)).size).toBe(68);
   const { cafes } = await (await app.request('/v1/cafes')).json();
   expect(cafes).toHaveLength(622);
   expect(Object.keys(cafes[0]).sort()).toEqual(['bairro', 'endereco', 'id', 'latitude', 'longitude', 'nome']);

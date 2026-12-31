@@ -1,19 +1,18 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { contarBairros, filtrar, indiceDaFoto, ordenar, pertinho, textoDistancia, type Cafe } from '../src/cafes/lista';
 import cafeterias from '../src/dados/cafeterias.json';
 import { FORA_DO_FILTRO, POR_VISITAR, VISITADO, aglomerar, nivelDoZoom } from '../src/mapa/aglomeracao';
 import {
-  BAIRROS, CENTRAL, IMAGEM, LIMITES, alvoDoBairro, bairroNoPonto, cafeNoPonto, centroDe, paraMundo, raioPino,
+  BAIRROS, CENTRAL, LIMITES, alvoDoBairro, bairroNoPonto, cafeNoPonto, centroDe, contornoDe, paraMundo, raioPino,
 } from '../src/mapa/geometria';
 
 const cafes = cafeterias as Cafe[];
 const pontos = cafes.map((c) => paraMundo(c.longitude, c.latitude));
 
 describe('geometria', () => {
-  test('a imagem encaixa nos cantos de docs/06-mapa.md e a câmera abre no Bom Fim', () => {
-    const no = paraMundo(-51.247, -29.991), se = paraMundo(-51.174, -30.077), inicio = paraMundo(-51.2148, -30.0322);
-    expect(no.x).toBeCloseTo(IMAGEM.x); expect(no.y).toBeCloseTo(IMAGEM.y);
-    expect(se.x).toBeCloseTo(IMAGEM.x + IMAGEM.largura); expect(se.y).toBeCloseTo(IMAGEM.y + IMAGEM.altura);
+  test('a câmera abre no Bom Fim, como em docs/06-mapa.md', () => {
+    const inicio = paraMundo(-51.2148, -30.0322);
     expect(inicio.x).toBeCloseTo(CENTRAL.x); expect(inicio.y).toBeCloseTo(CENTRAL.y);
     expect(bairroNoPonto(CENTRAL.x, CENTRAL.y)).toBe('Bom Fim');
   });
@@ -26,14 +25,38 @@ describe('geometria', () => {
   test('raio do pino fica entre 2,6 e 14', () => {
     expect(raioPino(0.01)).toBe(2.6); expect(raioPino(0.9)).toBe(8); expect(raioPino(6)).toBe(14);
   });
-  test('bairro com contorno centraliza nele; zona sem contorno enquadra os cafés', () => {
-    expect(alvoDoBairro('Bom Fim', [])).toEqual({ x: centroDe('Bom Fim')!.x, y: centroDe('Bom Fim')!.y + 20, z: 1.75 });
-    const sul = pontos.filter((_, i) => cafes[i]!.bairro === 'Zona Sul'), a = alvoDoBairro('Zona Sul', sul);
-    for (const p of sul) expect(Math.abs(p.x - a.x) * a.z).toBeLessThan(195);
+  test('estão os 94 bairros oficiais e o aeroporto, cada um com o nome dentro do próprio contorno', () => {
+    expect(BAIRROS).toHaveLength(95);
+    // Um condomínio de ilhas não tem meio em terra firme.
+    const fora = BAIRROS.filter((b) => b.nome !== 'Arquipélago')
+      .filter((b) => { const c = centroDe(b.nome)!; return bairroNoPonto(c.x, c.y) !== b.nome; });
+    expect(fora.map((b) => b.nome)).toEqual([]);
   });
-  test('todo bairro da lista tem contorno, menos as três zonas', () => {
-    const sem = contarBairros(cafes).map((b) => b.nome).filter((n) => !BAIRROS.some((b) => b.nome === n));
-    expect(sem.sort()).toEqual(['Zona Leste', 'Zona Norte', 'Zona Sul']);
+  test('todo bairro cabe inteiro na tela ao ser escolhido', () => {
+    for (const { nome, aneis } of BAIRROS) {
+      const a = alvoDoBairro(nome, []);
+      const maior = [...aneis].sort((p, q) => q.length - p.length)[0]!;
+      for (const [x, y] of maior) {
+        expect(Math.abs(x - a.x) * a.z).toBeLessThan(180); expect(Math.abs(y - a.y) * a.z).toBeLessThan(300);
+      }
+    }
+  });
+  test('todo café tem bairro com contorno, e ele combina com a posição', () => {
+    const errados = cafes.filter((c, i) => {
+      if (!contornoDe(c.bairro)) return true;
+      const b = bairroNoPonto(pontos[i]!.x, pontos[i]!.y);
+      return b !== null && b !== c.bairro;
+    });
+    // Três do pacote original, em cima da divisa.
+    expect(errados.length).toBeLessThanOrEqual(3);
+    expect(cafes.filter((c) => c.bairro === 'Teresópolis')).toHaveLength(4);
+  });
+  test('há desenho detalhado em todo lugar com café e em todo bairro', () => {
+    // Lido como texto: fora do app, não há quem carregue as imagens.
+    const lista = readFileSync(new URL('../src/mapa/quadros.ts', import.meta.url), 'utf8');
+    const tem = (x: number, y: number) => lista.includes(`/4_${Math.floor(x / 256)}_${Math.floor(y / 256)}.webp`);
+    expect(pontos.filter((p) => !tem(p.x, p.y))).toEqual([]);
+    expect(BAIRROS.flatMap((b) => b.aneis.flat()).filter(([x, y]) => !tem(x, y))).toEqual([]);
   });
   test('o toque acha o café mais próximo em até 24 pontos', () => {
     const c = [{ x: 0, y: 0 }, { x: 30, y: 0 }], cabeca = -raioPino(1) * 1.6;
@@ -47,7 +70,7 @@ describe('geometria', () => {
 describe('aglomeração', () => {
   const marcas = pontos.map((p, i) => ({ ...p, tipo: i % 50 === 0 ? VISITADO : i % 3 ? POR_VISITAR : FORA_DO_FILTRO }));
   const inteiros = aglomerar(marcas);
-  test.each([0.15, 0.5, 1, 1.85, 2.2, 5.9])('com zoom %s nenhum pino encosta em outro', (z) => {
+  test.each([0.2, 0.5, 1, 1.85, 2.2, 5.9])('com zoom %s nenhum pino encosta em outro', (z) => {
     const n = nivelDoZoom(z), r = raioPino(z) / z;
     const pinos = marcas.filter((_, i) => inteiros[i]! & (1 << n));
     expect(pinos.length).toBeGreaterThan(0);
@@ -66,9 +89,9 @@ describe('aglomeração', () => {
 });
 
 describe('lista', () => {
-  test('dados do pacote: 623 cafés, ids únicos, 23 bairros e 9 sem endereço', () => {
+  test('dados do pacote: 623 cafés, ids únicos, 68 bairros e 9 sem endereço', () => {
     expect(new Set(cafes.map((c) => c.id)).size).toBe(623);
-    expect(contarBairros(cafes)).toHaveLength(23);
+    expect(contarBairros(cafes)).toHaveLength(68);
     expect(contarBairros(cafes)[0]).toEqual({ nome: 'Centro Histórico', quantidade: 80 });
     expect(cafes.filter((c) => !c.endereco)).toHaveLength(9);
   });

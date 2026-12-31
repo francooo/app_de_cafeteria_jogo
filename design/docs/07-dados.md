@@ -9,7 +9,7 @@
 ```
 
 - `id` é um código curto vindo da coleta. `endereco` é `null` em 9 cafés.
-- `bairro` traz 20 bairros com contorno e 3 regiões: Zona Norte, Zona Leste e Zona Sul.
+- `bairro` traz 67 dos 94 bairros oficiais e o Aeroporto. O pacote original trazia 20 bairros e 3 regiões; `scripts/mapa/preparar.mjs` trocou as regiões pelo bairro do OpenStreetMap.
 - Não há foto, horário, telefone, avaliação nem cardápio.
 - Não é um censo. Pode haver locais fechados, padarias e lancherias. Nada foi conferido no local.
 - Há nomes repetidos (redes e homônimos): identifique sempre pelo `id`.
