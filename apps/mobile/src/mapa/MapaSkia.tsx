@@ -22,6 +22,7 @@ export type PropsMapa = {
   marcas: Marca[];
   selecionado: number;
   bairro: string | null;
+  lider: string | null;
   posicao: Ponto | null;
   aoTocar: (alvo: { cafe: number } | { bairro: string } | null) => void;
 };
@@ -77,6 +78,8 @@ function criarDesenhos() {
     xicara: Skia.Path.MakeFromSVGString(
       'M-.58 -2.33h.92v.26a.46 .46 0 0 1 -.92 0ZM.4 -2.21h.12a.22 .22 0 0 1 0 .44h-.16v-.14h.14a.08 .08 0 0 0 0 -.16h-.1Z')!,
     raios: Skia.Path.MakeFromSVGString('M22 -64l5 -10M30 -55l10 -7M34 -44l11 -2')!,
+    coroa: Skia.Path.MakeFromSVGString('M-22 -46L-26 -66l13 8 13 -15 13 15 13 -8 -4 20z')!,
+    mostarda: tinta(cores.mostarda),
     borda: tinta(cores.cremeClaro, 1),
     claro: tinta(cores.cremeClaro),
     porTipo: [tinta(cores.pinoVisitado), tinta(cores.pinoVisitar), tinta(cores.foraFiltro)],
@@ -107,16 +110,20 @@ function desenharPino(c: SkCanvas, d: ReturnType<typeof criarDesenhos>, x: numbe
  * O desenho e os contornos seguem a câmera; pinos e nomes são redesenhados por cima a cada quadro, com tamanho
  * constante na tela. Tudo roda fora da thread do React.
  */
-export default function MapaSkia({ camera, marcas, selecionado, bairro, posicao, aoTocar }: PropsMapa) {
+export default function MapaSkia({ camera, marcas, selecionado, bairro, lider, posicao, aoTocar }: PropsMapa) {
+  /** O filtro ganha destaque; sem filtro, é o bairro líder. */
+  const foco = bairro ?? lider;
   const { x, y, lz, largura, altura } = camera;
   const letra = useFont(require('@expo-google-fonts/bricolage-grotesque/700Bold/BricolageGrotesque_700Bold.ttf'), 13);
   const letraPlaca = useFont(require('@expo-google-fonts/bricolage-grotesque/800ExtraBold/BricolageGrotesque_800ExtraBold.ttf'), 20);
 
+  const letraCoroa = useFont(require('@expo-google-fonts/bricolage-grotesque/800ExtraBold/BricolageGrotesque_800ExtraBold.ttf'), 14);
+
   const d = useMemo(criarDesenhos, []);
   const destaque = useMemo(() => {
-    const c = bairro ? contornoDe(bairro) : undefined;
+    const c = foco ? contornoDe(foco) : undefined;
     return c ? caminho(c) : null;
-  }, [bairro]);
+  }, [foco]);
 
   const [vista, setVista] = useState('[]');
   useAnimatedReaction(
@@ -139,15 +146,17 @@ export default function MapaSkia({ camera, marcas, selecionado, bairro, posicao,
 
   // Uma cópia só, enviada quando algo muda, em vez de ir junto a cada quadro.
   const cena = useMemo(() => {
-    const centro = bairro && selecionado < 0 ? centroDe(bairro) : null;
+    const centro = foco && selecionado < 0 ? centroDe(foco) : null;
+    const escondido = centro ? foco : bairro;
     const medir = (nome: string, f: typeof letra) => (f ? f.measureText(nome).width : 0);
     return {
       xs: marcas.map((m) => m.x), ys: marcas.map((m) => m.y), tipos: marcas.map((m) => m.tipo),
       inteiros: aglomerar(marcas), sel: selecionado, eu: posicao,
-      rotulos: ROTULOS.filter((r) => r.nome !== bairro).map((r) => ({ ...r, w: medir(r.nome, letra) })),
-      placa: centro && bairro ? { nome: bairro, ...centro, w: medir(bairro, letraPlaca) } : null,
+      rotulos: ROTULOS.filter((r) => r.nome !== escondido).map((r) => ({ ...r, w: medir(r.nome, letra) })),
+      placa: centro && foco
+        ? { nome: foco, ...centro, w: medir(foco, letraPlaca), coroa: foco === lider ? medir('Bairro líder', letraCoroa) : 0 } : null,
     };
-  }, [marcas, selecionado, bairro, posicao, letra, letraPlaca]);
+  }, [marcas, selecionado, bairro, foco, lider, posicao, letra, letraPlaca, letraCoroa]);
   const dados = useSharedValue(cena);
   useEffect(() => { dados.set(cena); }, [dados, cena]);
 
@@ -207,6 +216,18 @@ export default function MapaSkia({ camera, marcas, selecionado, bairro, posicao,
       }
       if (placa && letraPlaca) {
         const px = placa.x * z + ox, py = placa.y * z + oy - 8, m = placa.w / 2 + 14;
+        if (placa.coroa && letraCoroa) {
+          const faixa = Skia.RRectXY(Skia.XYWHRect(px - 54, py - 48, 108, 24), 12, 12);
+          d.borda.setStrokeWidth(3);
+          c.save();
+          c.translate(px, py);
+          c.drawPath(d.coroa, d.borda);
+          c.drawPath(d.coroa, d.mostarda);
+          c.restore();
+          c.drawRRect(faixa, d.borda);
+          c.drawRRect(faixa, d.mostarda);
+          c.drawText('Bairro líder', px - placa.coroa / 2, py - 31, d.texto, letraCoroa);
+        }
         c.drawRRect(Skia.RRectXY(Skia.XYWHRect(px - m, py - 26, m * 2, 33), 16, 16), d.placa);
         c.drawText(placa.nome, px - placa.w / 2, py - 3, d.texto, letraPlaca);
       }

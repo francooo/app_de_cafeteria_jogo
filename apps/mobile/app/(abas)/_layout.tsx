@@ -16,6 +16,8 @@ export default function Abas() {
     >
       <Tabs.Screen name="mapa" />
       <Tabs.Screen name="cafes" />
+      <Tabs.Screen name="missoes" />
+      <Tabs.Screen name="batalha" />
     </Tabs>
   );
 }

@@ -19,6 +19,7 @@ import { BalaoCafe } from '../../src/mapa/BalaoCafe';
 import { CENTRAL, LIMITES, alvoDoBairro, alvoDoCafe, paraMundo } from '../../src/mapa/geometria';
 import { Mapa } from '../../src/mapa/Mapa';
 import { useCamera } from '../../src/mapa/useCamera';
+import { CartaoMissaoMapa } from '../../src/progresso/CartaoMissaoMapa';
 import { useSessao } from '../../src/sessao/Sessao';
 import { cores } from '../../src/tema/tokens';
 
@@ -70,7 +71,7 @@ export default function TelaMapa() {
 
   return (
     <View style={s.tela}>
-      <Mapa camera={camera} marcas={marcas} selecionado={indice} bairro={bairro} posicao={posicao} aoTocar={aoTocar} />
+      <Mapa camera={camera} marcas={marcas} selecionado={indice} bairro={bairro} lider={lider} posicao={posicao} aoTocar={aoTocar} />
       {cafe && (
         <BalaoCafe
           cafe={cafe} selo={feitoHoje ? 'Feito hoje' : `+${base + bonus} XP`} camera={camera}
@@ -104,7 +105,7 @@ export default function TelaMapa() {
           : null} />
       </View>
 
-      <View style={[s.controles, { bottom: barra + 40 }]} pointerEvents="box-none">
+      <View style={[s.controles, { bottom: barra + 142 }]} pointerEvents="box-none">
         <BotaoRedondo icone="centralizar" rotulo="Centralizar" aoTocar={centralizar} estilo={s.sombraForte} />
         <View style={[s.zoom, s.sombraForte]}>
           <BotaoRedondo icone="mais" rotulo="Aproximar" aoTocar={() => camera.zoomPor(1.6)} />
@@ -113,7 +114,9 @@ export default function TelaMapa() {
         </View>
       </View>
       {/* Crédito obrigatório pela licença dos dados. */}
-      <Text style={[s.credito, { bottom: barra + 10 }]} maxFontSizeMultiplier={1.2}>© OpenStreetMap · Overture Maps</Text>
+      <Text style={[s.credito, { bottom: barra + 106 }]} maxFontSizeMultiplier={1.2}>© OpenStreetMap · Overture Maps</Text>
+
+      <CartaoMissaoMapa estilo={{ bottom: barra + 8 }} aoTocar={() => router.navigate('/missoes')} />
 
       <FolhaBairros aberta={folha} aoFechar={() => setFolha(false)} aoEscolher={(b) => { setBairro(b); setFolha(false); }} />
     </View>

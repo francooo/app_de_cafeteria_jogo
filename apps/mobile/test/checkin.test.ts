@@ -1,5 +1,6 @@
-import { EMBLEMAS, processarCheckin } from '@bah/regras';
+import { EMBLEMAS, MISSOES, processarCheckin } from '@bah/regras';
 import { describe, expect, test } from 'vitest';
+import { DICAS } from '../src/progresso/regras';
 import type { Cafe } from '../src/cafes/lista';
 import {
   VAZIO, avaliar, comVisita, comoGanhou, liderDe, milhar, missaoDaFicha, novaChave, quando, textoDaRecusa, textoLonge, type Progresso,
@@ -64,10 +65,11 @@ test('datas do histórico', () => {
 
 test('todo emblema tem texto e imagem', async () => {
   const { readFileSync } = await import('node:fs');
-  const tela = readFileSync(new URL('../src/checkin/Comemoracao.tsx', import.meta.url), 'utf8');
+  const tela = readFileSync(new URL('../src/progresso/imagens.ts', import.meta.url), 'utf8');
   for (const e of EMBLEMAS) {
     expect(comoGanhou(e.id)).not.toBe('');
-    expect(tela).toContain(`  ${e.id}: require(`);
+    expect(tela.split(`  ${e.id}: require(`)).toHaveLength(MISSOES.some((m) => m.id === e.id) ? 4 : 3); // ganho e fechado
+    expect(DICAS[e.id]).toBeDefined();
   }
 });
 

@@ -15,6 +15,13 @@ const TRACOS = {
   compartilhar: 'M17.500 7.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM6.500 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM17.500 21.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8.700 10.800l6.600-4.400M8.700 13.200l6.600 4.400',
   casa: 'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6',
   mapa: 'M9 4L3 6.500v14L9 18l6 2.500 6-2.500V4l-6 2.500zM9 4v14M15 6.500v14',
+  sino: 'M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21.500h4M12 5V3',
+  ajustes: 'M4 7h9M18 7h2M4 17h2M11 17h9M15.500 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8.500 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
+  editar: 'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM14 6.500l3.500 3.500',
+  pessoa: 'M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM4 21a8 7 0 0 1 16 0z',
+  informacao: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.500M12 7.500v.2',
+  sair: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9.500',
+  bussola: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.500 8.500l-2 5-5 2 2-5z',
   relogio: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',
   semInternet: 'M7 18h10a4 4 0 0 0 .8-7.900A6 6 0 0 0 8.500 7.200M5.600 10.600A3.800 3.800 0 0 0 7 18M4 4l16 16',
   coroa: 'M4 18L3 7l5 4 4-6 4 6 5-4-1 11z',
@@ -89,9 +96,9 @@ export function XicaraCheckin({ cor }: { cor: string }) {
 }
 
 /** design/icones/jogo/certo-redondo.svg. */
-export function Certo() {
+export function Certo({ tamanho = 28 }: { tamanho?: number }) {
   return (
-    <Svg viewBox="0 0 28 28" width={28} height={28}>
+    <Svg viewBox="0 0 28 28" width={tamanho} height={tamanho}>
       <Path d="M14 0a14 14 0 1 0 0 28 14 14 0 0 0 0-28z" fill={cores.chimarrao} />
       <Path d="M8 14.500l4.200 4.200L20.500 10" fill="none" stroke={cores.cremeClaro} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
     </Svg>

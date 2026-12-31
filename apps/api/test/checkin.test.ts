@@ -9,7 +9,7 @@ import type { Banco } from '../src/db/conexao.js';
 import * as schema from '../src/db/schema.js';
 import { criarRotas } from '../src/rotas.js';
 
-const { pessoa, cafe, checkin, missaoPaga, emblemaGanho, pontosSemana } = schema;
+const { pessoa, cafe, checkin, missaoPaga, emblemaGanho, pontosSemana, problemaCafe, sessao } = schema;
 const db = drizzle(new PGlite(), { schema }) as unknown as Banco;
 let agora: Date;
 const app = criarRotas(() => db, async (sub) => ({ sub, email: `${sub}@exemplo.com` }), () => agora);
@@ -54,7 +54,7 @@ test('primeira visita: paga, grava tudo e aparece no progresso', async () => {
   const p = await progresso(t);
   expect(p).toEqual({
     visitas: [{ cafeId: 'a', bairro: 'Bom Fim', ...BASE, dia: '2027-01-13', hora: 12 }],
-    missoesPagas: ['novo:2027-01-13'], emblemas: ['gole'], lider: 'Bom Fim',
+    missoesPagas: ['novo:2027-01-13'], emblemas: ['gole'], ganhosEm: { gole: expect.any(Number) }, lider: 'Bom Fim',
   });
 });
 
@@ -133,4 +133,65 @@ test('mesmo café no mesmo dia é recusado, inclusive depois de apagar o progres
 test('sem login não registra nem mostra progresso', async () => {
   expect((await pedir('x'.repeat(43))).status).toBe(401);
   expect((await app.request('/v1/eu/progresso')).status).toBe(401);
+});
+
+const chamar = (token: string, method: string, caminho: string, corpo?: object) =>
+  app.request(caminho, { method, headers: { Authorization: `Bearer ${token}` }, body: corpo && JSON.stringify(corpo) });
+
+test('batalha: placar em ordem, com desempate, e a semana passada à parte', async () => {
+  await db.insert(pontosSemana).values([
+    { semana: '2027-01-11', bairro: 'Rio Branco', pontos: 50, atingidoEm: new Date('2027-01-12T10:00:00Z') },
+    { semana: '2027-01-11', bairro: 'Cidade Baixa', pontos: 50, atingidoEm: new Date('2027-01-11T10:00:00Z') },
+    { semana: '2027-01-11', bairro: 'Teresópolis', pontos: 900 },
+    { semana: '2027-01-04', bairro: 'Auxiliadora', pontos: 75 },
+  ]);
+  const b = await (await chamar(await entrar(), 'GET', '/v1/batalha')).json();
+  expect(b.semana).toBe('2027-01-11');
+  expect(b.placar).toHaveLength(8); // só os bairros da disputa
+  expect(b.placar.slice(0, 2)).toEqual([{ bairro: 'Cidade Baixa', pontos: 50 }, { bairro: 'Rio Branco', pontos: 50 }]);
+  expect(b.anterior.semana).toBe('2027-01-04');
+  expect(b.anterior.placar[0]).toEqual({ bairro: 'Auxiliadora', pontos: 75 });
+});
+
+test('avatar e avisos mudam; valor inválido é recusado', async () => {
+  const t = await entrar();
+  const r = await chamar(t, 'PATCH', '/v1/eu', { avatar: 'juca', avisaBatalha: false });
+  expect((await r.json()).pessoa).toMatchObject({ avatar: 'juca', avisaBatalha: false, avisaMissoes: true });
+  for (const corpo of [{ avatar: 'teo' }, { avatar: 1 }, { avisaMissoes: 'sim' }, { xp: 999 }]) {
+    expect((await chamar(t, 'PATCH', '/v1/eu', corpo)).status).toBe(400);
+  }
+});
+
+test('apagar progresso zera a pessoa, mantém a trava do dia e os pontos do bairro', async () => {
+  const t = await entrar(), leo = await entrar('leo');
+  await pedir(t);
+  await pedir(leo);
+  const r = await chamar(t, 'DELETE', '/v1/eu/progresso');
+  expect((await r.json()).pessoa).toMatchObject({ xp: 0, cadastroCompleto: false });
+  expect(await progresso(t)).toMatchObject({ visitas: [], missoesPagas: [], emblemas: [], ganhosEm: {}, lider: 'Bom Fim' });
+  expect((await pedir(t)).status).toBe(409);
+  expect((await db.select().from(pontosSemana))[0]!.pontos).toBe(50);
+  expect((await progresso(leo)).visitas).toHaveLength(1); // ninguém mais é afetado
+  // Recomeçar vale de novo como primeira visita.
+  const { resultado } = await (await pedir(t, { cafeId: 'b', ...aMetros(400) })).json();
+  expect(resultado.xpTotal).toBe(resultado.xpGanho);
+  expect(resultado.ganhos.map((g: { tipo: string }) => g.tipo)).toContain('emblema');
+});
+
+test('excluir conta não deixa dado da pessoa, e só dela', async () => {
+  const t = await entrar(), leo = await entrar('leo');
+  await pedir(t);
+  await pedir(leo);
+  await chamar(t, 'POST', '/v1/cafes/a/problemas', { motivo: 'fechou' });
+  expect((await chamar(t, 'DELETE', '/v1/eu')).status).toBe(204);
+  expect((await chamar(t, 'GET', '/v1/eu')).status).toBe(401);
+  expect((await db.select().from(pessoa)).map((p) => p.email)).toEqual(['leo@exemplo.com']);
+  for (const tabela of [sessao, checkin, missaoPaga, emblemaGanho]) expect(await db.select().from(tabela)).toHaveLength(1);
+  expect((await db.select().from(problemaCafe)).map((p) => p.pessoaId)).toEqual([null]);
+});
+
+test('rotas novas exigem login', async () => {
+  for (const [m, c] of [['GET', '/v1/batalha'], ['DELETE', '/v1/eu'], ['DELETE', '/v1/eu/progresso']] as const) {
+    expect((await app.request(c, { method: m })).status).toBe(401);
+  }
 });

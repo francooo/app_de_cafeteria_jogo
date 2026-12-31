@@ -2,7 +2,8 @@ import { createHash, randomBytes } from 'node:crypto';
 import { and, asc, eq, gt, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
-import { lerPedido, progressoDe, registrarCheckin } from './checkin.js';
+import { batalhaDe } from './batalha.js';
+import { apagarProgresso, lerPedido, progressoDe, registrarCheckin } from './checkin.js';
 import type { Banco } from './db/conexao.js';
 import { cafe, pessoa, problemaCafe, sessao } from './db/schema.js';
 import type { ContaGoogle, VerificarGoogle } from './google.js';
@@ -13,14 +14,16 @@ export const TIMES: readonly string[] = [
   'Bom Fim', 'Cidade Baixa', 'Centro Histórico', 'Moinhos de Vento',
   'Auxiliadora', 'Rio Branco', 'Menino Deus', 'São Geraldo',
 ];
+/** Os cinco da tela 41. */
+export const AVATARES: readonly string[] = ['perfil', 'rafa', 'juca', 'marina', 'lia'];
 const MOTIVOS: readonly string[] = problemaCafe.motivo.enumValues;
 const hash = (token: string) => createHash('sha256').update(token).digest('hex');
 
 type Pessoa = typeof pessoa.$inferSelect;
 type Variaveis = { Variables: { eu: Pessoa; tokenHash: string } };
 
-const publica = ({ id, email, nome, time, avatar, xp }: Pessoa) =>
-  ({ id, email, nome, time, avatar, xp, cadastroCompleto: nome !== null && time !== null });
+const publica = ({ id, email, nome, time, avatar, xp, avisaMissoes, avisaBatalha }: Pessoa) =>
+  ({ id, email, nome, time, avatar, xp, avisaMissoes, avisaBatalha, cadastroCompleto: nome !== null && time !== null });
 
 async function entrarComGoogle(db: Banco, conta: ContaGoogle): Promise<Pessoa | null> {
   const [porSub] = await db.select().from(pessoa).where(eq(pessoa.googleSub, conta.sub));
@@ -77,8 +80,8 @@ export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle,
   r.get('/v1/eu', logado, (c) => c.json({ pessoa: publica(c.get('eu')) }));
 
   r.patch('/v1/eu', logado, async (c) => {
-    const corpo = ((await c.req.json().catch(() => null)) ?? {}) as { nome?: unknown; time?: unknown };
-    const mudancas: { nome?: string; time?: string } = {};
+    const corpo = ((await c.req.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+    const mudancas: Partial<Pick<Pessoa, 'nome' | 'time' | 'avatar' | 'avisaMissoes' | 'avisaBatalha'>> = {};
     if (corpo.nome !== undefined) {
       const nome = typeof corpo.nome === 'string' ? corpo.nome.normalize('NFC').trim().replace(/\s+/g, ' ') : '';
       const letras = [...nome].length;
@@ -89,6 +92,16 @@ export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle,
       if (typeof corpo.time !== 'string' || !TIMES.includes(corpo.time)) return c.json({ erro: 'time_invalido' }, 400);
       mudancas.time = corpo.time;
     }
+    if (corpo.avatar !== undefined) {
+      if (typeof corpo.avatar !== 'string' || !AVATARES.includes(corpo.avatar)) return c.json({ erro: 'avatar_invalido' }, 400);
+      mudancas.avatar = corpo.avatar;
+    }
+    for (const chave of ['avisaMissoes', 'avisaBatalha'] as const) {
+      const valor = corpo[chave];
+      if (valor === undefined) continue;
+      if (typeof valor !== 'boolean') return c.json({ erro: 'dados_invalidos' }, 400);
+      mudancas[chave] = valor;
+    }
     if (Object.keys(mudancas).length === 0) return c.json({ erro: 'dados_invalidos' }, 400);
     const [nova] = await banco().update(pessoa).set(mudancas).where(eq(pessoa.id, c.get('eu').id)).returning();
     if (!nova) return c.json({ erro: 'nao_autenticado' }, 401); // conta excluída neste instante
@@ -96,6 +109,21 @@ export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle,
   });
 
   r.get('/v1/eu/progresso', logado, async (c) => c.json(await progressoDe(banco(), c.get('eu').id, agora())));
+
+  // Tela 44.
+  r.delete('/v1/eu/progresso', logado, async (c) => {
+    const nova = await apagarProgresso(banco(), c.get('eu').id, agora());
+    if (!nova) return c.json({ erro: 'nao_autenticado' }, 401);
+    return c.json({ pessoa: publica(nova) });
+  });
+
+  // Tela 45. Leva junto sessões, visitas, missões e emblemas; os avisos sobre cafés ficam, sem o nome da pessoa.
+  r.delete('/v1/eu', logado, async (c) => {
+    await banco().delete(pessoa).where(eq(pessoa.id, c.get('eu').id));
+    return c.body(null, 204);
+  });
+
+  r.get('/v1/batalha', logado, async (c) => c.json(await batalhaDe(banco(), agora())));
 
   r.post('/v1/checkins', logado, async (c) => {
     const pedido = lerPedido(await c.req.json().catch(() => null));
