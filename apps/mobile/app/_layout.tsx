@@ -68,6 +68,13 @@ function Telas({ letrasProntas }: { letrasProntas: boolean }) {
           <Stack.Screen name="visita-enviada" />
           <Stack.Screen name="localizacao" />
           <Stack.Screen name="perfil" />
+          <Stack.Screen name="editar-perfil" />
+          <Stack.Screen name="emblemas" />
+          <Stack.Screen name="passaporte" />
+          <Stack.Screen name="avisos" />
+          <Stack.Screen name="resultado" />
+          <Stack.Screen name="configuracoes" />
+          <Stack.Screen name="excluir-conta" />
         </Stack.Protected>
       </Stack>
     </ProvedorExplorar>

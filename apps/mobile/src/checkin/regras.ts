@@ -6,7 +6,7 @@ export const RAIO_METROS = 100;
 
 export type Confirmado = Extract<Resultado, { ok: true }>;
 export type Progresso = {
-  visitas: Visita[]; missoesPagas: string[]; emblemas: string[]; lider: string | null;
+  visitas: Visita[]; missoesPagas: string[]; emblemas: string[]; ganhosEm: Record<string, number>; lider: string | null;
   /** Quando a API respondeu. O líder guardado só vale na mesma semana. */
   dia: string;
 };
@@ -17,7 +17,7 @@ export type Guardada = {
 };
 export type Leitura = { latitude: number; longitude: number; precisao: number; simulada: boolean };
 
-export const VAZIO: Progresso = { visitas: [], missoesPagas: [], emblemas: [], lider: null, dia: '' };
+export const VAZIO: Progresso = { visitas: [], missoesPagas: [], emblemas: [], ganhosEm: {}, lider: null, dia: '' };
 
 export type Avaliacao = { tipo: 'perto' } | { tipo: 'simulada' } | { tipo: 'imprecisa' } | { tipo: 'longe'; metros: number };
 export function avaliar(l: Leitura, cafe: Lugar): Avaliacao {
@@ -42,11 +42,13 @@ export const textoDaRecusa = (codigo: string) => DEFINITIVAS.get(codigo);
 export function comVisita(p: Progresso, cafe: Lugar, momento: { dia: string; hora: number }, r: Confirmado): Progresso {
   if (p.visitas.some((v) => v.cafeId === cafe.id && v.dia === momento.dia)) return p;
   const { id: cafeId, bairro, latitude, longitude } = cafe;
+  const novos = r.ganhos.flatMap((g) => (g.tipo === 'emblema' ? [g.id] : []));
   return {
     ...p,
     visitas: [...p.visitas, { cafeId, bairro, latitude, longitude, ...momento }],
     missoesPagas: [...p.missoesPagas, ...r.ganhos.flatMap((g) => (g.tipo === 'missao' ? [g.chave] : []))],
-    emblemas: [...p.emblemas, ...r.ganhos.flatMap((g) => (g.tipo === 'emblema' ? [g.id] : []))],
+    emblemas: [...p.emblemas, ...novos],
+    ganhosEm: { ...p.ganhosEm, ...Object.fromEntries(novos.map((id) => [id, Date.now()])) },
   };
 }
 

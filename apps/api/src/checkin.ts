@@ -45,8 +45,8 @@ export async function liderDaSemana(db: Leitor, dia: string): Promise<string | n
 
 const pagasDe = async (db: Leitor, pessoaId: string) =>
   (await db.select().from(missaoPaga).where(eq(missaoPaga.pessoaId, pessoaId))).map((m) => `${m.missao}:${m.periodo}`);
-const emblemasDe = async (db: Leitor, pessoaId: string) =>
-  (await db.select().from(emblemaGanho).where(eq(emblemaGanho.pessoaId, pessoaId)).orderBy(asc(emblemaGanho.criadoEm))).map((e) => e.emblema);
+const emblemasDe = (db: Leitor, pessoaId: string) =>
+  db.select().from(emblemaGanho).where(eq(emblemaGanho.pessoaId, pessoaId)).orderBy(asc(emblemaGanho.criadoEm));
 
 export async function progressoDe(db: Banco, pessoaId: string, agora: Date) {
   const { dia } = momentoLocal(agora);
@@ -55,7 +55,25 @@ export async function progressoDe(db: Banco, pessoaId: string, agora: Date) {
   ]);
   // Só as que ainda valem: o app não precisa do histórico de pagamentos.
   const valendo = new Set(MISSOES.map((m) => chaveMissao(m, dia)));
-  return { visitas, missoesPagas: pagas.filter((p) => valendo.has(p)), emblemas, lider: bairroLider };
+  return {
+    visitas, missoesPagas: pagas.filter((p) => valendo.has(p)), lider: bairroLider,
+    emblemas: emblemas.map((e) => e.emblema),
+    /** Quando cada emblema foi ganho, em milissegundos. */
+    ganhosEm: Object.fromEntries(emblemas.map((e) => [e.emblema, e.criadoEm.getTime()])),
+  };
+}
+
+/** Zera a pessoa. As visitas ficam marcadas, para manter a trava do dia, e os pontos do bairro continuam no placar. */
+export function apagarProgresso(db: Banco, pessoaId: string, agora: Date) {
+  return db.transaction(async (tx) => {
+    // A mesma trava do check-in: um que esteja no meio termina antes.
+    await tx.select({ id: pessoa.id }).from(pessoa).where(eq(pessoa.id, pessoaId)).for('update');
+    await tx.update(checkin).set({ apagadoEm: agora }).where(and(eq(checkin.pessoaId, pessoaId), isNull(checkin.apagadoEm)));
+    await tx.delete(missaoPaga).where(eq(missaoPaga.pessoaId, pessoaId));
+    await tx.delete(emblemaGanho).where(eq(emblemaGanho.pessoaId, pessoaId));
+    const [nova] = await tx.update(pessoa).set({ xp: 0 }).where(eq(pessoa.id, pessoaId)).returning();
+    return nova;
+  });
 }
 
 /** Tudo ou nada, com a linha da pessoa travada: dois toques ao mesmo tempo viram uma visita só. */
@@ -87,7 +105,7 @@ export function registrarCheckin(db: Banco, pessoaId: string, p: PedidoCheckin, 
     const resultado = processarCheckin(
       {
         xp: eu.xp, visitas: await visitasDe(tx, pessoaId),
-        missoesPagas: new Set(await pagasDe(tx, pessoaId)), emblemas: new Set(await emblemasDe(tx, pessoaId)),
+        missoesPagas: new Set(await pagasDe(tx, pessoaId)), emblemas: new Set((await emblemasDe(tx, pessoaId)).map((e) => e.emblema)),
       },
       { cafeId: alvo.id, bairro: alvo.bairro, latitude: alvo.latitude, longitude: alvo.longitude, dia, hora },
       await liderDaSemana(tx, dia),

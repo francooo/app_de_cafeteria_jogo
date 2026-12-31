@@ -1,15 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { momentoLocal } from '@bah/regras';
+import { momentoLocal, semanaDe } from '@bah/regras';
 import { useNetworkState } from 'expo-network';
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import type { Cafe } from '../cafes/lista';
+import { esquecerAvisos } from '../progresso/useAvisos';
+import type { Batalha } from '../progresso/regras';
 import { ErroApi } from '../sessao/api';
 import { useSessao } from '../sessao/Sessao';
 import { VAZIO, comVisita, liderDe, novaChave, textoDaRecusa, type Confirmado, type Guardada, type Leitura, type Progresso } from './regras';
 
 const FILA = 'bah.visitas';
 const PROGRESSO = 'bah.progresso';
+const BATALHA = 'bah.batalha';
 const TENTAR_DE_NOVO = 60_000;
 
 export type Desfecho =
@@ -20,6 +23,12 @@ export type Desfecho =
 type Visitas = {
   progresso: Progresso;
   visitados: ReadonlySet<string>;
+  /** Só a desta semana. Nula até a API responder a primeira vez. */
+  batalha: Batalha | null;
+  /** Busca progresso e batalha. Devolve false se algum não veio. */
+  atualizar: () => Promise<boolean>;
+  apagarProgresso: () => Promise<void>;
+  excluirConta: () => Promise<void>;
   /** Dia de hoje em Porto Alegre. */
   hoje: string;
   lider: string | null;
@@ -50,9 +59,10 @@ const lerJson = async <T,>(chave: string): Promise<T | null> => {
 };
 
 export function ProvedorVisitas({ children }: { children: ReactNode }) {
-  const { eu, enviarCheckin, lerProgresso } = useSessao();
+  const { eu, enviarCheckin, lerProgresso, lerBatalha, apagarProgresso: apagarNaApi, excluirConta: excluirNaApi } = useSessao();
   const pessoaId = eu?.id ?? null;
   const [progresso, setProgresso] = useState(VAZIO);
+  const [batalha, setBatalha] = useState<Batalha | null>(null);
   const [fila, setFila] = useState<readonly Guardada[]>([]);
   const [respostas, setRespostas] = useState<readonly Desfecho[]>([]);
   const [hoje, setHoje] = useState(() => momentoLocal(new Date()).dia);
@@ -88,14 +98,36 @@ export function ProvedorVisitas({ children }: { children: ReactNode }) {
   }, []);
   const atualizar = useCallback(async () => {
     const dono = pessoaAtual.current;
-    if (!dono) return;
+    if (!dono) return false;
     const { dia } = momentoLocal(new Date());
     setHoje(dia);
-    try {
-      const novo = await lerProgresso();
-      mudarProgresso(dono, () => ({ ...novo, dia }));
-    } catch { /* sem resposta: fica com o que tem */ }
-  }, [lerProgresso, mudarProgresso]);
+    // Sem resposta, fica com o que tem.
+    const [novo, placar] = await Promise.allSettled([lerProgresso(), lerBatalha()]);
+    if (novo.status === 'fulfilled') mudarProgresso(dono, () => ({ ...VAZIO, ...novo.value, dia }));
+    if (placar.status === 'fulfilled' && pessoaAtual.current === dono) {
+      setBatalha(placar.value);
+      void AsyncStorage.setItem(BATALHA, JSON.stringify(placar.value)).catch(() => {});
+    }
+    return novo.status === 'fulfilled' && placar.status === 'fulfilled';
+  }, [lerProgresso, lerBatalha, mudarProgresso]);
+
+  const apagarProgresso = useCallback(async () => {
+    const dono = pessoaAtual.current;
+    if (!dono) return;
+    await apagarNaApi();
+    // As visitas que esperavam envio também são progresso.
+    await mudarFila(filaAtual.current.filter((g) => g.pessoaId !== dono)).catch(() => {});
+    setRespostas([]);
+    mudarProgresso(dono, (p) => ({ ...VAZIO, lider: p.lider, dia: p.dia }));
+  }, [apagarNaApi, mudarFila, mudarProgresso]);
+  const excluirConta = useCallback(async () => {
+    const dono = pessoaAtual.current;
+    if (!dono) return;
+    await excluirNaApi();
+    await Promise.allSettled([
+      mudarFila(filaAtual.current.filter((g) => g.pessoaId !== dono)), AsyncStorage.removeItem(PROGRESSO), esquecerAvisos(dono),
+    ]);
+  }, [excluirNaApi, mudarFila]);
 
   /** Quem espera na tela recebe a resposta direto; as outras viram aviso no mapa. */
   const esperando = useRef(new Map<string, Desfecho | null>());
@@ -165,7 +197,9 @@ export function ProvedorVisitas({ children }: { children: ReactNode }) {
     let valendo = true;
     void (async () => {
       const salvo = await lerJson<{ dono: string; progresso: Progresso }>(PROGRESSO);
-      if (valendo && salvo?.dono === pessoaId) setProgresso((p) => (p === VAZIO ? salvo.progresso : p));
+      if (valendo && salvo?.dono === pessoaId) setProgresso((p) => (p === VAZIO ? { ...VAZIO, ...salvo.progresso } : p));
+      const placar = await lerJson<Batalha>(BATALHA);
+      if (valendo && placar) setBatalha((b) => b ?? placar);
       if (!valendo) return;
       await enviarFila();
       if (valendo) await atualizar();
@@ -184,7 +218,7 @@ export function ProvedorVisitas({ children }: { children: ReactNode }) {
   }, [temFila, semInternet, enviarFila]);
   useEffect(() => {
     const app = AppState.addEventListener('change', (estado) => {
-      if (estado === 'active') void enviarFila().then(atualizar);
+      if (estado === 'active') void enviarFila().then(() => atualizar());
     });
     return () => app.remove();
   }, [enviarFila, atualizar]);
@@ -192,8 +226,9 @@ export function ProvedorVisitas({ children }: { children: ReactNode }) {
   const visitados = useMemo(() => new Set(progresso.visitas.map((v) => v.cafeId)), [progresso.visitas]);
   const enviar = useCallback(async () => { await enviarFila(); }, [enviarFila]);
   const verResposta = useCallback(() => setRespostas((r) => r.slice(1)), []);
+  const daSemana = batalha?.semana === semanaDe(hoje) ? batalha : null;
   const valor = useMemo<Visitas>(() => ({
-    progresso, visitados, hoje, lider: liderDe(progresso, hoje), semInternet, guardadas, respostas, verResposta, registrar, enviar,
-  }), [progresso, visitados, hoje, semInternet, guardadas, respostas, verResposta, registrar, enviar]);
+    batalha: daSemana, atualizar, apagarProgresso, excluirConta, progresso, visitados, hoje, lider: liderDe(progresso, hoje), semInternet, guardadas, respostas, verResposta, registrar, enviar,
+  }), [daSemana, atualizar, apagarProgresso, excluirConta, progresso, visitados, hoje, semInternet, guardadas, respostas, verResposta, registrar, enviar]);
   return <Contexto value={valor}>{children}</Contexto>;
 }

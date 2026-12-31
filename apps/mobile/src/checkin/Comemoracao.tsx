@@ -1,7 +1,7 @@
 import { progressoNivel, type Ganho } from '@bah/regras';
-import { Image, type ImageSource } from 'expo-image';
+import { Image } from 'expo-image';
 import { useState } from 'react';
-import { ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { SlideInDown, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Cafe } from '../cafes/lista';
@@ -9,19 +9,10 @@ import { BotaoPrincipal } from '../componentes/BotaoPrincipal';
 import { BotaoTexto } from '../componentes/BotaoTexto';
 import { FundoRaios } from '../componentes/FundoRaios';
 import { Icone, type NomeIcone } from '../componentes/Icone';
+import { FolhaCompartilhar } from '../progresso/FolhaCompartilhar';
+import { EMBLEMA_GANHO, MEDALHA_LIDER } from '../progresso/imagens';
 import { cores } from '../tema/tokens';
 import { comoGanhou, milhar, type Confirmado } from './regras';
-
-const EMBLEMAS: Record<string, ImageSource> = {
-  gole: require('../../assets/emblemas/primeiro-gole-conquistado.webp'),
-  bf: require('../../assets/emblemas/explorador-do-bom-fim-conquistado.webp'),
-  cedo: require('../../assets/emblemas/madrugador-conquistado.webp'),
-  cb: require('../../assets/emblemas/lenda-da-cidade-baixa-conquistado.webp'),
-  ce: require('../../assets/emblemas/alma-do-centro-conquistado.webp'),
-  brique: require('../../assets/emblemas/domingo-de-brique-conquistado.webp'),
-  volta: require('../../assets/emblemas/volta-a-cidade-conquistado.webp'),
-  vinte: require('../../assets/emblemas/cafezeiro-de-carteirinha-conquistado.webp'),
-};
 
 function linhaDe(g: Ganho): { icone: NomeIcone; cor: string; texto: string; valor: string } {
   switch (g.tipo) {
@@ -86,17 +77,16 @@ function Confirmada({ cafe, resultado, aoSeguir }: { cafe: Cafe | undefined; res
   );
 }
 
-const compartilhar = (message: string) => void Share.share({ message }).catch(() => {});
-
 function Nivel({ xp: total, aoSeguir }: { xp: number; aoSeguir: () => void }) {
   const bordas = useSafeAreaInsets();
+  const [folha, setFolha] = useState(false);
   const { nivel, xp, proximo, faltam, fracao } = progressoNivel(total);
   return (
     <View style={s.fundo}>
       <FundoRaios fundo={cores.mostarda} raio="#f7c93b" />
       <ScrollView contentContainerStyle={[s.festa, { paddingTop: Math.max(bordas.top, 44) + 16 }]}>
         <Animated.View entering={ZoomIn.springify().damping(12)}>
-          <Image source={require('../../assets/batalha/medalha-lider.webp')} style={s.medalha} contentFit="contain" />
+          <Image source={MEDALHA_LIDER} style={s.medalha} contentFit="contain" />
         </Animated.View>
         <View accessibilityLiveRegion="polite">
           <Text style={[s.subiu, s.meio]}>Bah, subiu!</Text>
@@ -110,21 +100,23 @@ function Nivel({ xp: total, aoSeguir }: { xp: number; aoSeguir: () => void }) {
       </ScrollView>
       <View style={[s.pe, { paddingBottom: bordas.bottom + 20 }]}>
         <BotaoPrincipal escuro texto="Continuar" aoTocar={aoSeguir} />
-        <BotaoTexto cor={cores.espresso} texto="Compartilhar" aoTocar={() => compartilhar(`Bah, subi para o nível ${nivel} no Bah, Café!`)} />
+        <BotaoTexto cor={cores.espresso} texto="Compartilhar" aoTocar={() => setFolha(true)} />
       </View>
+      <FolhaCompartilhar aberta={folha} aoFechar={() => setFolha(false)} imagem={MEDALHA_LIDER} titulo={`Nível ${nivel}`} texto="Subi de nível no Bah, Café!" />
     </View>
   );
 }
 
 function Emblema({ id, nome, xp, aoSeguir }: { id: string; nome: string; xp: number; aoSeguir: () => void }) {
   const bordas = useSafeAreaInsets();
+  const [folha, setFolha] = useState(false);
   return (
     <View style={s.fundo}>
       <FundoRaios fundo={cores.latte} raio="#f7ddb4" />
       <ScrollView contentContainerStyle={[s.festa, { paddingTop: Math.max(bordas.top, 44) + 16 }]}>
         <Text style={s.novo}>Emblema novo</Text>
         <Animated.View entering={ZoomIn.springify().damping(12)}>
-          <Image source={EMBLEMAS[id]} style={s.emblema} contentFit="contain" />
+          <Image source={EMBLEMA_GANHO[id]} style={s.emblema} contentFit="contain" />
         </Animated.View>
         <Text style={s.emblemaNome} accessibilityRole="header" maxFontSizeMultiplier={1.3}>{nome}</Text>
         <Text style={[s.corpoMaior, s.meio]}>{comoGanhou(id)}</Text>
@@ -132,8 +124,9 @@ function Emblema({ id, nome, xp, aoSeguir }: { id: string; nome: string; xp: num
       </ScrollView>
       <View style={[s.pe, { paddingBottom: bordas.bottom + 20 }]}>
         <BotaoPrincipal texto="Continuar" aoTocar={aoSeguir} />
-        <BotaoTexto texto="Compartilhar" aoTocar={() => compartilhar(`Ganhei o emblema ${nome} no Bah, Café!`)} />
+        <BotaoTexto texto="Compartilhar" aoTocar={() => setFolha(true)} />
       </View>
+      <FolhaCompartilhar aberta={folha} aoFechar={() => setFolha(false)} imagem={EMBLEMA_GANHO[id]!} titulo={nome} texto="Emblema conquistado no Bah, Café!" />
     </View>
   );
 }

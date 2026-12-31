@@ -1,6 +1,7 @@
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Confirmado, Guardada, Progresso } from '../checkin/regras';
-import { ErroApi, api, type MotivoProblema, type Pessoa } from './api';
+import type { Batalha } from '../progresso/regras';
+import { ErroApi, api, type MotivoProblema, type Mudancas, type Pessoa } from './api';
 import { cofre } from './cofre';
 import { esquecerContaGoogle, pedirContaGoogle } from './google';
 
@@ -12,10 +13,14 @@ type Sessao = {
   eu: Pessoa | null;
   /** Devolve false se a pessoa desistiu. */
   entrarComGoogle: () => Promise<boolean>;
-  mudar: (dados: { nome?: string; time?: string }) => Promise<void>;
+  mudar: (dados: Mudancas) => Promise<void>;
   avisarProblema: (cafeId: string, motivo: MotivoProblema) => Promise<void>;
   enviarCheckin: (g: Guardada) => Promise<Confirmado>;
   lerProgresso: () => Promise<Omit<Progresso, 'dia'>>;
+  lerBatalha: () => Promise<Batalha>;
+  /** Use a versão de useVisitas, que também limpa o que está no aparelho. */
+  apagarProgresso: () => Promise<void>;
+  excluirConta: () => Promise<void>;
   sair: () => Promise<void>;
 };
 
@@ -90,6 +95,15 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     return r.resultado;
   }), [comToken, guardar]);
   const lerProgresso = useCallback(() => comToken(api.progresso), [comToken]);
+  const lerBatalha = useCallback(() => comToken(api.batalha), [comToken]);
+  const apagarProgresso = useCallback(
+    () => comToken(async (t) => guardar(t, (await api.apagarProgresso(t)).pessoa)), [comToken, guardar],
+  );
+  const excluirConta = useCallback(async () => {
+    await comToken(api.excluirConta);
+    await limpar();
+    await esquecerContaGoogle().catch(() => {});
+  }, [comToken, limpar]);
 
   const valor = useMemo<Sessao>(() => ({
     carregando,
@@ -105,13 +119,16 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     avisarProblema: (cafeId, motivo) => comToken((t) => api.avisarProblema(t, cafeId, motivo)),
     enviarCheckin,
     lerProgresso,
+    lerBatalha,
+    apagarProgresso,
+    excluirConta,
     sair: async () => {
       const antigo = token;
       await limpar();
       // Melhor esforço: sem internet, a sessão no servidor vence sozinha.
       await Promise.allSettled([antigo ? api.sair(antigo) : null, esquecerContaGoogle()]);
     },
-  }), [carregando, eu, token, guardar, limpar, comToken, enviarCheckin, lerProgresso]);
+  }), [carregando, eu, token, guardar, limpar, comToken, enviarCheckin, lerProgresso, lerBatalha, apagarProgresso, excluirConta]);
 
   return <Contexto value={valor}>{children}</Contexto>;
 }

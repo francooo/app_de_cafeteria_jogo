@@ -1,11 +1,15 @@
 import type { Cafe } from '../cafes/lista';
+import type { Batalha } from '../progresso/regras';
 import type { Confirmado, Guardada, Progresso } from '../checkin/regras';
 
 const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'https://app-de-cafeteria-jogo.vercel.app';
 
 export type Pessoa = {
   id: string; email: string; nome: string | null; time: string | null; avatar: string; xp: number; cadastroCompleto: boolean;
+  /** Faltam na pessoa guardada por versões antigas do app. */
+  avisaMissoes?: boolean; avisaBatalha?: boolean;
 };
+export type Mudancas = Partial<Pick<Pessoa, 'avatar' | 'avisaMissoes' | 'avisaBatalha'> & { nome: string; time: string }>;
 
 export type MotivoProblema = 'fechou' | 'mudou' | 'dados_errados' | 'nao_e_cafe';
 
@@ -41,10 +45,13 @@ export const api = {
     chamar<{ token: string; pessoa: Pessoa }>('POST', '/v1/auth/google', null, { idToken }),
   sair: (token: string) => chamar<void>('POST', '/v1/auth/sair', token),
   eu: (token: string) => chamar<{ pessoa: Pessoa }>('GET', '/v1/eu', token),
-  mudar: (token: string, dados: { nome?: string; time?: string }) =>
+  mudar: (token: string, dados: Mudancas) =>
     chamar<{ pessoa: Pessoa }>('PATCH', '/v1/eu', token, dados),
   cafes: () => chamar<{ cafes: Cafe[] }>('GET', '/v1/cafes', null),
   progresso: (token: string) => chamar<Omit<Progresso, 'dia'>>('GET', '/v1/eu/progresso', token),
+  batalha: (token: string) => chamar<Batalha>('GET', '/v1/batalha', token),
+  apagarProgresso: (token: string) => chamar<{ pessoa: Pessoa }>('DELETE', '/v1/eu/progresso', token),
+  excluirConta: (token: string) => chamar<void>('DELETE', '/v1/eu', token),
   checkin: (token: string, g: Guardada) => chamar<{ resultado: Confirmado; pessoa: Pessoa }>('POST', '/v1/checkins', token, {
     cafeId: g.cafe.id, chave: g.chave, latitude: g.latitude, longitude: g.longitude, precisao: g.precisao,
     haSegundos: Math.max(0, Math.round((Date.now() - g.em) / 1000)),
