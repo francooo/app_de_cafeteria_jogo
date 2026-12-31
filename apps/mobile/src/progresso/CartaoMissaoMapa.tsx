@@ -6,11 +6,13 @@ import { FOTO_MISSAO } from './imagens';
 import { situacaoDasMissoes } from './regras';
 
 /** Rodapé da tela 3: a primeira missão ainda não cumprida. */
-export function CartaoMissaoMapa({ estilo, aoTocar }: { estilo: StyleProp<ViewStyle>; aoTocar: () => void }) {
+type Props = { estilo: StyleProp<ViewStyle>; aoMedir: (altura: number) => void; aoTocar: () => void };
+export function CartaoMissaoMapa({ estilo, aoMedir, aoTocar }: Props) {
   const { progresso, hoje } = useVisitas();
   const m = situacaoDasMissoes(progresso, hoje).find((x) => !x.concluida)?.missao;
   return (
-    <Pressable accessibilityRole="button" accessibilityHint="Abrir missões" onPress={aoTocar} style={({ pressed }) => [s.cartao, estilo, pressed && s.tocado]}>
+    <Pressable accessibilityRole="button" accessibilityHint="Abrir missões" onPress={aoTocar}
+      onLayout={(e) => aoMedir(e.nativeEvent.layout.height)} style={({ pressed }) => [s.cartao, estilo, pressed && s.tocado]}>
       <Image source={FOTO_MISSAO[m?.id ?? 'fiel']} style={s.foto} contentFit="cover" />
       <View style={s.divisa} />
       <View style={s.textos}>

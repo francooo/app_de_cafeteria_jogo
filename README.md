@@ -42,7 +42,7 @@ GitHub Secrets:
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_SENHA` | Assinar o APK (alias `bahcafe`) |
 | `DATABASE_URL_DIRETA` | Atualizar as tabelas a cada mudança na `main` |
 
-A Vercel publica a API sozinha, com Root Directory = `apps/api` e a variável `DATABASE_URL`.
+A Vercel publica a API sozinha, com Root Directory = `apps/api` e as variáveis `DATABASE_URL`, `RESPONSAVEL_NOME` e `RESPONSAVEL_EMAIL`. As duas últimas aparecem em `/termos` e `/privacidade`; sem elas, as páginas não são publicadas.
 
 Guarde uma cópia da keystore fora do repositório. Sem ela, ninguém consegue atualizar o app já instalado.
 

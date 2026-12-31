@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { and, asc, eq, gt, isNull } from 'drizzle-orm';
+import { and, asc, eq, gt, isNull, lt } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { batalhaDe } from './batalha.js';
@@ -67,6 +67,8 @@ export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle,
     if (!eu) return c.json({ erro: 'conta_em_conflito' }, 409);
     const token = randomBytes(32).toString('base64url');
     const expiraEm = new Date(Date.now() + DIAS_DE_SESSAO * 86_400_000);
+    // Aproveita a entrada para apagar sessões vencidas, de qualquer pessoa.
+    await banco().delete(sessao).where(lt(sessao.expiraEm, new Date()));
     await banco().insert(sessao).values({ tokenHash: hash(token), pessoaId: eu.id, expiraEm });
     c.header('Cache-Control', 'no-store');
     return c.json({ token, expiraEm, pessoa: publica(eu) });

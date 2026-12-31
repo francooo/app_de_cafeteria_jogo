@@ -1,16 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-import { PGlite } from '@electric-sql/pglite';
 import { eq } from 'drizzle-orm';
-import { drizzle } from 'drizzle-orm/pglite';
-import { migrate } from 'drizzle-orm/pglite/migrator';
 import { beforeAll, beforeEach, expect, test } from 'vitest';
-import type { Banco } from '../src/db/conexao.js';
 import * as schema from '../src/db/schema.js';
 import { criarRotas } from '../src/rotas.js';
+import { abrirBancoDeTeste } from './banco-de-teste.js';
 
 const { pessoa, cafe, checkin, missaoPaga, emblemaGanho, pontosSemana, problemaCafe, sessao } = schema;
-const db = drizzle(new PGlite(), { schema }) as unknown as Banco;
+const db = await abrirBancoDeTeste();
 let agora: Date;
 const app = criarRotas(() => db, async (sub) => ({ sub, email: `${sub}@exemplo.com` }), () => agora);
 
@@ -28,7 +24,6 @@ const progresso = async (token: string) =>
   (await app.request('/v1/eu/progresso', { headers: { Authorization: `Bearer ${token}` } })).json();
 
 beforeAll(async () => {
-  await migrate(db as never, { migrationsFolder: fileURLToPath(new URL('../migracoes', import.meta.url)) });
   await db.insert(cafe).values([
     { id: 'a', nome: 'A', bairro: 'Bom Fim', ...BASE },
     { id: 'b', nome: 'B', bairro: 'Bom Fim', ...aMetros(400) },
@@ -80,6 +75,13 @@ test('20 envios ao mesmo tempo viram uma visita e um pagamento', async () => {
   expect(await db.select().from(emblemaGanho)).toHaveLength(1);
   expect((await db.select().from(pontosSemana))[0]!.pontos).toBe(25);
   expect((await db.select().from(pessoa))[0]!.xp).toBe(115);
+});
+
+test('várias pessoas ao mesmo tempo no mesmo bairro: nenhum ponto se perde', async () => {
+  const tokens = await Promise.all(Array.from({ length: 12 }, (_, i) => entrar(`p${i}`)));
+  const rs = await Promise.all(tokens.flatMap((t) => [pedir(t), pedir(t, { cafeId: 'b', ...aMetros(400) })]));
+  expect(rs.map((r) => r.status)).toEqual(Array(24).fill(200));
+  expect((await db.select().from(pontosSemana))[0]!.pontos).toBe(24 * 25);
 });
 
 test('reenviar o mesmo pedido devolve o mesmo resultado, mesmo dias depois', async () => {

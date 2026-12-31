@@ -2,7 +2,7 @@ import type { Cafe } from '../cafes/lista';
 import type { Batalha } from '../progresso/regras';
 import type { Confirmado, Guardada, Progresso } from '../checkin/regras';
 
-const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'https://app-de-cafeteria-jogo.vercel.app';
+export const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'https://app-de-cafeteria-jogo.vercel.app';
 
 export type Pessoa = {
   id: string; email: string; nome: string | null; time: string | null; avatar: string; xp: number; cadastroCompleto: boolean;
