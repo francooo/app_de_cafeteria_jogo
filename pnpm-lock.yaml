@@ -109,6 +109,18 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
+  packages/regras:
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.5
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.23.18))
+
 packages:
 
   2g@1.0.1:
