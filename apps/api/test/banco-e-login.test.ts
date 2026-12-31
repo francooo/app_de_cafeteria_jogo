@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { BAIRROS_BATALHA } from '@bah/regras';
 import { PGlite } from '@electric-sql/pglite';
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/pglite';
@@ -9,7 +10,7 @@ import { carregarCafes } from '../src/db/cafes.js';
 import type { Banco } from '../src/db/conexao.js';
 import * as schema from '../src/db/schema.js';
 import { GOOGLE_CLIENT_ID, criarVerificador } from '../src/google.js';
-import { criarRotas } from '../src/rotas.js';
+import { TIMES, criarRotas } from '../src/rotas.js';
 
 const { pessoa, sessao, cafe } = schema;
 const db = drizzle(new PGlite(), { schema }) as unknown as Banco;
@@ -81,6 +82,27 @@ describe('login com Google', () => {
     await db.update(sessao).set({ expiraEm: new Date(0) });
     expect((await app.request('/v1/eu', com(outra.token))).status).toBe(401);
   });
+});
+
+describe('nome e time', () => {
+  const mudar = async (token: string, corpo: unknown) => app.request('/v1/eu', {
+    ...com(token, 'PATCH'), body: JSON.stringify(corpo),
+  });
+  test('completa o cadastro e limpa espaços', async () => {
+    const { token } = await (await entrar()).json();
+    const r = await (await mudar(token, { nome: '  Ana   Bia ', time: 'Cidade Baixa', xp: 9999 })).json();
+    expect(r.pessoa).toMatchObject({ nome: 'Ana Bia', time: 'Cidade Baixa', xp: 0, cadastroCompleto: true });
+  });
+  test('recusa valores inválidos sem gravar nada', async () => {
+    const { token } = await (await entrar()).json();
+    for (const c of [{ nome: 'A' }, { nome: ' '.repeat(5) }, { nome: 'a'.repeat(15) }, { nome: 'a\u0000b' }, { nome: 3 },
+      { time: 'Azenha' }, { nome: 'Bia', time: 'Azenha' }, {}, null]) {
+      expect((await mudar(token, c)).status).toBe(400);
+    }
+    expect((await db.select().from(pessoa))[0]).toMatchObject({ nome: null, time: null });
+  });
+  test('sem sessão não muda nada', async () => expect((await mudar('x'.repeat(43), { nome: 'Bia' })).status).toBe(401));
+  test('times são os da batalha', () => expect(TIMES).toEqual([...BAIRROS_BATALHA]));
 });
 
 test('carga dos cafés: 623, sem duplicar, preservando os desativados', async () => {

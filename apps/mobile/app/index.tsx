@@ -1,14 +1,16 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BotaoPrincipal } from '../src/componentes/BotaoPrincipal';
 import { BotaoTexto } from '../src/componentes/BotaoTexto';
 import { cores, textos } from '../src/tema/tokens';
 
-// Tela 1. O login (tela 19) entra na fase 3: até lá os botões não navegam.
+// Tela 1. Os dois botões levam ao login: é a conta que diz se falta escolher nome e bairro.
 export default function BoasVindas() {
   const bordas = useSafeAreaInsets();
+  const rota = useRouter();
   const { height } = useWindowDimensions();
   const topo = Math.max(bordas.top, 44) + 48;
   const pe = bordas.bottom + 16;
@@ -27,8 +29,8 @@ export default function BoasVindas() {
         <LinearGradient colors={['rgba(250,235,220,0)', cores.latte]} style={s.orlaPe} />
       </View>
       <View style={s.acoes}>
-        <BotaoPrincipal texto="Começar" raios aoTocar={() => {}} />
-        <BotaoTexto texto="Já tenho conta" aoTocar={() => {}} />
+        <BotaoPrincipal texto="Começar" raios aoTocar={() => rota.push('/entrar')} />
+        <BotaoTexto texto="Já tenho conta" aoTocar={() => rota.push('/entrar')} />
       </View>
     </ScrollView>
   );
