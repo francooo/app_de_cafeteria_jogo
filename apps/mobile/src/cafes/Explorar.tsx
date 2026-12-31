@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import embutidos from '../dados/cafeterias.json';
+import { useVisitas } from '../checkin/Visitas';
 import { api } from '../sessao/api';
 import type { Cafe } from './lista';
 
@@ -8,7 +9,6 @@ const GUARDADOS = 'bah.cafes';
 
 type Explorar = {
   cafes: Cafe[];
-  /** Vazio até o check-in existir (Fase 5). */
   visitados: ReadonlySet<string>;
   /** Filtro valendo no mapa e na lista. Nulo é Porto Alegre toda. */
   bairro: string | null;
@@ -21,7 +21,6 @@ type Explorar = {
 };
 
 const Contexto = createContext<Explorar | null>(null);
-const NENHUM: ReadonlySet<string> = new Set();
 
 export function useExplorar(): Explorar {
   const e = use(Contexto);
@@ -31,6 +30,7 @@ export function useExplorar(): Explorar {
 
 /** Os cafés vêm dentro do app, para funcionar sem internet desde a primeira vez, e se atualizam em silêncio. */
 export function ProvedorExplorar({ pessoa, children }: { pessoa: string | null; children: ReactNode }) {
+  const { visitados } = useVisitas();
   const [cafes, setCafes] = useState(embutidos as Cafe[]);
   const [bairro, setBairro] = useState<string | null>(null);
   const [selecionado, setSelecionado] = useState<string | null>(null);
@@ -74,8 +74,8 @@ export function ProvedorExplorar({ pessoa, children }: { pessoa: string | null; 
   }, []);
 
   const valor = useMemo<Explorar>(
-    () => ({ cafes, visitados: NENHUM, bairro, setBairro: mudarBairro, selecionado, setSelecionado, pedido, mostrarNoMapa }),
-    [cafes, bairro, mudarBairro, selecionado, pedido, mostrarNoMapa],
+    () => ({ cafes, visitados, bairro, setBairro: mudarBairro, selecionado, setSelecionado, pedido, mostrarNoMapa }),
+    [cafes, visitados, bairro, mudarBairro, selecionado, pedido, mostrarNoMapa],
   );
   return <Contexto value={valor}>{children}</Contexto>;
 }

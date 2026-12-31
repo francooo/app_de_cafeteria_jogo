@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProvedorExplorar } from '../src/cafes/Explorar';
+import { ProvedorVisitas } from '../src/checkin/Visitas';
 import { ProvedorSessao, useSessao } from '../src/sessao/Sessao';
 import { cores } from '../src/tema/tokens';
 
@@ -33,7 +34,9 @@ export default function Layout() {
         <StatusBar style="dark" />
         <ProvedorSessao>
           {/* Se as letras falharem, o app abre com a letra do sistema em vez de travar. */}
-          <Telas letrasProntas={prontas || erro !== null} />
+          <ProvedorVisitas>
+            <Telas letrasProntas={prontas || erro !== null} />
+          </ProvedorVisitas>
         </ProvedorSessao>
       </SafeAreaProvider>
     </GestureHandlerRootView>
@@ -61,6 +64,8 @@ function Telas({ letrasProntas }: { letrasProntas: boolean }) {
         <Stack.Protected guard={eu !== null && eu.cadastroCompleto}>
           <Stack.Screen name="(abas)" />
           <Stack.Screen name="cafe/[id]" />
+          <Stack.Screen name="checkin/[id]" />
+          <Stack.Screen name="visita-enviada" />
           <Stack.Screen name="localizacao" />
           <Stack.Screen name="perfil" />
         </Stack.Protected>

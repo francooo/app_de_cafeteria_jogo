@@ -1,4 +1,5 @@
 import type { Cafe } from '../cafes/lista';
+import type { Confirmado, Guardada, Progresso } from '../checkin/regras';
 
 const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'https://app-de-cafeteria-jogo.vercel.app';
 
@@ -43,6 +44,11 @@ export const api = {
   mudar: (token: string, dados: { nome?: string; time?: string }) =>
     chamar<{ pessoa: Pessoa }>('PATCH', '/v1/eu', token, dados),
   cafes: () => chamar<{ cafes: Cafe[] }>('GET', '/v1/cafes', null),
+  progresso: (token: string) => chamar<Omit<Progresso, 'dia'>>('GET', '/v1/eu/progresso', token),
+  checkin: (token: string, g: Guardada) => chamar<{ resultado: Confirmado; pessoa: Pessoa }>('POST', '/v1/checkins', token, {
+    cafeId: g.cafe.id, chave: g.chave, latitude: g.latitude, longitude: g.longitude, precisao: g.precisao,
+    haSegundos: Math.max(0, Math.round((Date.now() - g.em) / 1000)),
+  }),
   avisarProblema: (token: string, cafeId: string, motivo: MotivoProblema) =>
     chamar<void>('POST', `/v1/cafes/${encodeURIComponent(cafeId)}/problemas`, token, { motivo }),
 };

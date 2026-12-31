@@ -1,4 +1,5 @@
-import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { Confirmado, Guardada, Progresso } from '../checkin/regras';
 import { ErroApi, api, type MotivoProblema, type Pessoa } from './api';
 import { cofre } from './cofre';
 import { esquecerContaGoogle, pedirContaGoogle } from './google';
@@ -13,6 +14,8 @@ type Sessao = {
   entrarComGoogle: () => Promise<boolean>;
   mudar: (dados: { nome?: string; time?: string }) => Promise<void>;
   avisarProblema: (cafeId: string, motivo: MotivoProblema) => Promise<void>;
+  enviarCheckin: (g: Guardada) => Promise<Confirmado>;
+  lerProgresso: () => Promise<Omit<Progresso, 'dia'>>;
   sair: () => Promise<void>;
 };
 
@@ -28,6 +31,10 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [carregando, setCarregando] = useState(true);
   const [token, setToken] = useState<string | null>(null);
   const [eu, setEu] = useState<Pessoa | null>(null);
+
+  /** Resposta que chega depois de sair da conta não pode trazer a sessão de volta. */
+  const tokenAtual = useRef(token);
+  useEffect(() => { tokenAtual.current = token; }, [token]);
 
   const guardar = useCallback(async (novo: string, pessoa: Pessoa) => {
     await Promise.all([cofre.gravar(TOKEN, novo), cofre.gravar(PESSOA, JSON.stringify(pessoa))]);
@@ -65,15 +72,24 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   }, [guardar, limpar]);
 
   /** Se a API recusar a sessão, volta ao login. */
-  const comToken = useCallback(async (pedido: (token: string) => Promise<void>) => {
-    if (!token) return;
+  const comToken = useCallback(async <T,>(pedido: (token: string) => Promise<T>): Promise<T> => {
+    if (!token) throw new ErroApi(401, 'sem_sessao');
     try {
-      await pedido(token);
+      return await pedido(token);
     } catch (e) {
       if (e instanceof ErroApi && e.status === 401) await limpar();
       throw e;
     }
   }, [token, limpar]);
+
+  // Fora do useMemo: a fila de visitas depende destas duas e não pode recomeçar a cada mudança de XP.
+  const enviarCheckin = useCallback((g: Guardada) => comToken(async (t) => {
+    const r = await api.checkin(t, g);
+    // Se o cofre falhar, a visita já valeu: o XP volta certo na próxima abertura.
+    if (tokenAtual.current === t) await guardar(t, r.pessoa).catch(() => {});
+    return r.resultado;
+  }), [comToken, guardar]);
+  const lerProgresso = useCallback(() => comToken(api.progresso), [comToken]);
 
   const valor = useMemo<Sessao>(() => ({
     carregando,
@@ -87,13 +103,15 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     },
     mudar: (dados) => comToken(async (t) => guardar(t, (await api.mudar(t, dados)).pessoa)),
     avisarProblema: (cafeId, motivo) => comToken((t) => api.avisarProblema(t, cafeId, motivo)),
+    enviarCheckin,
+    lerProgresso,
     sair: async () => {
       const antigo = token;
       await limpar();
       // Melhor esforço: sem internet, a sessão no servidor vence sozinha.
       await Promise.allSettled([antigo ? api.sair(antigo) : null, esquecerContaGoogle()]);
     },
-  }), [carregando, eu, token, guardar, limpar, comToken]);
+  }), [carregando, eu, token, guardar, limpar, comToken, enviarCheckin, lerProgresso]);
 
   return <Contexto value={valor}>{children}</Contexto>;
 }

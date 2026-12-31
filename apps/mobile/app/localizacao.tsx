@@ -29,11 +29,11 @@ export default function PedidoDeLocalizacao() {
         <Image source={require('../assets/cenarios/maquete-bairros.webp')} style={s.maquete} contentFit="contain" />
         <View style={s.textos}>
           <Text style={s.titulo} accessibilityRole="header" maxFontSizeMultiplier={1.3}>Onde tem café perto de você?</Text>
-          <Text style={s.texto}>Com a localização ligada, o mapa mostra os cafés à sua volta. Depois, ela também vai confirmar a visita na hora do check-in.</Text>
+          <Text style={s.texto}>Com a localização ligada, o mapa mostra os cafés à sua volta e a visita é confirmada na hora do check-in.</Text>
         </View>
         <View style={s.nota}>
           <Icone nome="cadeado" tamanho={22} />
-          <Text style={s.notaTexto}>Usada só com o app aberto. No mapa, sua posição não sai do aparelho.</Text>
+          <Text style={s.notaTexto}>Usada só com o app aberto. A posição só é enviada no check-in, e o servidor não a guarda.</Text>
         </View>
       </ScrollView>
       <View style={s.pe}>
