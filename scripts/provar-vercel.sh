@@ -21,7 +21,6 @@ for (const [destino, origem] of Object.entries(mapa)) cpSync(origem, join(fora, 
 console.log('arquivos apontados:', Object.keys(mapa).length);
 JS
 cd "$fora"
-find . -path '*regras*' | head -30
 cat > provar.mjs <<'JS'
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';

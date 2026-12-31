@@ -1,4 +1,5 @@
-import { MISSOES, chaveMissao, lider, metrosEntre, momentoLocal, processarCheckin, semanaDe, type Resultado, type Visita } from '@bah/regras';
+// Pelo caminho, e não por '@bah/regras': a Vercel converte tudo para .js, e o pacote aponta para .ts.
+import { MISSOES, chaveMissao, lider, metrosEntre, momentoLocal, processarCheckin, semanaDe, type Resultado, type Visita } from '../../../packages/regras/src/index.js';
 import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 import type { Banco } from './db/conexao.js';
 import { cafe, checkin, emblemaGanho, missaoPaga, pessoa, pontosSemana } from './db/schema.js';
