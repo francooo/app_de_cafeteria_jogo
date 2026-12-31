@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { app } from '../src/app.js';
+import app from '../src/index.js';
 
 test('saúde responde ok', async () => {
   const r = await app.request('/v1/saude');
