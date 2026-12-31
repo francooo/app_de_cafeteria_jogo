@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { and, asc, eq, gt, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
+import { lerPedido, progressoDe, registrarCheckin } from './checkin.js';
 import type { Banco } from './db/conexao.js';
 import { cafe, pessoa, problemaCafe, sessao } from './db/schema.js';
 import type { ContaGoogle, VerificarGoogle } from './google.js';
@@ -35,7 +36,7 @@ async function entrarComGoogle(db: Banco, conta: ContaGoogle): Promise<Pessoa | 
   return ligada!;
 }
 
-export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle) {
+export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle, agora = () => new Date()) {
   const r = new Hono<Variaveis>();
 
   const logado = createMiddleware<Variaveis>(async (c, next) => {
@@ -92,6 +93,16 @@ export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle)
     const [nova] = await banco().update(pessoa).set(mudancas).where(eq(pessoa.id, c.get('eu').id)).returning();
     if (!nova) return c.json({ erro: 'nao_autenticado' }, 401); // conta excluída neste instante
     return c.json({ pessoa: publica(nova) });
+  });
+
+  r.get('/v1/eu/progresso', logado, async (c) => c.json(await progressoDe(banco(), c.get('eu').id, agora())));
+
+  r.post('/v1/checkins', logado, async (c) => {
+    const pedido = lerPedido(await c.req.json().catch(() => null));
+    if (!pedido) return c.json({ erro: 'dados_invalidos' }, 400);
+    const r = await registrarCheckin(banco(), c.get('eu').id, pedido, agora());
+    if ('recusa' in r) return c.json({ erro: r.recusa.erro, metros: r.recusa.metros }, r.recusa.status);
+    return c.json({ resultado: r.resultado, pessoa: publica(r.pessoa) });
   });
 
   // Dados abertos e iguais para todos: a Vercel guarda por 5 minutos.

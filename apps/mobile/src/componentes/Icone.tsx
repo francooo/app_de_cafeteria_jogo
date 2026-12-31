@@ -15,6 +15,13 @@ const TRACOS = {
   compartilhar: 'M17.500 7.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM6.500 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM17.500 21.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8.700 10.800l6.600-4.400M8.700 13.200l6.600 4.400',
   casa: 'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6',
   mapa: 'M9 4L3 6.500v14L9 18l6 2.500 6-2.500V4l-6 2.500zM9 4v14M15 6.500v14',
+  relogio: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',
+  semInternet: 'M7 18h10a4 4 0 0 0 .8-7.900A6 6 0 0 0 8.500 7.200M5.600 10.600A3.800 3.800 0 0 0 7 18M4 4l16 16',
+  coroa: 'M4 18L3 7l5 4 4-6 4 6 5-4-1 11z',
+  xicara: 'M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 11h1.500a2.700 2.700 0 0 1 0 5.400H16.500M8 7c-1.500-1.500 1.500-2.500 0-4M12.500 7c-1.500-1.500 1.500-2.500 0-4',
+  bandeira: 'M6 21V4M6 5c5-2.500 7 2 13 0l-2 4.500 2 4.500c-6 2-8-2.500-13 0',
+  emblema: 'M12 15.500a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM8 14.500L6.500 21.500l5.500-3 5.500 3L16 14.500M12 6l.9 1.900 2.100.3-1.500 1.500.4 2.100-1.900-1-1.900 1 .4-2.100L9 8.200l2.100-.3z',
+  pino: 'M12 21.500s7-6.500 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
   cadeado: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',
 } as const;
 
@@ -66,6 +73,17 @@ export function XicaraAvatar() {
       <Path d="M4 10h12.500v4a6.250 6 0 0 1-12.500 0z" fill={cores.latte} />
       <Path d="M16.500 11h1.500a2.300 2.300 0 0 1 0 4.600h-2" strokeWidth={1.8} {...traco} />
       <Path d="M8.500 8c-1.500-2 1.500-3 0-5M12.500 8c-1.500-2 1.500-3 0-5" strokeWidth={1.5} strokeLinecap="round" {...traco} />
+    </Svg>
+  );
+}
+
+/** design/icones/marca/xicara-checkin.svg. */
+export function XicaraCheckin({ cor }: { cor: string }) {
+  return (
+    <Svg viewBox="0 0 34 30" width={34} height={30}>
+      <Path d="M3 9h20v7a10 9 0 0 1-20 0z" fill={cor} />
+      <Path d="M23 11h2a4 4 0 0 1 0 8h-3" fill="none" stroke={cor} strokeWidth={3} />
+      <Path d="M27 7l1-5M31 9l3-3" stroke={cores.mostarda} strokeWidth={3} strokeLinecap="round" />
     </Svg>
   );
 }

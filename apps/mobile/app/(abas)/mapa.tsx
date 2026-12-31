@@ -1,4 +1,4 @@
-import { progressoNivel } from '@bah/regras';
+import { progressoNivel, xpDaVisita } from '@bah/regras';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -6,8 +6,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useExplorar } from '../../src/cafes/Explorar';
+import { milhar } from '../../src/checkin/regras';
+import { useVisitas } from '../../src/checkin/Visitas';
 import { useAlturaBarra } from '../../src/componentes/BarraAbas';
 import { BotaoRedondo } from '../../src/componentes/BotaoRedondo';
+import { Faixa, FaixaVisitas } from '../../src/componentes/Faixa';
 import { FolhaBairros } from '../../src/componentes/FolhaBairros';
 import { Icone, Pino, XicaraAvatar } from '../../src/componentes/Icone';
 import { useLocalizacao } from '../../src/localizacao/useLocalizacao';
@@ -27,6 +30,7 @@ export default function TelaMapa() {
   const camera = useCamera();
   const { cafes, visitados, bairro, setBairro, selecionado, setSelecionado, pedido } = useExplorar();
   const { desligada, posicao, ligar } = useLocalizacao(useCallback(() => router.push('/localizacao'), [router]));
+  const { progresso, hoje, lider } = useVisitas();
   const [folha, setFolha] = useState(false);
 
   const marcas = useMemo(() => cafes.map((c) => ({
@@ -35,6 +39,8 @@ export default function TelaMapa() {
   })), [cafes, visitados, bairro]);
   const indice = selecionado ? cafes.findIndex((c) => c.id === selecionado) : -1;
   const cafe = cafes[indice];
+  const { base, bonus } = xpDaVisita(!cafe || !visitados.has(cafe.id), cafe?.bairro === lider);
+  const feitoHoje = cafe !== undefined && progresso.visitas.some((v) => v.cafeId === cafe.id && v.dia === hoje);
   const doBairro = useMemo(() => (bairro ? cafes.filter((c) => c.bairro === bairro) : cafes), [cafes, bairro]);
   const visitadosAqui = doBairro.filter((c) => visitados.has(c.id)).length;
 
@@ -67,7 +73,7 @@ export default function TelaMapa() {
       <Mapa camera={camera} marcas={marcas} selecionado={indice} bairro={bairro} posicao={posicao} aoTocar={aoTocar} />
       {cafe && (
         <BalaoCafe
-          cafe={cafe} visitado={visitados.has(cafe.id)} camera={camera}
+          cafe={cafe} selo={feitoHoje ? 'Feito hoje' : `+${base + bonus} XP`} camera={camera}
           aoAbrir={() => router.push({ pathname: '/cafe/[id]', params: { id: cafe.id } })}
         />
       )}
@@ -93,15 +99,9 @@ export default function TelaMapa() {
           </Pressable>
           {bairro && <BotaoRedondo icone="fechar" rotulo="Limpar filtro" tamanho={20} aoTocar={() => setBairro(null)} estilo={s.sombra} />}
         </View>
-        {desligada && (
-          <View style={[s.aviso, s.sombra]}>
-            <Icone nome="centralizar" tamanho={22} />
-            <Text style={s.avisoTexto}>Localização desligada</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel="Ligar localização" onPress={() => void ligar()} style={({ pressed }) => [s.ligar, pressed && s.tocado]}>
-              <Text style={s.ligarTexto} maxFontSizeMultiplier={1.3}>Ligar</Text>
-            </Pressable>
-          </View>
-        )}
+        <FaixaVisitas senao={desligada
+          ? <Faixa icone="centralizar" texto="Localização desligada" acao="Ligar" rotulo="Ligar localização" aoTocar={() => void ligar()} />
+          : null} />
       </View>
 
       <View style={[s.controles, { bottom: barra + 40 }]} pointerEvents="box-none">
@@ -134,7 +134,7 @@ function CartaoPerfil({ aoTocar }: { aoTocar: () => void }) {
         <Text style={s.perfilNivel} numberOfLines={1} maxFontSizeMultiplier={1.1}><Text style={s.perfilNome}>{eu.nome}</Text> · Nível {nivel}</Text>
         <View style={s.barraXp}>
           <View style={[s.cheia, { width: `${fracao * 100}%` }]} />
-          <Text style={s.xp} maxFontSizeMultiplier={1}>{xp}/{proximo} XP</Text>
+          <Text style={s.xp} maxFontSizeMultiplier={1}>{milhar(xp)}/{milhar(proximo)} XP</Text>
         </View>
       </View>
     </Pressable>
@@ -161,10 +161,6 @@ const s = StyleSheet.create({
   pilula: { flexShrink: 1, height: 46, borderRadius: 23, backgroundColor: cores.creme, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 12, paddingRight: 14 },
   pilulaNome: { flexShrink: 1, fontFamily: 'BricolageGrotesque_800ExtraBold', fontSize: 16, lineHeight: 22, color: cores.espresso },
   pilulaConta: { fontFamily: 'Nunito_600SemiBold', fontSize: 14.5, lineHeight: 20, color: cores.espresso },
-  aviso: { minHeight: 52, borderRadius: 26, backgroundColor: cores.creme, flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 14, paddingRight: 4, paddingVertical: 4 },
-  avisoTexto: { flex: 1, fontFamily: 'Nunito_700Bold', fontSize: 15, lineHeight: 20, color: cores.espresso },
-  ligar: { minHeight: 44, borderRadius: 22, backgroundColor: cores.mostarda, justifyContent: 'center', paddingHorizontal: 14 },
-  ligarTexto: { fontFamily: 'BricolageGrotesque_800ExtraBold', fontSize: 15, lineHeight: 20, color: cores.espresso },
   controles: { position: 'absolute', right: 14, gap: 10 },
   zoom: { width: 48, borderRadius: 24, backgroundColor: cores.creme },
   divisa: { height: 2, marginHorizontal: 10, backgroundColor: '#dcc3a2' },

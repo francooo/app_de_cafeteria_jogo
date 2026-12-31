@@ -8,6 +8,7 @@ import { useExplorar } from '../../src/cafes/Explorar';
 import { enderecoDe, filtrar, ordenar, type Cafe } from '../../src/cafes/lista';
 import { useAlturaBarra } from '../../src/componentes/BarraAbas';
 import { BotaoContornado } from '../../src/componentes/BotaoContornado';
+import { FaixaVisitas } from '../../src/componentes/Faixa';
 import { FolhaBairros } from '../../src/componentes/FolhaBairros';
 import { Certo, Icone, Pino } from '../../src/componentes/Icone';
 import { Raios } from '../../src/componentes/Raios';
@@ -51,6 +52,7 @@ export default function TelaCafes() {
           </View>
           <Text style={s.conta} accessibilityLiveRegion="polite">{conta}</Text>
         </View>
+        <FaixaVisitas />
         <View style={s.busca}>
           <Icone nome="busca" tamanho={22} />
           <TextInput

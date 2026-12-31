@@ -4,7 +4,7 @@ const config: ExpoConfig = {
   name: 'Bah, Café!',
   slug: 'bah-cafe',
   scheme: 'bahcafe',
-  version: '0.4.0',
+  version: '0.5.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/marca/icone.png',

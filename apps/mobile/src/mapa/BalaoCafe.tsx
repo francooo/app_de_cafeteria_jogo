@@ -1,4 +1,3 @@
-import { xpDaVisita } from '@bah/regras';
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -12,7 +11,7 @@ import type { Camera } from './useCamera';
 const LARGURA = 274;
 
 /** Balão da tela 4. Anda junto com o pino. */
-export function BalaoCafe({ cafe, visitado, camera, aoAbrir }: { cafe: Cafe; visitado: boolean; camera: Camera; aoAbrir: () => void }) {
+export function BalaoCafe({ cafe, selo, camera, aoAbrir }: { cafe: Cafe; selo: string; camera: Camera; aoAbrir: () => void }) {
   const p = paraMundo(cafe.longitude, cafe.latitude);
   const { x, y } = p;
   const lugar = useAnimatedStyle(() => {
@@ -26,7 +25,7 @@ export function BalaoCafe({ cafe, visitado, camera, aoAbrir }: { cafe: Cafe; vis
     <Animated.View style={[s.lugar, lugar]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${cafe.nome}, ${cafe.bairro}. Abrir ficha`}
+        accessibilityLabel={`${cafe.nome}, ${cafe.bairro}, ${selo}. Abrir ficha`}
         onPress={aoAbrir}
         style={({ pressed }) => [s.balao, pressed && s.tocado]}
       >
@@ -39,7 +38,7 @@ export function BalaoCafe({ cafe, visitado, camera, aoAbrir }: { cafe: Cafe; vis
             <Text style={s.bairroTexto}>{cafe.bairro}</Text>
           </View>
         </View>
-        <Text style={s.xp} maxFontSizeMultiplier={1.2}>+{xpDaVisita(!visitado, false).base} XP</Text>
+        <Text style={s.xp} maxFontSizeMultiplier={1.2}>{selo}</Text>
       </Pressable>
     </Animated.View>
   );

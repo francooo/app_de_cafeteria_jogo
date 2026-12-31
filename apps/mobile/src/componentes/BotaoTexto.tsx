@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { cores } from '../tema/tokens';
 
-export function BotaoTexto({ texto, aoTocar }: { texto: string; aoTocar: () => void }) {
+export function BotaoTexto({ texto, aoTocar, cor }: { texto: string; aoTocar: () => void; cor?: string }) {
   return (
     <Pressable accessibilityRole="button" onPress={aoTocar} style={({ pressed }) => [s.base, pressed && s.tocado]}>
-      <Text style={s.texto}>{texto}</Text>
+      <Text style={[s.texto, cor !== undefined && { color: cor }]}>{texto}</Text>
     </Pressable>
   );
 }
