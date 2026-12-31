@@ -1,9 +1,9 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { and, asc, eq, gt } from 'drizzle-orm';
+import { and, asc, eq, gt, isNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import type { Banco } from './db/conexao.js';
-import { cafe, pessoa, sessao } from './db/schema.js';
+import { cafe, pessoa, problemaCafe, sessao } from './db/schema.js';
 import type { ContaGoogle, VerificarGoogle } from './google.js';
 
 const DIAS_DE_SESSAO = 90;
@@ -12,6 +12,7 @@ export const TIMES: readonly string[] = [
   'Bom Fim', 'Cidade Baixa', 'Centro Histórico', 'Moinhos de Vento',
   'Auxiliadora', 'Rio Branco', 'Menino Deus', 'São Geraldo',
 ];
+const MOTIVOS: readonly string[] = problemaCafe.motivo.enumValues;
 const hash = (token: string) => createHash('sha256').update(token).digest('hex');
 
 type Pessoa = typeof pessoa.$inferSelect;
@@ -100,6 +101,21 @@ export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle)
     const cafes = await banco().select(colunas).from(cafe).where(eq(ativo, true)).orderBy(asc(cafe.id));
     c.header('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
     return c.json({ cafes });
+  });
+
+  // Tela 48. Repetir o mesmo aviso, ainda sem resposta, não cria outro.
+  r.post('/v1/cafes/:id/problemas', logado, async (c) => {
+    const corpo: unknown = await c.req.json().catch(() => null);
+    const motivo = (corpo as { motivo?: unknown } | null)?.motivo;
+    if (typeof motivo !== 'string' || !MOTIVOS.includes(motivo)) return c.json({ erro: 'motivo_invalido' }, 400);
+    const aviso = { cafeId: c.req.param('id'), pessoaId: c.get('eu').id, motivo: motivo as (typeof problemaCafe.$inferInsert)['motivo'] };
+    const [existe] = await banco().select({ id: cafe.id }).from(cafe).where(and(eq(cafe.id, aviso.cafeId), eq(cafe.ativo, true)));
+    if (!existe) return c.json({ erro: 'cafe_nao_encontrado' }, 404);
+    const [repetido] = await banco().select({ id: problemaCafe.id }).from(problemaCafe).where(and(
+      eq(problemaCafe.cafeId, aviso.cafeId), eq(problemaCafe.pessoaId, aviso.pessoaId),
+      eq(problemaCafe.motivo, aviso.motivo), isNull(problemaCafe.resolvidoEm)));
+    if (!repetido) await banco().insert(problemaCafe).values(aviso);
+    return c.body(null, 204);
   });
 
   return r;

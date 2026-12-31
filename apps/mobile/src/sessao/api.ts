@@ -1,8 +1,12 @@
+import type { Cafe } from '../cafes/lista';
+
 const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'https://app-de-cafeteria-jogo.vercel.app';
 
 export type Pessoa = {
   id: string; email: string; nome: string | null; time: string | null; avatar: string; xp: number; cadastroCompleto: boolean;
 };
+
+export type MotivoProblema = 'fechou' | 'mudou' | 'dados_errados' | 'nao_e_cafe';
 
 /** `status` 0 quer dizer que não houve resposta: sem internet ou demora demais. */
 export class ErroApi extends Error {
@@ -38,4 +42,7 @@ export const api = {
   eu: (token: string) => chamar<{ pessoa: Pessoa }>('GET', '/v1/eu', token),
   mudar: (token: string, dados: { nome?: string; time?: string }) =>
     chamar<{ pessoa: Pessoa }>('PATCH', '/v1/eu', token, dados),
+  cafes: () => chamar<{ cafes: Cafe[] }>('GET', '/v1/cafes', null),
+  avisarProblema: (token: string, cafeId: string, motivo: MotivoProblema) =>
+    chamar<void>('POST', `/v1/cafes/${encodeURIComponent(cafeId)}/problemas`, token, { motivo }),
 };
