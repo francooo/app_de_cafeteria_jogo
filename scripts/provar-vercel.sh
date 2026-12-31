@@ -11,7 +11,17 @@ config=$(find . -path '*/.vercel/output/functions/*' -name .vc-config.json -not 
 [ -n "$config" ] || { echo 'A montagem não gerou a função.'; exit 1; }
 fora=$(mktemp -d)
 cp -R "$(dirname "$config")/." "$fora/"
+# Arquivos que a montagem só aponta, em vez de copiar.
+node - "$config" "$fora" <<'JS'
+const { cpSync, readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const [, , config, fora] = process.argv;
+const mapa = JSON.parse(readFileSync(config, 'utf8')).filePathMap ?? {};
+for (const [destino, origem] of Object.entries(mapa)) cpSync(origem, join(fora, destino), { recursive: true, verbatimSymlinks: true });
+console.log('arquivos apontados:', Object.keys(mapa).length);
+JS
 cd "$fora"
+find . -path '*regras*' | head -30
 cat > provar.mjs <<'JS'
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
