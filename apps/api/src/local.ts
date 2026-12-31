@@ -1,5 +1,5 @@
 import { serve } from '@hono/node-server';
-import { app } from './app.js';
+import { app } from './servidor.js';
 
 const port = Number(process.env.PORT ?? 8787);
 serve({ fetch: app.fetch, port }, () => console.log(`API em http://localhost:${port}/v1/saude`));
