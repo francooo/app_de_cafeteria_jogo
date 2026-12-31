@@ -1,5 +1,5 @@
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ErroApi, api, type Pessoa } from './api';
+import { ErroApi, api, type MotivoProblema, type Pessoa } from './api';
 import { cofre } from './cofre';
 import { esquecerContaGoogle, pedirContaGoogle } from './google';
 
@@ -12,6 +12,7 @@ type Sessao = {
   /** Devolve false se a pessoa desistiu. */
   entrarComGoogle: () => Promise<boolean>;
   mudar: (dados: { nome?: string; time?: string }) => Promise<void>;
+  avisarProblema: (cafeId: string, motivo: MotivoProblema) => Promise<void>;
   sair: () => Promise<void>;
 };
 
@@ -63,6 +64,17 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     })();
   }, [guardar, limpar]);
 
+  /** Se a API recusar a sessão, volta ao login. */
+  const comToken = useCallback(async (pedido: (token: string) => Promise<void>) => {
+    if (!token) return;
+    try {
+      await pedido(token);
+    } catch (e) {
+      if (e instanceof ErroApi && e.status === 401) await limpar();
+      throw e;
+    }
+  }, [token, limpar]);
+
   const valor = useMemo<Sessao>(() => ({
     carregando,
     eu,
@@ -73,22 +85,15 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       await guardar(r.token, r.pessoa);
       return true;
     },
-    mudar: async (dados) => {
-      if (!token) return;
-      try {
-        await guardar(token, (await api.mudar(token, dados)).pessoa);
-      } catch (e) {
-        if (e instanceof ErroApi && e.status === 401) await limpar();
-        throw e;
-      }
-    },
+    mudar: (dados) => comToken(async (t) => guardar(t, (await api.mudar(t, dados)).pessoa)),
+    avisarProblema: (cafeId, motivo) => comToken((t) => api.avisarProblema(t, cafeId, motivo)),
     sair: async () => {
       const antigo = token;
       await limpar();
       // Melhor esforço: sem internet, a sessão no servidor vence sozinha.
       await Promise.allSettled([antigo ? api.sair(antigo) : null, esquecerContaGoogle()]);
     },
-  }), [carregando, eu, token, guardar, limpar]);
+  }), [carregando, eu, token, guardar, limpar, comToken]);
 
   return <Contexto value={valor}>{children}</Contexto>;
 }

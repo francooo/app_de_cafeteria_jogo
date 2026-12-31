@@ -12,7 +12,7 @@ import * as schema from '../src/db/schema.js';
 import { GOOGLE_CLIENT_ID, criarVerificador } from '../src/google.js';
 import { TIMES, criarRotas } from '../src/rotas.js';
 
-const { pessoa, sessao, cafe } = schema;
+const { pessoa, sessao, cafe, problemaCafe } = schema;
 const db = drizzle(new PGlite(), { schema }) as unknown as Banco;
 const chaves = await generateKeyPair('RS256');
 const outras = await generateKeyPair('RS256');
@@ -116,4 +116,23 @@ test('carga dos cafés: 623, sem duplicar, preservando os desativados', async ()
   const { cafes } = await (await app.request('/v1/cafes')).json();
   expect(cafes).toHaveLength(622);
   expect(Object.keys(cafes[0]).sort()).toEqual(['bairro', 'endereco', 'id', 'latitude', 'longitude', 'nome']);
+});
+
+test('avisar problema num café: grava uma vez, exige login, café e motivo válidos', async () => {
+  await carregarCafes(db);
+  const [alvo] = await db.select().from(cafe).where(eq(cafe.ativo, true)).limit(1);
+  const { token } = await (await entrar()).json();
+  const avisar = (id: string, motivo: unknown, t = token) => app.request(`/v1/cafes/${id}/problemas`, {
+    ...com(t, 'POST'), body: JSON.stringify({ motivo }),
+  });
+  expect((await avisar(alvo!.id, 'fechou')).status).toBe(204);
+  expect((await avisar(alvo!.id, 'fechou')).status).toBe(204);
+  expect((await avisar(alvo!.id, 'mudou')).status).toBe(204);
+  expect((await avisar(alvo!.id, 'outro')).status).toBe(400);
+  expect((await avisar('nao-existe', 'fechou')).status).toBe(404);
+  expect((await avisar(alvo!.id, 'fechou', 'x'.repeat(43))).status).toBe(401);
+  expect((await db.select().from(problemaCafe)).map((p) => p.motivo).sort()).toEqual(['fechou', 'mudou']);
+  // Excluir a conta mantém o aviso, sem a pessoa.
+  await db.delete(pessoa);
+  expect((await db.select().from(problemaCafe)).map((p) => p.pessoaId)).toEqual([null, null]);
 });

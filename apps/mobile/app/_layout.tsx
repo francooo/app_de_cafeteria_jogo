@@ -9,7 +9,9 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ProvedorExplorar } from '../src/cafes/Explorar';
 import { ProvedorSessao, useSessao } from '../src/sessao/Sessao';
 import { cores } from '../src/tema/tokens';
 
@@ -26,13 +28,15 @@ export default function Layout() {
   });
 
   return (
-    <SafeAreaProvider>
-      <StatusBar style="dark" />
-      <ProvedorSessao>
-        {/* Se as letras falharem, o app abre com a letra do sistema em vez de travar. */}
-        <Telas letrasProntas={prontas || erro !== null} />
-      </ProvedorSessao>
-    </SafeAreaProvider>
+    <GestureHandlerRootView>
+      <SafeAreaProvider>
+        <StatusBar style="dark" />
+        <ProvedorSessao>
+          {/* Se as letras falharem, o app abre com a letra do sistema em vez de travar. */}
+          <Telas letrasProntas={prontas || erro !== null} />
+        </ProvedorSessao>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
 
@@ -45,17 +49,22 @@ function Telas({ letrasProntas }: { letrasProntas: boolean }) {
   if (!pode) return null;
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.latte } }}>
-      <Stack.Protected guard={eu === null}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="entrar" />
-      </Stack.Protected>
-      <Stack.Protected guard={eu !== null && !eu.cadastroCompleto}>
-        <Stack.Screen name="bairro" />
-      </Stack.Protected>
-      <Stack.Protected guard={eu !== null && eu.cadastroCompleto}>
-        <Stack.Screen name="inicio" />
-      </Stack.Protected>
-    </Stack>
+    <ProvedorExplorar pessoa={eu?.id ?? null}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.latte } }}>
+        <Stack.Protected guard={eu === null}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="entrar" />
+        </Stack.Protected>
+        <Stack.Protected guard={eu !== null && !eu.cadastroCompleto}>
+          <Stack.Screen name="bairro" />
+        </Stack.Protected>
+        <Stack.Protected guard={eu !== null && eu.cadastroCompleto}>
+          <Stack.Screen name="(abas)" />
+          <Stack.Screen name="cafe/[id]" />
+          <Stack.Screen name="localizacao" />
+          <Stack.Screen name="perfil" />
+        </Stack.Protected>
+      </Stack>
+    </ProvedorExplorar>
   );
 }
