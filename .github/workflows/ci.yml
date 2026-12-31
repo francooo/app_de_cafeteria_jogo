@@ -22,6 +22,17 @@ jobs:
       - run: pnpm teste
       - name: O pacote do app compila
         run: pnpm --filter @bah/mobile exec expo export --platform android
+  vercel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: A API sobe no pacote da Vercel
+        run: bash scripts/provar-vercel.sh
   segredos:
     runs-on: ubuntu-latest
     timeout-minutes: 5
