@@ -29,6 +29,11 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 17 }
+      - name: Testar a chave antes de compilar
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/teste.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/teste.keystore" -storepass:env KEYSTORE_SENHA -alias bahcafe
+          rm "$RUNNER_TEMP/teste.keystore"
       - uses: gradle/actions/setup-gradle@v6
       - run: pnpm install --frozen-lockfile
       - name: Gerar o projeto Android
