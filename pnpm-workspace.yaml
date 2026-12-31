@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+# O React Native precisa de node_modules sem links simbólicos.
+nodeLinker: hoisted
+allowBuilds:
+  esbuild: true

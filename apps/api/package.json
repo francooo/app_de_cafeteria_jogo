@@ -1,0 +1,18 @@
+{
+  "name": "@bah/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/local.ts",
+    "tipos": "tsc --noEmit",
+    "teste": "vitest run"
+  },
+  "dependencies": { "hono": "^5.0.7" },
+  "devDependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.18",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

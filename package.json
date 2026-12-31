@@ -1,0 +1,12 @@
+{
+  "name": "bah-cafe",
+  "private": true,
+  "packageManager": "pnpm@11.18.0",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "tipos": "pnpm -r --parallel run tipos",
+    "teste": "pnpm -r --parallel run teste",
+    "api": "pnpm --filter @bah/api dev",
+    "app": "pnpm --filter @bah/mobile start"
+  }
+}

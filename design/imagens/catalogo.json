@@ -1,0 +1,594 @@
+[
+  {
+    "arquivo": "imagens/batalha/bandeira-azul.webp",
+    "largura": 94,
+    "altura": 78,
+    "transparencia": true,
+    "descricao": "Bandeira pequena.",
+    "uso": "Placar: Centro Histórico e Rio Branco"
+  },
+  {
+    "arquivo": "imagens/batalha/bandeira-coral.webp",
+    "largura": 99,
+    "altura": 91,
+    "transparencia": true,
+    "descricao": "Bandeira pequena.",
+    "uso": "Placar: Cidade Baixa e São Geraldo"
+  },
+  {
+    "arquivo": "imagens/batalha/bandeira-coral-grande.webp",
+    "largura": 182,
+    "altura": 171,
+    "transparencia": true,
+    "descricao": "Bandeira grande com raios.",
+    "uso": "Não usada nas telas. Reserva"
+  },
+  {
+    "arquivo": "imagens/batalha/bandeira-mostarda.webp",
+    "largura": 94,
+    "altura": 85,
+    "transparencia": true,
+    "descricao": "Bandeira pequena.",
+    "uso": "Placar: Bom Fim e Auxiliadora"
+  },
+  {
+    "arquivo": "imagens/batalha/bandeira-verde.webp",
+    "largura": 95,
+    "altura": 72,
+    "transparencia": true,
+    "descricao": "Bandeira pequena.",
+    "uso": "Placar: Moinhos de Vento e Menino Deus"
+  },
+  {
+    "arquivo": "imagens/batalha/medalha-lider.webp",
+    "largura": 175,
+    "altura": 235,
+    "transparencia": true,
+    "descricao": "Medalha com coroa.",
+    "uso": "Batalha, cartão do líder (66px); Subiu de nível (168px)"
+  },
+  {
+    "arquivo": "imagens/cafes/casas.webp",
+    "largura": 144,
+    "altura": 144,
+    "transparencia": false,
+    "descricao": "Casas coloridas.",
+    "uso": "Miniatura e story"
+  },
+  {
+    "arquivo": "imagens/cafes/encontro.webp",
+    "largura": 144,
+    "altura": 144,
+    "transparencia": false,
+    "descricao": "Pessoas à mesa.",
+    "uso": "Story Encontros"
+  },
+  {
+    "arquivo": "imagens/cafes/fachada.webp",
+    "largura": 320,
+    "altura": 334,
+    "transparencia": false,
+    "descricao": "Recorte da fachada.",
+    "uso": "Miniatura de café"
+  },
+  {
+    "arquivo": "imagens/cafes/latte.webp",
+    "largura": 144,
+    "altura": 144,
+    "transparencia": false,
+    "descricao": "Latte visto de cima.",
+    "uso": "Miniatura, story e balão do mapa"
+  },
+  {
+    "arquivo": "imagens/cafes/livros.webp",
+    "largura": 330,
+    "altura": 232,
+    "transparencia": false,
+    "descricao": "Mesa com bolo e estante.",
+    "uso": "Miniatura de café e oferta"
+  },
+  {
+    "arquivo": "imagens/cafes/padoca.webp",
+    "largura": 336,
+    "altura": 232,
+    "transparencia": false,
+    "descricao": "Padaria com toldo.",
+    "uso": "Miniatura de café e oferta"
+  },
+  {
+    "arquivo": "imagens/cafes/pao-de-queijo.webp",
+    "largura": 328,
+    "altura": 232,
+    "transparencia": false,
+    "descricao": "Cesta de pão de queijo.",
+    "uso": "Miniatura de café e oferta"
+  },
+  {
+    "arquivo": "imagens/cafes/quadro.webp",
+    "largura": 144,
+    "altura": 144,
+    "transparencia": false,
+    "descricao": "Quadro-negro.",
+    "uso": "Miniatura e story"
+  },
+  {
+    "arquivo": "imagens/cafes/sobrado.webp",
+    "largura": 306,
+    "altura": 298,
+    "transparencia": false,
+    "descricao": "Sobrado com guarda-sol.",
+    "uso": "Miniatura de café e encontro"
+  },
+  {
+    "arquivo": "imagens/cafes/usina.webp",
+    "largura": 144,
+    "altura": 144,
+    "transparencia": false,
+    "descricao": "Usina do Gasômetro.",
+    "uso": "Story Orla"
+  },
+  {
+    "arquivo": "imagens/cenarios/camera-qr.webp",
+    "largura": 1000,
+    "altura": 653,
+    "transparencia": false,
+    "descricao": "Foto simulada da câmera com o QR na mesa. O texto \"Aponte para o QR\" faz parte da imagem.",
+    "uso": "Check-in e Presença confirmada (460px)"
+  },
+  {
+    "arquivo": "imagens/cenarios/fachada-cafe.webp",
+    "largura": 1079,
+    "altura": 528,
+    "transparencia": false,
+    "descricao": "Fachada de cafeteria genérica. Atenção: há dois círculos creme desenhados na arte, atrás dos botões Voltar e Compartilhar.",
+    "uso": "Ficha do café (380px)"
+  },
+  {
+    "arquivo": "imagens/cenarios/faixa-orla.webp",
+    "largura": 1134,
+    "altura": 236,
+    "transparencia": false,
+    "descricao": "Faixa da orla sem logo e sem cuia.",
+    "uso": "Perfil (394px, cortada em 82px de altura) e Perfil do amigo (640px)"
+  },
+  {
+    "arquivo": "imagens/cenarios/faixa-orla-mate.webp",
+    "largura": 1187,
+    "altura": 246,
+    "transparencia": false,
+    "descricao": "Faixa da orla com cuia, sem logo.",
+    "uso": "Comunidade (390px)"
+  },
+  {
+    "arquivo": "imagens/cenarios/mapa-porto-alegre.webp",
+    "largura": 2920,
+    "altura": 3440,
+    "transparencia": true,
+    "descricao": "Mapa ilustrado do centro expandido, sobre ruas reais. Bordas com transparência.",
+    "uso": "Mapa. Veja docs/06-mapa.md para o georreferenciamento"
+  },
+  {
+    "arquivo": "imagens/cenarios/maquete-bairros.webp",
+    "largura": 1090,
+    "altura": 600,
+    "transparencia": true,
+    "descricao": "Maquete da cidade com pinos coloridos.",
+    "uso": "Escolha do bairro (362px) e Pedido de localização (340px)"
+  },
+  {
+    "arquivo": "imagens/cenarios/orla-abertura.webp",
+    "largura": 942,
+    "altura": 532,
+    "transparencia": true,
+    "descricao": "Orla ampla com ipê, morro e veleiro.",
+    "uso": "Boas-vindas (567px, alinhada à direita, corte em 320px de altura)"
+  },
+  {
+    "arquivo": "imagens/cenarios/passaporte-poa.webp",
+    "largura": 706,
+    "altura": 250,
+    "transparencia": true,
+    "descricao": "Mapa dobrado com carimbo.",
+    "uso": "Perfil (214px) e Passaporte (226px)"
+  },
+  {
+    "arquivo": "imagens/cenarios/rua-bairro-lider.webp",
+    "largura": 482,
+    "altura": 296,
+    "transparencia": true,
+    "descricao": "Casario com igreja. A lateral esquerda some no cartão.",
+    "uso": "Batalha, cartão do líder (172px)"
+  },
+  {
+    "arquivo": "imagens/cenarios/topo-orla.webp",
+    "largura": 1124,
+    "altura": 313,
+    "transparencia": true,
+    "descricao": "Topo das abas: logo à esquerda e orla do Guaíba. O logo faz parte da imagem. O pé some no fundo.",
+    "uso": "Cafés, Check-in, Emblemas, Batalha, Recompensas (390px)"
+  },
+  {
+    "arquivo": "imagens/cenarios/topo-orla-mate.webp",
+    "largura": 1093,
+    "altura": 308,
+    "transparencia": true,
+    "descricao": "Topo com cuia de chimarrão, logo ao centro e orla. O logo faz parte da imagem.",
+    "uso": "Missões (390px)"
+  },
+  {
+    "arquivo": "imagens/emblemas/alma-do-centro-bloqueado.webp",
+    "largura": 247,
+    "altura": 259,
+    "transparencia": true,
+    "descricao": "Medalha cinza com cadeado.",
+    "uso": "Emblemas e detalhe, enquanto não conquistado"
+  },
+  {
+    "arquivo": "imagens/emblemas/alma-do-centro-conquistado.webp",
+    "largura": 247,
+    "altura": 258,
+    "transparencia": true,
+    "descricao": "Medalha colorida.",
+    "uso": "Emblemas (108px), detalhe (220px) e Emblema novo (280px de altura)"
+  },
+  {
+    "arquivo": "imagens/emblemas/cafezeiro-de-carteirinha-bloqueado.webp",
+    "largura": 250,
+    "altura": 261,
+    "transparencia": true,
+    "descricao": "Medalha cinza com cadeado.",
+    "uso": "Emblemas e detalhe, enquanto não conquistado"
+  },
+  {
+    "arquivo": "imagens/emblemas/cafezeiro-de-carteirinha-conquistado.webp",
+    "largura": 250,
+    "altura": 252,
+    "transparencia": true,
+    "descricao": "Medalha colorida.",
+    "uso": "Emblemas (108px), detalhe (220px) e Emblema novo (280px de altura)"
+  },
+  {
+    "arquivo": "imagens/emblemas/domingo-de-brique-bloqueado.webp",
+    "largura": 248,
+    "altura": 262,
+    "transparencia": true,
+    "descricao": "Medalha cinza com cadeado.",
+    "uso": "Emblemas e detalhe, enquanto não conquistado"
+  },
+  {
+    "arquivo": "imagens/emblemas/domingo-de-brique-conquistado.webp",
+    "largura": 248,
+    "altura": 261,
+    "transparencia": true,
+    "descricao": "Medalha colorida.",
+    "uso": "Emblemas (108px), detalhe (220px) e Emblema novo (280px de altura)"
+  },
+  {
+    "arquivo": "imagens/emblemas/explorador-do-bom-fim-bloqueado.webp",
+    "largura": 256,
+    "altura": 262,
+    "transparencia": true,
+    "descricao": "Medalha cinza com cadeado.",
+    "uso": "Emblemas e detalhe, enquanto não conquistado"
+  },
+  {
+    "arquivo": "imagens/emblemas/explorador-do-bom-fim-conquistado.webp",
+    "largura": 247,
+    "altura": 258,
+    "transparencia": true,
+    "descricao": "Medalha colorida.",
+    "uso": "Emblemas (108px), detalhe (220px) e Emblema novo (280px de altura)"
+  },
+  {
+    "arquivo": "imagens/emblemas/lenda-da-cidade-baixa-bloqueado.webp",
+    "largura": 248,
+    "altura": 272,
+    "transparencia": true,
+    "descricao": "Medalha cinza com cadeado.",
+    "uso": "Emblemas e detalhe, enquanto não conquistado"
+  },
+  {
+    "arquivo": "imagens/emblemas/lenda-da-cidade-baixa-conquistado.webp",
+    "largura": 248,
+    "altura": 274,
+    "transparencia": true,
+    "descricao": "Medalha colorida.",
+    "uso": "Emblemas (108px), detalhe (220px) e Emblema novo (280px de altura)"
+  },
+  {
+    "arquivo": "imagens/emblemas/madrugador-bloqueado.webp",
+    "largura": 256,
+    "altura": 262,
+    "transparencia": true,
+    "descricao": "Medalha cinza com cadeado.",
+    "uso": "Emblemas e detalhe, enquanto não conquistado"
+  },
+  {
+    "arquivo": "imagens/emblemas/madrugador-conquistado.webp",
+    "largura": 253,
+    "altura": 290,
+    "transparencia": true,
+    "descricao": "Medalha colorida.",
+    "uso": "Emblemas (108px), detalhe (220px) e Emblema novo (280px de altura)"
+  },
+  {
+    "arquivo": "imagens/emblemas/primeiro-gole-bloqueado.webp",
+    "largura": 256,
+    "altura": 262,
+    "transparencia": true,
+    "descricao": "Medalha cinza com cadeado.",
+    "uso": "Emblemas e detalhe, enquanto não conquistado"
+  },
+  {
+    "arquivo": "imagens/emblemas/primeiro-gole-conquistado.webp",
+    "largura": 252,
+    "altura": 284,
+    "transparencia": true,
+    "descricao": "Medalha colorida.",
+    "uso": "Emblemas (108px), detalhe (220px) e Emblema novo (280px de altura)"
+  },
+  {
+    "arquivo": "imagens/emblemas/volta-a-cidade-bloqueado.webp",
+    "largura": 246,
+    "altura": 260,
+    "transparencia": true,
+    "descricao": "Medalha cinza com cadeado.",
+    "uso": "Emblemas e detalhe, enquanto não conquistado"
+  },
+  {
+    "arquivo": "imagens/emblemas/volta-a-cidade-conquistado.webp",
+    "largura": 246,
+    "altura": 256,
+    "transparencia": true,
+    "descricao": "Medalha colorida.",
+    "uso": "Emblemas (108px), detalhe (220px) e Emblema novo (280px de altura)"
+  },
+  {
+    "arquivo": "imagens/flamulas/auxiliadora.webp",
+    "largura": 177,
+    "altura": 176,
+    "transparencia": true,
+    "descricao": "Flâmula do bairro.",
+    "uso": "Escolha do bairro, troca de time e Comunidade (50 a 56px)"
+  },
+  {
+    "arquivo": "imagens/flamulas/bom-fim.webp",
+    "largura": 177,
+    "altura": 181,
+    "transparencia": true,
+    "descricao": "Flâmula do bairro.",
+    "uso": "Escolha do bairro, troca de time e Comunidade (50 a 56px)"
+  },
+  {
+    "arquivo": "imagens/flamulas/centro-historico.webp",
+    "largura": 175,
+    "altura": 180,
+    "transparencia": true,
+    "descricao": "Flâmula do bairro.",
+    "uso": "Escolha do bairro, troca de time e Comunidade (50 a 56px)"
+  },
+  {
+    "arquivo": "imagens/flamulas/cidade-baixa.webp",
+    "largura": 172,
+    "altura": 177,
+    "transparencia": true,
+    "descricao": "Flâmula do bairro.",
+    "uso": "Escolha do bairro, troca de time e Comunidade (50 a 56px)"
+  },
+  {
+    "arquivo": "imagens/flamulas/menino-deus.webp",
+    "largura": 173,
+    "altura": 176,
+    "transparencia": true,
+    "descricao": "Flâmula do bairro.",
+    "uso": "Escolha do bairro, troca de time e Comunidade (50 a 56px)"
+  },
+  {
+    "arquivo": "imagens/flamulas/moinhos-de-vento.webp",
+    "largura": 177,
+    "altura": 180,
+    "transparencia": true,
+    "descricao": "Flâmula do bairro.",
+    "uso": "Escolha do bairro, troca de time e Comunidade (50 a 56px)"
+  },
+  {
+    "arquivo": "imagens/flamulas/rio-branco.webp",
+    "largura": 174,
+    "altura": 178,
+    "transparencia": true,
+    "descricao": "Flâmula do bairro.",
+    "uso": "Escolha do bairro, troca de time e Comunidade (50 a 56px)"
+  },
+  {
+    "arquivo": "imagens/flamulas/sao-geraldo.webp",
+    "largura": 177,
+    "altura": 177,
+    "transparencia": true,
+    "descricao": "Flâmula do bairro.",
+    "uso": "Escolha do bairro, troca de time e Comunidade (50 a 56px)"
+  },
+  {
+    "arquivo": "imagens/marca/logo.webp",
+    "largura": 734,
+    "altura": 377,
+    "transparencia": true,
+    "descricao": "Logo: pino com xícara, letreiro \"Bah, Café!\" e risco mostarda. Fundo transparente.",
+    "uso": "Boas-vindas (308px), escolha do bairro (104), mapa (122), Comunidade e Perfil (96)"
+  },
+  {
+    "arquivo": "imagens/missoes/explorador.webp",
+    "largura": 199,
+    "altura": 200,
+    "transparencia": false,
+    "descricao": "Bússola.",
+    "uso": "Missão Explorador"
+  },
+  {
+    "arquivo": "imagens/missoes/expresso-matinal.webp",
+    "largura": 199,
+    "altura": 200,
+    "transparencia": false,
+    "descricao": "Despertador.",
+    "uso": "Missão Expresso matinal"
+  },
+  {
+    "arquivo": "imagens/missoes/fregues-da-casa.webp",
+    "largura": 199,
+    "altura": 145,
+    "transparencia": false,
+    "descricao": "Xícara com grão.",
+    "uso": "Missão Freguês da casa"
+  },
+  {
+    "arquivo": "imagens/missoes/pe-na-estrada.webp",
+    "largura": 203,
+    "altura": 189,
+    "transparencia": false,
+    "descricao": "Placas de direção.",
+    "uso": "Missão Pé na estrada"
+  },
+  {
+    "arquivo": "imagens/missoes/rota-do-bairro.webp",
+    "largura": 199,
+    "altura": 150,
+    "transparencia": false,
+    "descricao": "Morro, trilha e pino.",
+    "uso": "Missão Rota do bairro"
+  },
+  {
+    "arquivo": "imagens/objetos/cappuccino.webp",
+    "largura": 478,
+    "altura": 307,
+    "transparencia": true,
+    "descricao": "Cappuccino com pano xadrez.",
+    "uso": "Recompensas (176px), Detalhe da oferta (440px), cupom e publicação"
+  },
+  {
+    "arquivo": "imagens/objetos/carimbo-parceiro.webp",
+    "largura": 323,
+    "altura": 252,
+    "transparencia": true,
+    "descricao": "Carimbo \"PARCEIRO\".",
+    "uso": "Recompensas, cupom (112px)"
+  },
+  {
+    "arquivo": "imagens/objetos/chemex.webp",
+    "largura": 276,
+    "altura": 242,
+    "transparencia": true,
+    "descricao": "Chemex, ramo de café e xícara. Recorte feito sobre fundo azul.",
+    "uso": "Missões, cartão patrocinado (112px). Use só sobre guaiba"
+  },
+  {
+    "arquivo": "imagens/objetos/duas-xicaras.webp",
+    "largura": 419,
+    "altura": 240,
+    "transparencia": true,
+    "descricao": "Duas xícaras brindando.",
+    "uso": "Comunidade, Dupla Dinâmica e estados vazios (190px)"
+  },
+  {
+    "arquivo": "imagens/objetos/graos.webp",
+    "largura": 80,
+    "altura": 79,
+    "transparencia": true,
+    "descricao": "Dois grãos: a moeda do app.",
+    "uso": "Recompensas (20 a 28px)"
+  },
+  {
+    "arquivo": "imagens/objetos/medalha-fregues.webp",
+    "largura": 136,
+    "altura": 164,
+    "transparencia": true,
+    "descricao": "Medalha com xícara e fitas.",
+    "uso": "Ficha do café (50px)"
+  },
+  {
+    "arquivo": "imagens/objetos/presente.webp",
+    "largura": 179,
+    "altura": 214,
+    "transparencia": true,
+    "descricao": "Caixa de presente com ramos.",
+    "uso": "Recompensas (56px) e Meus cupons vazio (130px)"
+  },
+  {
+    "arquivo": "imagens/objetos/selo-postal.webp",
+    "largura": 214,
+    "altura": 244,
+    "transparencia": true,
+    "descricao": "Selo postal com xícara.",
+    "uso": "Recompensas (76px) e Código por e-mail (120px)"
+  },
+  {
+    "arquivo": "imagens/objetos/xicara.webp",
+    "largura": 276,
+    "altura": 281,
+    "transparencia": true,
+    "descricao": "Xícara com vapor.",
+    "uso": "Busca sem resultado, erro, sem internet (170px) e feed (98px)"
+  },
+  {
+    "arquivo": "imagens/pessoas/avatar-juca.webp",
+    "largura": 128,
+    "altura": 128,
+    "transparencia": false,
+    "descricao": "Avatar de exemplo.",
+    "uso": "Comunidade, Amigos"
+  },
+  {
+    "arquivo": "imagens/pessoas/avatar-lia.webp",
+    "largura": 120,
+    "altura": 120,
+    "transparencia": false,
+    "descricao": "Avatar de exemplo.",
+    "uso": "Comunidade, Amigos"
+  },
+  {
+    "arquivo": "imagens/pessoas/avatar-marina.webp",
+    "largura": 136,
+    "altura": 136,
+    "transparencia": false,
+    "descricao": "Avatar de exemplo.",
+    "uso": "Comunidade"
+  },
+  {
+    "arquivo": "imagens/pessoas/avatar-perfil.webp",
+    "largura": 389,
+    "altura": 470,
+    "transparencia": true,
+    "descricao": "Avatar de exemplo com moldura e fita.",
+    "uso": "Perfil (138px)"
+  },
+  {
+    "arquivo": "imagens/pessoas/avatar-rafa.webp",
+    "largura": 132,
+    "altura": 132,
+    "transparencia": false,
+    "descricao": "Avatar de exemplo.",
+    "uso": "Adicionar amigos, avisos e escolha de avatar"
+  },
+  {
+    "arquivo": "imagens/pessoas/avatar-teo.webp",
+    "largura": 116,
+    "altura": 116,
+    "transparencia": false,
+    "descricao": "Avatar de exemplo.",
+    "uso": "Comunidade, Amigos"
+  },
+  {
+    "arquivo": "imagens/marca/logo.png",
+    "largura": 734,
+    "altura": 377,
+    "transparencia": true,
+    "descricao": "Logo em PNG, igual ao .webp.",
+    "uso": "Onde WebP não servir"
+  },
+  {
+    "arquivo": "imagens/marca/icone-app-referencia.png",
+    "largura": 408,
+    "altura": 408,
+    "transparencia": false,
+    "descricao": "Ícone do app recortado da arte. Só referência: precisa ser refeito em 1024×1024.",
+    "uso": "Lojas, depois de refeito"
+  }
+]

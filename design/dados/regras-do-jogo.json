@@ -1,0 +1,172 @@
+{
+  "nivel": {
+    "formula": "nivel = 1 + piso(raiz(xp / 60))",
+    "xpMinimo": "60 * (nivel - 1)^2",
+    "exemplos": {
+      "2": 60,
+      "3": 240,
+      "4": 540,
+      "5": 960,
+      "10": 4860
+    }
+  },
+  "checkin": {
+    "limite": "1 por café por dia, sem limite de cafés diferentes",
+    "xpPrimeiraVisita": 25,
+    "xpNovaVisita": 10,
+    "multiplicadorBairroLider": 1.5,
+    "arredondamento": "para o inteiro mais próximo, metade para cima (37,5 vira 38)",
+    "pontosBairro": 25
+  },
+  "emblemaXp": 50,
+  "renovacao": {
+    "diarias": "meia-noite",
+    "semanais": "segunda-feira, 0h"
+  },
+  "missoes": [
+    {
+      "id": "cedo",
+      "nome": "Expresso matinal",
+      "periodo": "diaria",
+      "descricao": "Check-in antes das 10h",
+      "alvo": 1,
+      "xp": 40,
+      "regra": "Um check-in hoje com hora menor que 10"
+    },
+    {
+      "id": "novo",
+      "nome": "Explorador",
+      "periodo": "diaria",
+      "descricao": "Descubra um café nunca visitado",
+      "alvo": 1,
+      "xp": 40,
+      "regra": "Um check-in hoje que seja o primeiro da pessoa naquele café"
+    },
+    {
+      "id": "rota",
+      "nome": "Rota do bairro",
+      "periodo": "semanal",
+      "descricao": "Visite 2 cafés num raio de 1 km",
+      "alvo": 2,
+      "xp": 80,
+      "regra": "Dois cafés diferentes na semana a até 1 km em linha reta"
+    },
+    {
+      "id": "tres",
+      "nome": "Pé na estrada",
+      "periodo": "semanal",
+      "descricao": "Check-in em 3 bairros diferentes",
+      "alvo": 3,
+      "xp": 120,
+      "regra": "Três bairros na semana. Zona Norte, Leste e Sul contam como um bairro cada"
+    },
+    {
+      "id": "fiel",
+      "nome": "Freguês da casa",
+      "periodo": "semanal",
+      "descricao": "Volte ao mesmo café em outro dia",
+      "alvo": 2,
+      "xp": 60,
+      "regra": "O mesmo café em dois dias diferentes da semana"
+    }
+  ],
+  "emblemas": [
+    {
+      "id": "gole",
+      "nome": "Primeiro gole",
+      "alvo": 1,
+      "regra": "Primeiro check-in",
+      "imagemConquistado": "imagens/emblemas/primeiro-gole-conquistado.webp",
+      "imagemBloqueado": "imagens/emblemas/primeiro-gole-bloqueado.webp"
+    },
+    {
+      "id": "bf",
+      "nome": "Explorador do Bom Fim",
+      "alvo": 5,
+      "regra": "5 cafés diferentes no Bom Fim",
+      "imagemConquistado": "imagens/emblemas/explorador-do-bom-fim-conquistado.webp",
+      "imagemBloqueado": "imagens/emblemas/explorador-do-bom-fim-bloqueado.webp"
+    },
+    {
+      "id": "cedo",
+      "nome": "Madrugador",
+      "alvo": 1,
+      "regra": "Check-in antes das 8h",
+      "imagemConquistado": "imagens/emblemas/madrugador-conquistado.webp",
+      "imagemBloqueado": "imagens/emblemas/madrugador-bloqueado.webp"
+    },
+    {
+      "id": "cb",
+      "nome": "Lenda da Cidade Baixa",
+      "alvo": 5,
+      "regra": "5 cafés diferentes na Cidade Baixa",
+      "imagemConquistado": "imagens/emblemas/lenda-da-cidade-baixa-conquistado.webp",
+      "imagemBloqueado": "imagens/emblemas/lenda-da-cidade-baixa-bloqueado.webp"
+    },
+    {
+      "id": "ce",
+      "nome": "Alma do Centro",
+      "alvo": 8,
+      "regra": "8 cafés diferentes no Centro Histórico",
+      "imagemConquistado": "imagens/emblemas/alma-do-centro-conquistado.webp",
+      "imagemBloqueado": "imagens/emblemas/alma-do-centro-bloqueado.webp"
+    },
+    {
+      "id": "brique",
+      "nome": "Domingo de Brique",
+      "alvo": 1,
+      "regra": "Check-in num domingo, no Bom Fim ou na Farroupilha",
+      "imagemConquistado": "imagens/emblemas/domingo-de-brique-conquistado.webp",
+      "imagemBloqueado": "imagens/emblemas/domingo-de-brique-bloqueado.webp"
+    },
+    {
+      "id": "volta",
+      "nome": "Volta à cidade",
+      "alvo": 8,
+      "regra": "Check-in em 8 bairros",
+      "imagemConquistado": "imagens/emblemas/volta-a-cidade-conquistado.webp",
+      "imagemBloqueado": "imagens/emblemas/volta-a-cidade-bloqueado.webp"
+    },
+    {
+      "id": "vinte",
+      "nome": "Cafezeiro de carteirinha",
+      "alvo": 25,
+      "regra": "25 cafés diferentes",
+      "imagemConquistado": "imagens/emblemas/cafezeiro-de-carteirinha-conquistado.webp",
+      "imagemBloqueado": "imagens/emblemas/cafezeiro-de-carteirinha-bloqueado.webp"
+    }
+  ],
+  "propostas": {
+    "aviso": "Valores usados no desenho das telas 19 a 56. Confirmar com o dono do produto. Veja docs/10-pendencias.md",
+    "distanciaMaximaCheckinMetros": 100,
+    "duplaDinamica": {
+      "xpPorPessoa": 30,
+      "condicao": "As duas pessoas fazem check-in no mesmo café e no mesmo dia",
+      "validadeConvite": "até domingo"
+    },
+    "cupom": {
+      "validadeDias": 7,
+      "usos": 1
+    },
+    "codigoLogin": {
+      "digitos": 6
+    },
+    "publicacaoMaxCaracteres": 180,
+    "comentarioMaxCaracteres": 140,
+    "nomeMaxCaracteres": 14
+  },
+  "batalha": {
+    "bairros": [
+      "Bom Fim",
+      "Cidade Baixa",
+      "Centro Histórico",
+      "Moinhos de Vento",
+      "Auxiliadora",
+      "Rio Branco",
+      "Menino Deus",
+      "São Geraldo"
+    ],
+    "pontos": "25 por check-in, para o bairro do café",
+    "periodo": "semana, de segunda a domingo"
+  }
+}
