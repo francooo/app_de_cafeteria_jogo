@@ -1,0 +1,26 @@
+name: iOS (simulador)
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  compilar:
+    # Só prova que o código compila no iOS. O resultado não instala em iPhone.
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - working-directory: apps/mobile
+        run: pnpm exec expo prebuild --platform ios
+      - working-directory: apps/mobile/ios
+        run: |
+          set -o pipefail
+          ESPACO="$(ls -d *.xcworkspace)"
+          xcodebuild -workspace "$ESPACO" -scheme "${ESPACO%.xcworkspace}" -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -40

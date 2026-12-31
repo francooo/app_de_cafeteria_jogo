@@ -1,0 +1,62 @@
+/* Bah, Café! — variáveis geradas de tokens.json */
+@font-face{font-family:"DynaPuff";font-weight:700;src:url(../fontes/DynaPuff-700.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;src:url(../fontes/BricolageGrotesque-700.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;src:url(../fontes/BricolageGrotesque-800.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:200 1000;src:url(../fontes/Nunito-variavel.woff2) format("woff2")}
+:root {
+  /* color */
+  --espresso: #3b2416;
+  --latte: #faebdc;
+  --creme: #fdf3e8;
+  --bege: #f5dfc6;
+  --bege-forte: #f1d9b8;
+  --trilho: #e3cdb2;
+  --contorno: #a98058;
+  --mostarda: #f2b705;
+  --mostarda-funda: #d99a00;
+  --manteiga: #fbe3a6;
+  --guaiba: #2e6f95;
+  --guaiba-fundo: #235673;
+  --chimarrao: #4f7a3a;
+  --coral: #d9483b;
+  --coral-botao: #cc4034;
+  --coral-fundo: #a32e23;
+  --coral-claro: #f9d6c9;
+  --fora-filtro: #c4a98a;
+  --creme-claro: #fff8ec;
+  --madeira: #7a4a2b;
+  --divisoria: #e3c7a3;
+  --pino-visitar: #4a2413;
+  --pino-visitado: #e0a100;
+  --agua: #3a83a8;
+  --texto-dica: #7a5c46;
+  /* spacing */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 10px;
+  --esp-4: 14px;
+  --topo-seguro: 44px;
+  --alvo: 48px;
+  --barra-nav: 96px;
+  /* radius */
+  --raio-foto: 16px;
+  --raio-missao: 20px;
+  --raio-cartao: 22px;
+  --raio-folha: 30px;
+  /* shadow */
+  --sombra-cartao: 0 2px 9px rgba(120,72,30,0.14), inset 0 0 0 1.5px rgba(255,255,255,0.7);
+  --sombra-flutua: 0 4px 12px rgba(59,36,22,0.3);
+  --aresta-mostarda: inset 0 -5px 0 #d99a00, 0 4px 10px rgba(120,72,30,0.22);
+  --font-letreiro: DynaPuff, "Trebuchet MS", sans-serif;
+  --font-titulo: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-texto: Nunito, "Trebuchet MS", sans-serif;
+}
+.txt-tela { font-family: var(--font-letreiro); font-size: 44px; line-height: 46px; font-weight: 700; }
+.txt-cafe { font-family: var(--font-letreiro); font-size: 33px; line-height: 36px; font-weight: 700; }
+.txt-botao { font-family: var(--font-letreiro); font-size: 22px; line-height: 28px; font-weight: 700; }
+.txt-cartao { font-family: var(--font-letreiro); font-size: 18px; line-height: 23px; font-weight: 700; }
+.txt-nome { font-family: var(--font-titulo); font-size: 17px; line-height: 21px; font-weight: 800; }
+.txt-xp { font-family: var(--font-titulo); font-size: 14px; line-height: 19px; font-weight: 800; }
+.txt-corpo { font-family: var(--font-texto); font-size: 16px; line-height: 23px; font-weight: 600; }
+.txt-apoio { font-family: var(--font-texto); font-size: 14px; line-height: 19px; font-weight: 600; }
+.txt-aba { font-family: var(--font-texto); font-size: 12.5px; line-height: 16px; font-weight: 700; }
