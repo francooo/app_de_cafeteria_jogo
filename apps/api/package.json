@@ -11,13 +11,13 @@
     "db:cafes": "tsx src/db/carregar-cafes.ts"
   },
   "dependencies": {
+    "@bah/regras": "workspace:*",
     "hono": "^5.0.7",
     "drizzle-orm": "^0.45.4",
     "jose": "^6.3.1",
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@bah/regras": "workspace:*",
     "@hono/node-server": "^2.2.0",
     "@types/node": "^24.0.0",
     "tsx": "^4.23.18",
