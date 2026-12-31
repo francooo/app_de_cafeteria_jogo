@@ -1,0 +1,41 @@
+const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'https://app-de-cafeteria-jogo.vercel.app';
+
+export type Pessoa = {
+  id: string; email: string; nome: string | null; time: string | null; avatar: string; xp: number; cadastroCompleto: boolean;
+};
+
+/** `status` 0 quer dizer que não houve resposta: sem internet ou demora demais. */
+export class ErroApi extends Error {
+  constructor(readonly status: number, readonly codigo: string) { super(`${status} ${codigo}`); }
+}
+
+async function chamar<T>(metodo: string, caminho: string, token: string | null, corpo?: object): Promise<T> {
+  const controle = new AbortController();
+  const prazo = setTimeout(() => controle.abort(), 15_000);
+  try {
+    const r = await fetch(BASE + caminho, {
+      method: metodo,
+      signal: controle.signal,
+      headers: { ...(token && { Authorization: `Bearer ${token}` }), ...(corpo && { 'Content-Type': 'application/json' }) },
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    });
+    if (!r.ok) {
+      const erro = (await r.json().catch(() => null)) as { erro?: string } | null;
+      throw new ErroApi(r.status, erro?.erro ?? 'desconhecido');
+    }
+    return (r.status === 204 ? undefined : await r.json()) as T;
+  } catch (e) {
+    throw e instanceof ErroApi ? e : new ErroApi(0, 'sem_conexao');
+  } finally {
+    clearTimeout(prazo);
+  }
+}
+
+export const api = {
+  entrarComGoogle: (idToken: string) =>
+    chamar<{ token: string; pessoa: Pessoa }>('POST', '/v1/auth/google', null, { idToken }),
+  sair: (token: string) => chamar<void>('POST', '/v1/auth/sair', token),
+  eu: (token: string) => chamar<{ pessoa: Pessoa }>('GET', '/v1/eu', token),
+  mudar: (token: string, dados: { nome?: string; time?: string }) =>
+    chamar<{ pessoa: Pessoa }>('PATCH', '/v1/eu', token, dados),
+};

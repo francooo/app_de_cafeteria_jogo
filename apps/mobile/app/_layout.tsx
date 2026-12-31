@@ -10,6 +10,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ProvedorSessao, useSessao } from '../src/sessao/Sessao';
 import { cores } from '../src/tema/tokens';
 
 void SplashScreen.preventAutoHideAsync();
@@ -24,17 +25,37 @@ export default function Layout() {
     Nunito_800ExtraBold,
   });
 
-  // Se as letras falharem, o app abre com a letra do sistema em vez de travar.
-  const pode = prontas || erro !== null;
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <ProvedorSessao>
+        {/* Se as letras falharem, o app abre com a letra do sistema em vez de travar. */}
+        <Telas letrasProntas={prontas || erro !== null} />
+      </ProvedorSessao>
+    </SafeAreaProvider>
+  );
+}
+
+function Telas({ letrasProntas }: { letrasProntas: boolean }) {
+  const { carregando, eu } = useSessao();
+  const pode = letrasProntas && !carregando;
   useEffect(() => {
     if (pode) void SplashScreen.hideAsync();
   }, [pode]);
   if (!pode) return null;
 
   return (
-    <SafeAreaProvider>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.latte } }} />
-    </SafeAreaProvider>
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.latte } }}>
+      <Stack.Protected guard={eu === null}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="entrar" />
+      </Stack.Protected>
+      <Stack.Protected guard={eu !== null && !eu.cadastroCompleto}>
+        <Stack.Screen name="bairro" />
+      </Stack.Protected>
+      <Stack.Protected guard={eu !== null && eu.cadastroCompleto}>
+        <Stack.Screen name="inicio" />
+      </Stack.Protected>
+    </Stack>
   );
 }

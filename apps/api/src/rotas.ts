@@ -7,6 +7,11 @@ import { cafe, pessoa, sessao } from './db/schema.js';
 import type { ContaGoogle, VerificarGoogle } from './google.js';
 
 const DIAS_DE_SESSAO = 90;
+/** Mesma lista de BAIRROS_BATALHA em packages/regras; um teste garante que não se separem. */
+export const TIMES: readonly string[] = [
+  'Bom Fim', 'Cidade Baixa', 'Centro Histórico', 'Moinhos de Vento',
+  'Auxiliadora', 'Rio Branco', 'Menino Deus', 'São Geraldo',
+];
 const hash = (token: string) => createHash('sha256').update(token).digest('hex');
 
 type Pessoa = typeof pessoa.$inferSelect;
@@ -68,6 +73,25 @@ export function criarRotas(banco: () => Banco, verificarGoogle: VerificarGoogle)
   });
 
   r.get('/v1/eu', logado, (c) => c.json({ pessoa: publica(c.get('eu')) }));
+
+  r.patch('/v1/eu', logado, async (c) => {
+    const corpo = ((await c.req.json().catch(() => null)) ?? {}) as { nome?: unknown; time?: unknown };
+    const mudancas: { nome?: string; time?: string } = {};
+    if (corpo.nome !== undefined) {
+      const nome = typeof corpo.nome === 'string' ? corpo.nome.normalize('NFC').trim().replace(/\s+/g, ' ') : '';
+      const letras = [...nome].length;
+      if (letras < 2 || letras > 14 || /\p{C}/u.test(nome)) return c.json({ erro: 'nome_invalido' }, 400);
+      mudancas.nome = nome;
+    }
+    if (corpo.time !== undefined) {
+      if (typeof corpo.time !== 'string' || !TIMES.includes(corpo.time)) return c.json({ erro: 'time_invalido' }, 400);
+      mudancas.time = corpo.time;
+    }
+    if (Object.keys(mudancas).length === 0) return c.json({ erro: 'dados_invalidos' }, 400);
+    const [nova] = await banco().update(pessoa).set(mudancas).where(eq(pessoa.id, c.get('eu').id)).returning();
+    if (!nova) return c.json({ erro: 'nao_autenticado' }, 401); // conta excluída neste instante
+    return c.json({ pessoa: publica(nova) });
+  });
 
   // Dados abertos e iguais para todos: a Vercel guarda por 5 minutos.
   r.get('/v1/cafes', async (c) => {

@@ -4,7 +4,7 @@ const config: ExpoConfig = {
   name: 'Bah, Café!',
   slug: 'bah-cafe',
   scheme: 'bahcafe',
-  version: '0.1.0',
+  version: '0.2.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/marca/icone.png',
@@ -23,6 +23,8 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     'expo-font',
+    // O token de sessão não vai para o backup do Google: a chave que o abre não sai do aparelho.
+    ['expo-secure-store', { configureAndroidBackup: true }],
     ['expo-splash-screen', { image: './assets/marca/abertura.png', imageWidth: 220, backgroundColor: '#faebdc' }],
   ],
 };
