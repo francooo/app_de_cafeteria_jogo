@@ -22,6 +22,10 @@ As bordas norte, leste e sul somem em 120 pixels. A imagem cobre só o centro ex
 
 **Projeção:** a imagem usa graus iguais nos dois eixos, e não Web Mercator. Em Mapbox, Google Maps ou MapLibre, sobreponha pelos quatro cantos acima. Nessa área a diferença é pequena, mas confira alguns pinos.
 
+## O resto da cidade
+
+No app, a cidade inteira é desenhada no mesmo traço por `scripts/mapa/`, com ruas, parques, água e bairros do OpenStreetMap, e a ilustração entra por cima no centro. O resultado são quadros em `apps/mobile/assets/mapa/`.
+
 ## Dois caminhos
 
 1. **Imagem própria**, como no protótipo: imagem, pinos por cima, arraste e zoom. Fiel ao desenho, mas limitada ao centro e pouco nítida em zoom alto.
@@ -46,7 +50,7 @@ A escolha é do dono do produto (`10-pendencias.md`).
 
 - O bairro em destaque recebe preenchimento `mostarda` a 30% e contorno `#F7C51E`. Sem filtro, é o líder. Com filtro, é o escolhido.
 - Sobre ele, a placa com o nome. Se for o líder, também a etiqueta "Bairro líder" e a coroa. A placa some com um café selecionado.
-- Os rótulos são pílulas `creme` com texto de 13px. Zona Norte, Leste e Sul só aparecem bem afastadas e não têm contorno: são grupos dos demais bairros.
+- Os rótulos são pílulas `creme` com texto de 13px. Os 94 bairros oficiais e o aeroporto têm contorno e nome.
 
 ## Câmera
 

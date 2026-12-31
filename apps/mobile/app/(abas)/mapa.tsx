@@ -88,7 +88,7 @@ export default function TelaMapa() {
           >
             <Pino cor={cores.mostardaFunda} />
             <Text style={s.pilulaNome} numberOfLines={1} maxFontSizeMultiplier={1.2}>{bairro ?? 'Porto Alegre'}</Text>
-            <Text style={s.pilulaConta} maxFontSizeMultiplier={1.2}>{visitadosAqui}/{doBairro.length} visitados</Text>
+            <Text style={s.pilulaConta} maxFontSizeMultiplier={1.2}>{doBairro.length ? `${visitadosAqui}/${doBairro.length} visitados` : 'nenhum café'}</Text>
             <Icone nome="setaBaixo" tamanho={18} />
           </Pressable>
           {bairro && <BotaoRedondo icone="fechar" rotulo="Limpar filtro" tamanho={20} aoTocar={() => setBairro(null)} estilo={s.sombra} />}

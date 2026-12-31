@@ -1,0 +1,157 @@
+<!doctype html><meta charset="utf-8"><script>
+// Desenha a cidade no traço da ilustração original. Casas, prédios e árvores são decoração, em posição sorteada
+// (sempre a mesma, pela semente). Chamado por desenhar.py; as medidas são em unidades do mapa (0,0001 grau).
+let D, M, itens;
+let semente = 7;
+const sorte = () => { semente = (semente + 0x6d2b79f5) | 0; let t = Math.imul(semente ^ (semente >>> 15), 1 | semente); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const caminho = (aneis) => { const p = new Path2D(); for (const r of aneis) { r.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); } return p; };
+const traco = (l) => { const p = new Path2D(); l.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); return p; };
+const caixa = (ps) => { let a = [1e9, 1e9, -1e9, -1e9]; for (const r of ps) for (const [x, y] of r) a = [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)]; return a; };
+const cruza = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+
+const X0 = -512, Y0 = -768, W = 2900, H = 3500; // tudo o que é Porto Alegre
+function preparar(dados) {
+  D = dados;
+  for (const k of ['terra', 'agua']) D[k] = D[k].map((r) => ({ c: caixa(r), p: caminho(r) }));
+  D.verde = D.verde.map((v) => ({ ...v, c: caixa(v.aneis), p: caminho(v.aneis) }));
+  D.rios = D.rios.map((r) => ({ ...r, c: caixa([r.p]), p: traco(r.p) }));
+  // A água da ilustração original cobre as ilhas; ela vale em todo o seu retângulo, menos nelas.
+  D.ilhas = caminho(D.ilhas);
+  D.original = new Path2D(); D.original.rect(30, -90, 730, 860); D.original.addPath(D.ilhas);
+  D.aeroporto = caminho(D.aeroporto); D.pistas = D.pistas.map(traco);
+  // Grade de trechos de rua, para saber a distância até a mais próxima.
+  const G = new Map(), CEL = 16;
+  for (const r of D.ruas) for (let i = 1; i < r.p.length; i++) {
+    const [a, b] = [r.p[i - 1], r.p[i]], s = [a[0], a[1], b[0], b[1], r.l / 2];
+    for (let gx = Math.floor((Math.min(a[0], b[0]) - 12) / CEL); gx <= Math.floor((Math.max(a[0], b[0]) + 12) / CEL); gx++)
+      for (let gy = Math.floor((Math.min(a[1], b[1]) - 12) / CEL); gy <= Math.floor((Math.max(a[1], b[1]) + 12) / CEL); gy++) {
+        const k = gx * 10000 + gy; G.has(k) ? G.get(k).push(s) : G.set(k, [s]);
+      }
+  }
+  const rua = (x, y) => { let m = 99; for (const [a, b, c, d, l] of G.get(Math.floor(x / CEL) * 10000 + Math.floor(y / CEL)) || []) { const q = (c - a) ** 2 + (d - b) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / q)); m = Math.min(m, Math.hypot(x - a - t * (c - a), y - b - t * (d - b)) - l); } return m; };
+  D.ruas = D.ruas.map((r) => ({ ...r, c: caixa([r.p]), p: traco(r.p) }));
+  // Máscara: vermelho = terra; verde = 80 campo, 160 parque, 240 mata; azul = água e pistas.
+  const c = new OffscreenCanvas(W, H), g = c.getContext('2d', { willReadFrequently: true });
+  g.translate(-X0, -Y0);
+  g.fillStyle = '#f00'; for (const t of D.terra) g.fill(t.p, 'evenodd');
+  g.globalCompositeOperation = 'source-atop'; // verde e água só dentro da cidade
+  for (const [t, v] of [['campo', 80], ['parque', 160], ['mata', 240]]) { g.fillStyle = `rgb(255,${v},0)`; for (const x of D.verde) if (x.tipo === t) g.fill(x.p, 'evenodd'); }
+  g.fillStyle = '#00f'; g.strokeStyle = '#00f'; for (const a of D.agua) g.fill(a.p, 'evenodd');
+  for (const r of D.rios) { g.lineWidth = r.l + 2; g.stroke(r.p); }
+  g.fill(D.aeroporto, 'evenodd');
+  M = g.getImageData(0, 0, W, H).data;
+  const naIlha = (x, y) => g.isPointInPath(D.ilhas, x - X0, y - Y0, 'evenodd');
+  const em = (x, y) => { const i = ((Math.round(y - Y0) * W) + Math.round(x - X0)) * 4; return [M[i] || 0, M[i + 1] || 0, M[i + 2] || 0]; };
+
+  itens = [];
+  const ocupado = new Map(), chave = (x, y) => Math.floor(x / 10) * 10000 + Math.floor(y / 10);
+  const cabe = (x, y, r) => { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const o of ocupado.get(chave(x + i * 10, y + j * 10)) || []) if (Math.hypot(o[0] - x, (o[1] - y) * 1.25) < o[2] + r) return false; return true; };
+  const por = (tipo, x, y, r) => { itens.push({ tipo, x, y, v: sorte(), e: 0.88 + sorte() * 0.24 }); const k = chave(x, y); ocupado.has(k) ? ocupado.get(k).push([x, y, r]) : ocupado.set(k, [[x, y, r]]); };
+  for (let n = 0; n < 1600000; n++) {
+    const x = X0 + sorte() * W, y = Y0 + sorte() * H, [terra, verde, azul] = em(x, y);
+    if (terra < 200 || azul > 60) continue;
+    const d = rua(x, y), centro = Math.hypot(x - 400, y - 250);
+    if (verde > 200) { if (d > 1.5 && sorte() < 0.5 && cabe(x, y, 2.2)) por('arvore', x, y, 2.2); continue; }
+    if (verde > 120) { if (d > 1.5 && sorte() < 0.16 && cabe(x, y, 2.8)) por('arvore', x, y, 2.8); continue; }
+    if (verde > 40) { if (d > 1.5 && sorte() < 0.03 && cabe(x, y, 4)) por('arvore', x, y, 4); continue; }
+    if (d > 13) { if (sorte() < 0.05 && cabe(x, y, 3)) por('arvore', x, y, 3); continue; }
+    if (em(x, y - 6)[2] > 60 || em(x, y + 3)[2] > 60) continue;
+    const s = sorte();
+    if (s < 0.3) { if (d > 1 && cabe(x, y, 1.9)) por('arvore', x, y, 1.9); }
+    else if (d > 1.6 && cabe(x, y, 3.7)) por(s > 1 - 0.3 * Math.max(0.12, 1 - centro / 1100) ? 'predio' : 'casa', x, y, 3.7);
+  }
+  // No miolo da ilustração original já há casas e árvores.
+  itens = itens.filter((i) => !(i.x > 44 && i.x < 746 && i.y > -66 && i.y < 764) || naIlha(i.x, i.y));
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  itens.sort((a, b) => a.y - b.y);
+  return itens.length;
+}
+
+const poli = (g, cor, ...p) => { g.fillStyle = cor; g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.fill(); };
+const sombra = (g, x, y, rx, ry) => { g.fillStyle = 'rgba(110,80,45,.22)'; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+const PAREDES = [['#f3e6cc', '#d9c6a4'], ['#f0d489', '#d3ae5c'], ['#e8bd96', '#c99870'], ['#efc9a4', '#d2a67f']];
+const PREDIOS = [['#dedbdf', '#b3b1c0', '#8e96a8'], ['#efcf80', '#cfa44f', '#8d7b52'], ['#dc9f87', '#b9715c', '#8a6a68'], ['#e6e0d6', '#bfb7ab', '#8f959c']];
+const COPAS = [['#3f7a35', '#2b5a2a', '#5f9a48'], ['#7d9a35', '#5b7527', '#9db84d'], ['#4f8a3c', '#35662c', '#70a852'], ['#8d6fcb', '#6a4fa6', '#ae94e0'], ['#f0ae1c', '#cf8a0c', '#fbcb4d']];
+const desenhos = {
+  casa(g, v) {
+    const w = 22 + v * 6, [p, l] = PAREDES[Math.floor(v * 97) % 4];
+    sombra(g, 5, 1, w * 0.72, 4.5);
+    g.translate(-w / 2 - 3, 0);
+    poli(g, p, [0, 0], [w, 0], [w, -13], [0, -13]);
+    poli(g, l, [w, 0], [w + 9, -3.5], [w + 9, -15], [w, -13]);
+    poli(g, '#c4552f', [-2, -12], [5, -22], [w + 5, -22], [w + 0.5, -12]);
+    poli(g, '#a03e22', [w + 0.5, -12], [w + 5, -22], [w + 11.5, -14.5]);
+    g.strokeStyle = 'rgba(130,45,20,.45)'; g.lineWidth = 1; g.beginPath(); g.moveTo(1, -16.5); g.lineTo(w + 2.5, -16.5); g.stroke();
+    g.fillStyle = '#2f7891'; g.fillRect(w * 0.42, -8.5, 4.5, 8.5);
+    g.fillStyle = '#5e5348'; g.fillRect(w * 0.14, -8.5, 4, 4); g.fillRect(w * 0.74, -8.5, 4, 4);
+  },
+  predio(g, v) {
+    const w = 21, h = 34 + v * 16, [p, l, j] = PREDIOS[Math.floor(v * 89) % 4];
+    sombra(g, 6, 1, 21, 5);
+    g.translate(-w / 2 - 4, 0);
+    poli(g, p, [0, 0], [w, 0], [w, -h], [0, -h]);
+    poli(g, l, [w, 0], [w + 10, -4], [w + 10, -h - 4], [w, -h]);
+    poli(g, '#f4eee4', [0, -h], [w, -h], [w + 10, -h - 4], [10, -h - 4]);
+    g.fillStyle = j;
+    for (let y = -h + 5; y < -5; y += 8) { for (let i = 0; i < 3; i++) g.fillRect(3 + i * 6, y, 3.4, 4); }
+    g.globalAlpha = 0.7; for (let y = -h + 4; y < -7; y += 8) poli(g, j, [w + 2, y + 1], [w + 8, y - 1.4], [w + 8, y + 2.2], [w + 2, y + 4.6]); g.globalAlpha = 1;
+  },
+  arvore(g, v) {
+    const s = Math.floor(v * 1000) % 100, [m, e, c] = COPAS[s < 42 ? 0 : s < 66 ? 1 : s < 90 ? 2 : s < 95 ? 3 : 4];
+    sombra(g, 2, 0, 9, 3.2);
+    g.fillStyle = '#6b4526'; g.fillRect(-1.2, -7, 2.4, 7);
+    const bola = (cor, x, y, r) => { g.fillStyle = cor; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+    bola(e, -4.5, -9, 5); bola(e, 4.5, -9, 5); bola(e, 0, -10, 6);
+    bola(m, -4, -11, 4.7); bola(m, 4, -11, 4.7); bola(m, 0, -14.5, 5.6);
+    bola(c, -2.5, -15.5, 2.4); bola(c, -5, -12, 1.6); bola(c, 3, -12.5, 1.6);
+  },
+};
+
+/** Um quadro de `lado` unidades a partir de x, y. */
+async function quadro(x, y, lado, original, ESC) {
+  const c = new OffscreenCanvas(lado * ESC, lado * ESC), g = c.getContext('2d'), v = [x - 14, y - 14, x + lado + 14, y + lado + 16];
+  g.setTransform(ESC, 0, 0, ESC, -x * ESC, -y * ESC);
+  g.lineJoin = g.lineCap = 'round';
+  const terra = D.terra.filter((t) => cruza(t.c, v));
+  g.strokeStyle = '#a98660'; g.lineWidth = 5; g.save(); g.translate(0, 2); for (const t of terra) g.stroke(t.p); g.restore();
+  g.strokeStyle = '#f8edd8'; g.lineWidth = 3; for (const t of terra) g.stroke(t.p);
+  g.fillStyle = g.strokeStyle = '#e8d9b9'; g.lineWidth = 0.8;
+  for (const t of terra) { g.fill(t.p, 'evenodd'); g.stroke(t.p); } // o traço fecha as frestas entre bairros vizinhos
+  // Verde, água e ruas só valem dentro da cidade.
+  for (const [tipo, cor, borda] of [['campo', '#c3cb8c', '#b3bd7a'], ['parque', '#8fb055', '#6f9a43'], ['mata', '#7fa34c', '#6b8f3f']]) {
+    g.fillStyle = cor; g.strokeStyle = borda; g.lineWidth = 0.9;
+    for (const a of D.verde) if (a.tipo === tipo && cruza(a.c, v)) { g.fill(a.p, 'evenodd'); g.stroke(a.p); }
+  }
+  g.fillStyle = '#d5d6b0'; g.fill(D.aeroporto, 'evenodd');
+  g.strokeStyle = '#a9a69d'; g.lineCap = 'butt'; for (const p of D.pistas) { g.lineWidth = 5; g.stroke(p); }
+  g.strokeStyle = '#f3efe4'; g.setLineDash([4, 4]); for (const p of D.pistas) { g.lineWidth = 0.6; g.stroke(p); } g.setLineDash([]); g.lineCap = 'round';
+  g.strokeStyle = '#3a83a8'; for (const r of D.rios) if (cruza(r.c, v)) { g.lineWidth = r.l; g.stroke(r.p); }
+  const agua = D.agua.filter((a) => cruza(a.c, v));
+  g.strokeStyle = '#d9c49a'; g.lineWidth = 2.4; for (const a of agua) g.stroke(a.p);
+  g.fillStyle = '#3a83a8'; for (const a of agua) g.fill(a.p, 'evenodd');
+  const ruas = D.ruas.filter((r) => cruza(r.c, v));
+  g.strokeStyle = '#cbb68e'; for (const r of ruas) { g.lineWidth = r.l + 0.9; g.stroke(r.p); }
+  g.strokeStyle = '#fef5e6'; for (const r of ruas) { g.lineWidth = r.l; g.stroke(r.p); }
+  // Recorta na cidade, com folga para a beirada; a água do lago fica por conta do fundo do app.
+  g.globalCompositeOperation = 'destination-in'; g.fillStyle = g.strokeStyle = '#000';
+  const tudo = new Path2D(); for (const t of terra) tudo.addPath(t.p);
+  const m = new OffscreenCanvas(c.width, c.height), h = m.getContext('2d');
+  h.setTransform(g.getTransform()); h.lineJoin = 'round'; h.lineWidth = 3; h.fill(tudo, 'nonzero'); h.stroke(tudo); h.translate(0, 2); h.lineWidth = 5; h.stroke(tudo);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(m, 0, 0);
+  // Por baixo de tudo, as cidades vizinhas e a água, sem detalhes.
+  g.globalCompositeOperation = 'destination-over'; g.setTransform(ESC, 0, 0, ESC, -x * ESC, -y * ESC);
+  g.fillStyle = '#3a83a8'; for (const a of agua) g.fill(a.p, 'evenodd');
+  g.fillStyle = '#dccbab'; g.fillRect(v[0], v[1], v[2] - v[0], v[3] - v[1]);
+  g.globalCompositeOperation = 'source-over';
+  for (const i of itens) {
+    if (i.x < v[0] || i.x > v[2] || i.y < v[1] || i.y > v[3]) continue;
+    g.setTransform(i.e, 0, 0, i.e, (i.x - x) * ESC, (i.y - y) * ESC);
+    desenhos[i.tipo](g, i.v);
+  }
+  g.setTransform(ESC, 0, 0, ESC, -x * ESC, -y * ESC);
+  if (cruza([30, -90, 760, 770], v)) { g.save(); g.clip(D.original, 'evenodd'); g.drawImage(original, 30, -90, 730, 860); g.restore(); }
+  const b = await c.convertToBlob({ type: 'image/png' });
+  const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768));
+  return btoa(s);
+}
+</script>

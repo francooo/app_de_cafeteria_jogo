@@ -1,5 +1,5 @@
 name: Banco
-# A Vercel publica a API sozinha, pela integração com o GitHub. Aqui só entram as tabelas.
+# A Vercel publica a API sozinha, pela integração com o GitHub. Aqui entram as tabelas e a lista de cafés.
 # Migrações devem ser compatíveis com a versão anterior da API, porque as duas coisas correm em paralelo.
 on:
   workflow_run:
@@ -29,3 +29,5 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @bah/api db:migrar
+      # Atualiza os cafés pelo id, a partir de design/dados. Não apaga nem reabre café desativado.
+      - run: pnpm --filter @bah/api db:cafes

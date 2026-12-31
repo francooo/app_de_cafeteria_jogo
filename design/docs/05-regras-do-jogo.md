@@ -43,7 +43,7 @@ A barra mostra o XP total sobre o XP do próximo nível (720/960 = 75%), e não 
 | Freguês da casa | Semanal | O mesmo café em 2 dias da semana | 60 |
 
 - Diárias renovam à meia-noite, e semanais, na segunda-feira.
-- Em Pé na estrada, Zona Norte, Leste e Sul contam como um bairro cada.
+- Em Pé na estrada, vale o bairro oficial de cada café. O aeroporto conta como um bairro. (O pacote original juntava os bairros de fora do centro em Zona Norte, Leste e Sul.)
 - Use o fuso `America/Sao_Paulo` e a hora do servidor.
 
 ## Emblemas

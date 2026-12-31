@@ -1,17 +1,18 @@
 import {
   Canvas, FilterMode, Group, Image, MipmapMode, PaintStyle, Path, Picture, Skia, StrokeCap, StrokeJoin,
-  createPicture, rect, useFont, useImage, type SkCanvas,
+  createPicture, useFont, useImage, type SkCanvas,
 } from '@shopify/react-native-skia';
-import { useEffect, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { memo, useEffect, useMemo, useState } from 'react';
+import { PixelRatio, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import { cancelAnimation, useDerivedValue, useSharedValue, withDecay } from 'react-native-reanimated';
+import { cancelAnimation, useAnimatedReaction, useDerivedValue, useSharedValue, withDecay } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { cores } from '../tema/tokens';
 import { FORA_DO_FILTRO, VISITADO, aglomerar, nivelDoZoom, type Marca } from './aglomeracao';
 import {
-  BAIRROS, CIDADE, IMAGEM, LIMITES, bairroNoPonto, cafeNoPonto, centroDe, limitar, poligonoDe, raioPino, type Ponto,
+  LIMITES, bairroNoPonto, cafeNoPonto, centroDe, contornoDe, limitar, raioPino, type Ponto,
 } from './geometria';
+import { QUADROS, type Quadro } from './quadros';
 import { ROTULOS } from './rotulos';
 import type { Camera } from './useCamera';
 
@@ -25,8 +26,36 @@ export type PropsMapa = {
   aoTocar: (alvo: { cafe: number } | { bairro: string } | null) => void;
 };
 
-const caminho = (pontos: [number, number][]) =>
-  Skia.Path.MakeFromSVGString(`M${pontos.map((p) => p.join(',')).join('L')}Z`)!;
+const caminho = (aneis: [number, number][][]) =>
+  Skia.Path.MakeFromSVGString(aneis.map((a) => `M${a.map((p) => p.join(',')).join('L')}Z`).join(''))!;
+
+const PIXELS = PixelRatio.get();
+
+/**
+ * O desenho da cidade em três níveis de detalhe, um sobre o outro: enquanto o nítido carrega, aparece o de baixo.
+ * `vista` traz a faixa de quadros na tela para cada nível, e só eles ficam na memória.
+ */
+const Cidade = memo(function Cidade({ vista }: { vista: string }) {
+  const faixas = JSON.parse(vista) as [nivel: number, i0: number, j0: number, i1: number, j1: number][];
+  return faixas.map(([nivel, i0, j0, i1, j1]) => (
+    QUADROS.filter((q) => q.nivel === nivel && q.i >= i0 && q.i <= i1 && q.j >= j0 && q.j <= j1)
+      .map((q) => <Pedaco key={`${nivel}_${q.i}_${q.j}`} quadro={q} />)
+  ));
+});
+
+const Pedaco = memo(function Pedaco({ quadro }: { quadro: Quadro }) {
+  const imagem = useImage(quadro.img);
+  if (!imagem) return null;
+  const lado = 1024 / quadro.nivel;
+  // Um pixel a mais, por baixo do vizinho, para não aparecer uma linha na emenda.
+  const cheio = lado + 1 / quadro.nivel;
+  return (
+    <Image
+      image={imagem} x={quadro.i * lado} y={quadro.j * lado} width={cheio} height={cheio} fit="fill"
+      sampling={{ filter: FilterMode.Linear, mipmap: MipmapMode.Linear }}
+    />
+  );
+});
 
 function tinta(cor: string, traco = 0) {
   const p = Skia.Paint();
@@ -75,27 +104,38 @@ function desenharPino(c: SkCanvas, d: ReturnType<typeof criarDesenhos>, x: numbe
 }
 
 /**
- * A ilustração e os contornos seguem a câmera; pinos e nomes são redesenhados por cima a cada quadro, com tamanho
+ * O desenho e os contornos seguem a câmera; pinos e nomes são redesenhados por cima a cada quadro, com tamanho
  * constante na tela. Tudo roda fora da thread do React.
  */
 export default function MapaSkia({ camera, marcas, selecionado, bairro, posicao, aoTocar }: PropsMapa) {
   const { x, y, lz, largura, altura } = camera;
-  const imagem = useImage(require('../../assets/cenarios/mapa-porto-alegre.webp'));
   const letra = useFont(require('@expo-google-fonts/bricolage-grotesque/700Bold/BricolageGrotesque_700Bold.ttf'), 13);
   const letraPlaca = useFont(require('@expo-google-fonts/bricolage-grotesque/800ExtraBold/BricolageGrotesque_800ExtraBold.ttf'), 20);
 
   const d = useMemo(criarDesenhos, []);
-  const fundo = useMemo(() => ({
-    vizinhos: Skia.Path.MakeFromSVGString('M560 -1200L3600 -1200L3600 2600L2100 2300L1000 1900L700 -200Z')!,
-    cidade: caminho(CIDADE),
-    bairros: BAIRROS.map((b) => caminho(b.pontos)),
-    // As bordas da ilustração somem aos poucos, então o contorno entra 14 unidades por baixo delas.
-    miolo: rect(IMAGEM.x + 14, IMAGEM.y + 14, IMAGEM.largura - 28, IMAGEM.altura - 28),
-  }), []);
   const destaque = useMemo(() => {
-    const p = bairro ? poligonoDe(bairro) : undefined;
-    return p ? caminho(p) : null;
+    const c = bairro ? contornoDe(bairro) : undefined;
+    return c ? caminho(c) : null;
   }, [bairro]);
+
+  const [vista, setVista] = useState('[]');
+  useAnimatedReaction(
+    () => {
+      const z = Math.exp(lz.get()), mw = largura.get() / 2 / z, mh = altura.get() / 2 / z;
+      const faixas = [];
+      for (const nivel of [1, 2, 4]) {
+        // Cada nível entra quando o anterior começaria a ficar borrado.
+        if (nivel > 1 && z * PIXELS < nivel * 0.7) break;
+        const lado = 1024 / nivel;
+        faixas.push([
+          nivel, Math.floor((x.get() - mw) / lado), Math.floor((y.get() - mh) / lado),
+          Math.floor((x.get() + mw) / lado), Math.floor((y.get() + mh) / lado),
+        ]);
+      }
+      return JSON.stringify(faixas);
+    },
+    (agora, antes) => { if (agora !== antes) scheduleOnRN(setVista, agora); },
+  );
 
   // Uma cópia só, enviada quando algo muda, em vez de ir junto a cada quadro.
   const cena = useMemo(() => {
@@ -232,19 +272,7 @@ export default function MapaSkia({ camera, marcas, selecionado, bairro, posicao,
         {/* As artes são sRGB; o padrão do Skia (P3) deixaria tudo mais saturado. */}
         <Canvas style={s.tela} colorSpace="srgb">
           <Group transform={transformacao}>
-            {imagem && (
-              <Image
-                image={imagem} x={IMAGEM.x} y={IMAGEM.y} width={IMAGEM.largura} height={IMAGEM.altura} fit="fill"
-                sampling={{ filter: FilterMode.Linear, mipmap: MipmapMode.Linear }}
-              />
-            )}
-            <Group clip={fundo.miolo} invertClip>
-              <Path path={fundo.vizinhos} color="#DCCBAB" />
-              <Group transform={[{ translateY: 5 }]}><Path path={fundo.cidade} color="#A98660" /></Group>
-              <Path path={fundo.cidade} color="#EBDBBD" />
-              <Path path={fundo.cidade} color="#F8EDD8" style="stroke" strokeWidth={2} />
-              {fundo.bairros.map((b, i) => <Path key={i} path={b} color="#FFF8EA" style="stroke" strokeWidth={2} />)}
-            </Group>
+            <Cidade vista={vista} />
             {destaque && (
               <>
                 <Path path={destaque} color="rgba(242,183,5,0.3)" />
@@ -260,4 +288,4 @@ export default function MapaSkia({ camera, marcas, selecionado, bairro, posicao,
   );
 }
 
-const s = StyleSheet.create({ tela: { flex: 1, backgroundColor: cores.agua } });
+const s = StyleSheet.create({ tela: { flex: 1, backgroundColor: '#dccbab' } });

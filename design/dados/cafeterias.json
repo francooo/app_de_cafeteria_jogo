@@ -3266,7 +3266,7 @@
  {
   "id": "981ede3b",
   "nome": "18 Cafe",
-  "bairro": "Zona Leste",
+  "bairro": "Boa Vista",
   "endereco": "Avenida Dr Nilo Pecanha Petropolis",
   "longitude": -51.17581,
   "latitude": -30.02744
@@ -3274,7 +3274,7 @@
  {
   "id": "4f321386",
   "nome": "18 Café",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "855–1723 Avenida Carlos Gomes",
   "longitude": -51.17659,
   "latitude": -30.03545
@@ -3282,7 +3282,7 @@
  {
   "id": "1f34bdfc",
   "nome": "47 Cafeteria",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Botânico",
   "endereco": "R. Itaboraí, 567",
   "longitude": -51.18802,
   "latitude": -30.05103
@@ -3290,7 +3290,7 @@
  {
   "id": "a8568c33",
   "nome": "Affogato cafés",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Avenida Soledade, 159",
   "longitude": -51.18113,
   "latitude": -30.03602
@@ -3298,7 +3298,7 @@
  {
   "id": "6ca27e1d",
   "nome": "Aromi Cafeteria",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Botânico",
   "endereco": "Rua La Plata, 648",
   "longitude": -51.19043,
   "latitude": -30.05122
@@ -3306,7 +3306,7 @@
  {
   "id": "5ef3688c",
   "nome": "B&B Blend Café Bistrô",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Av. Carlos Gomes, 1492",
   "longitude": -51.17762,
   "latitude": -30.03388
@@ -3314,7 +3314,7 @@
  {
   "id": "2ad7cb0a",
   "nome": "Bella Gula",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Av. João Wallig, 1800 - Quiosque 201 Quiosque 201",
   "longitude": -51.16224,
   "latitude": -30.02486
@@ -3322,7 +3322,7 @@
  {
   "id": "f0f6345e",
   "nome": "Bistrô Da Cás - Maison",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Rua Coronel Armando Assis, 20",
   "longitude": -51.16646,
   "latitude": -30.03106
@@ -3330,7 +3330,7 @@
  {
   "id": "e5ea7531",
   "nome": "Bistrô Marzana",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Rua Vicente da Fontoura, 1857",
   "longitude": -51.19707,
   "latitude": -30.0457
@@ -3338,7 +3338,7 @@
  {
   "id": "1bd44425",
   "nome": "Botânico Café",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "12 Avenida Palmeira",
   "longitude": -51.17686,
   "latitude": -30.0396
@@ -3346,7 +3346,7 @@
  {
   "id": "c2e0f046",
   "nome": "Cafe do Bem",
-  "bairro": "Zona Leste",
+  "bairro": "Medianeira",
   "endereco": "Avenida Niterói, 90",
   "longitude": -51.21184,
   "latitude": -30.06863
@@ -3354,7 +3354,7 @@
  {
   "id": "fef0a249",
   "nome": "Cafeteria Coffee Family",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "Avenida Bento Gonçalves, 2445",
   "longitude": -51.19058,
   "latitude": -30.06109
@@ -3362,7 +3362,7 @@
  {
   "id": "33544eb8",
   "nome": "Cafeteria da AMRIGS",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "AMRIGS",
   "longitude": -51.18575,
   "latitude": -30.05852
@@ -3370,7 +3370,7 @@
  {
   "id": "5310e9f5",
   "nome": "Cafeteria Fino Trato",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim do Salso",
   "endereco": "Rua José Albano Volkmer, 340",
   "longitude": -51.1628,
   "latitude": -30.05297
@@ -3378,7 +3378,7 @@
  {
   "id": "cbcc5d13",
   "nome": "Cafezinho",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Avenida João Wallig, 1800",
   "longitude": -51.16254,
   "latitude": -30.02633
@@ -3386,7 +3386,7 @@
  {
   "id": "b6444903",
   "nome": "Café Colonial das Gurias",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Avenida Montenegro, 111",
   "longitude": -51.18019,
   "latitude": -30.04149
@@ -3394,7 +3394,7 @@
  {
   "id": "d9e62d36",
   "nome": "Café com Pecado",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Botânico",
   "endereco": "Av. Ipiranga, 5200 - Lj 14",
   "longitude": -51.18709,
   "latitude": -30.05533
@@ -3402,7 +3402,7 @@
  {
   "id": "c8b1028c",
   "nome": "Café Cultura",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Av. João Wallig, 1800",
   "longitude": -51.16256,
   "latitude": -30.02512
@@ -3410,7 +3410,7 @@
  {
   "id": "0a727df6",
   "nome": "Café Letras",
-  "bairro": "Zona Leste",
+  "bairro": "Agronomia",
   "endereco": "Campus do Vale",
   "longitude": -51.11892,
   "latitude": -30.07176
@@ -3418,7 +3418,7 @@
  {
   "id": "f28f8e6b",
   "nome": "Café Primus",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Rua Eça de Queiroz, 16-A",
   "longitude": -51.19162,
   "latitude": -30.04198
@@ -3426,7 +3426,7 @@
  {
   "id": "e92d37d5",
   "nome": "Canal Café",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "Avenida Ipiranga, 6681",
   "longitude": -51.1741,
   "latitude": -30.05723
@@ -3434,7 +3434,7 @@
  {
   "id": "c3d1c594",
   "nome": "Cantinho Do Café",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "Avenida Bento Gonçalves, 2018",
   "longitude": -51.19412,
   "latitude": -30.05848
@@ -3442,7 +3442,7 @@
  {
   "id": "10926a95",
   "nome": "Casa Bauducco",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "Prédio 15 - Av. Ipiranga, 6681",
   "longitude": -51.17322,
   "latitude": -30.05904
@@ -3450,7 +3450,7 @@
  {
   "id": "b7823553",
   "nome": "Casa do Pão de Queijo",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Av. João Wallig, 1800 CHACARA DAS PEDRAS",
   "longitude": -51.16252,
   "latitude": -30.02449
@@ -3458,7 +3458,7 @@
  {
   "id": "1c25b771",
   "nome": "Central Café",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim do Salso",
   "endereco": "Av. Ipiranga, 7464 - Lj 7",
   "longitude": -51.16352,
   "latitude": -30.05536
@@ -3466,7 +3466,7 @@
  {
   "id": "8edf8abd",
   "nome": "Chocolate Café",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "PUCRS",
   "longitude": -51.17578,
   "latitude": -30.05911
@@ -3474,7 +3474,7 @@
  {
   "id": "85db2160",
   "nome": "Coffee Away",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "Av. Ipiranga, 6681 - Lj 103",
   "longitude": -51.17539,
   "latitude": -30.05771
@@ -3482,7 +3482,7 @@
  {
   "id": "e07b99e0",
   "nome": "CoolLab Coffee",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "Av. Ipiranga, 6681 loja 10 - prédio 41 PUCRS",
   "longitude": -51.17568,
   "latitude": -30.05931
@@ -3490,7 +3490,7 @@
  {
   "id": "d7115ed8",
   "nome": "cuorebistro",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Avenida Senador Tarso Dutra, 135",
   "longitude": -51.17396,
   "latitude": -30.03941
@@ -3498,7 +3498,7 @@
  {
   "id": "d792a048",
   "nome": "Divã Satine",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Av. Taquara, 63, Lj. 4",
   "longitude": -51.18736,
   "latitude": -30.04303
@@ -3506,7 +3506,7 @@
  {
   "id": "140c9294",
   "nome": "Dolce & Amaro Caffe",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Avenida Doutor Nilo Pecanha 1201 Boa Vista",
   "longitude": -51.17441,
   "latitude": -30.02809
@@ -3514,7 +3514,7 @@
  {
   "id": "7b7e4193",
   "nome": "Dom Caffelone Cafeteria e Bistro",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Avenida Iguaçu, 418",
   "longitude": -51.17722,
   "latitude": -30.0388
@@ -3522,7 +3522,7 @@
  {
   "id": "e591a2d6",
   "nome": "Duo Café & Bistrô",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Avenida Doutor Nilo Peçanha, 2245",
   "longitude": -51.16976,
   "latitude": -30.02843
@@ -3530,7 +3530,7 @@
  {
   "id": "4a1df82c",
   "nome": "Einstein café",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Av. Protásio Alves, 3550",
   "longitude": -51.17544,
   "latitude": -30.03855
@@ -3538,7 +3538,7 @@
  {
   "id": "e2c954dd",
   "nome": "Havanna Café",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Shopping Iguatemi",
   "longitude": -51.16243,
   "latitude": -30.02689
@@ -3546,7 +3546,7 @@
  {
   "id": "65836f5e",
   "nome": "Jean Pierre Pâtisserie et Boulangerie",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Alameda Eduardo Guimaraes, 100",
   "longitude": -51.17927,
   "latitude": -30.02994
@@ -3554,7 +3554,7 @@
  {
   "id": "3f6a7510",
   "nome": "Kopenhagen",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Av. João Wallig, 1800",
   "longitude": -51.16243,
   "latitude": -30.02513
@@ -3562,7 +3562,7 @@
  {
   "id": "9d60b2fa",
   "nome": "Käfer",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Botânico",
   "endereco": "Avenida Ipiranga, 6690",
   "longitude": -51.17598,
   "latitude": -30.05549
@@ -3570,7 +3570,7 @@
  {
   "id": "85fe857e",
   "nome": "La Boutique Du Cafe",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Avenida Soledade, 565",
   "longitude": -51.1787,
   "latitude": -30.03272
@@ -3578,7 +3578,7 @@
  {
   "id": "c449018f",
   "nome": "La Croissanterie",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Avenida João Wallig, 1800",
   "longitude": -51.16255,
   "latitude": -30.02737
@@ -3586,7 +3586,7 @@
  {
   "id": "b8a2eb23",
   "nome": "Le Rose CafÉ",
-  "bairro": "Zona Leste",
+  "bairro": "Santo Antônio",
   "endereco": "Avenida Bento Gonçalves, 795",
   "longitude": -51.20519,
   "latitude": -30.05281
@@ -3594,7 +3594,7 @@
  {
   "id": "37568322",
   "nome": "Lemonade",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Avenida Protasio Alves, 3839",
   "longitude": -51.17281,
   "latitude": -30.0393
@@ -3602,7 +3602,7 @@
  {
   "id": "4cc38d65",
   "nome": "Mc Café Shopping Iguatemi",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": null,
   "longitude": -51.16211,
   "latitude": -30.02549
@@ -3610,7 +3610,7 @@
  {
   "id": "76a8bf13",
   "nome": "McCafé",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Botânico",
   "endereco": "Bourbon Shopping Ipiranga - Térreo, Avenida Ipiranga, 5200",
   "longitude": -51.18689,
   "latitude": -30.05559
@@ -3618,7 +3618,7 @@
  {
   "id": "0fb4b95e",
   "nome": "Mercatto Armazém e Café",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Av. Palmeira, 239",
   "longitude": -51.17877,
   "latitude": -30.03839
@@ -3626,7 +3626,7 @@
  {
   "id": "4c7d199b",
   "nome": "Neca Café e Bistrô",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Rua Maranguapé, 72 - Lj 01",
   "longitude": -51.17986,
   "latitude": -30.04323
@@ -3634,7 +3634,7 @@
  {
   "id": "cab0afbf",
   "nome": "Nespresso Iguatemi Porto Alegre",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Shopping Iguatemi, Av. João Wallig, 1800",
   "longitude": -51.16239,
   "latitude": -30.02691
@@ -3642,7 +3642,7 @@
  {
   "id": "318c92bc",
   "nome": "Optchá",
-  "bairro": "Zona Leste",
+  "bairro": "Santo Antônio",
   "endereco": "R. Dr. Malheiros, 202",
   "longitude": -51.20406,
   "latitude": -30.06242
@@ -3650,7 +3650,7 @@
  {
   "id": "79f8531b",
   "nome": "Origem Coffee Co.",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Av. João Wallig, 1800 - 2 andar",
   "longitude": -51.16269,
   "latitude": -30.0268
@@ -3658,7 +3658,7 @@
  {
   "id": "423a69b1",
   "nome": "Padaria Coffee Break",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "Rua Nilo Torres, 35",
   "longitude": -51.194,
   "latitude": -30.07132
@@ -3666,7 +3666,7 @@
  {
   "id": "06ce2b26",
   "nome": "Padaria Sonho Meu",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Avenida Protásio Alves, 1797",
   "longitude": -51.19071,
   "latitude": -30.04264
@@ -3674,7 +3674,7 @@
  {
   "id": "601545cd",
   "nome": "Petites Délices",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Av. Soledade, 550 - Piso Térreo",
   "longitude": -51.17854,
   "latitude": -30.03216
@@ -3682,7 +3682,7 @@
  {
   "id": "fecfa18d",
   "nome": "Pires & Colherinha Confeitaria",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Av. Protásio Alves, 2742",
   "longitude": -51.18164,
   "latitude": -30.04313
@@ -3690,7 +3690,7 @@
  {
   "id": "991736d6",
   "nome": "Positano Café",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Viva Open Mall",
   "longitude": -51.15786,
   "latitude": -30.02822
@@ -3698,7 +3698,7 @@
  {
   "id": "d8bde721",
   "nome": "Prawer",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Botânico",
   "endereco": "Av. Ipiranga, 5200 - Lj 73",
   "longitude": -51.18751,
   "latitude": -30.05504
@@ -3706,7 +3706,7 @@
  {
   "id": "051298c6",
   "nome": "Press Café",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Instituto LING",
   "longitude": -51.1761,
   "latitude": -30.0344
@@ -3714,7 +3714,7 @@
  {
   "id": "34ecc130",
   "nome": "Press Café Iguatemi",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Shopping Iguatemi, Avenida João Wallig, 1880",
   "longitude": -51.16313,
   "latitude": -30.0253
@@ -3722,7 +3722,7 @@
  {
   "id": "3cab60c5",
   "nome": "Raro Grão Caffè",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Avenida Nilo Peçanha, 1221, 2º Andar",
   "longitude": -51.17943,
   "latitude": -30.02912
@@ -3730,7 +3730,7 @@
  {
   "id": "fc480ff9",
   "nome": "Sohva",
-  "bairro": "Zona Leste",
+  "bairro": "Moinhos de Vento",
   "endereco": "R. Ramiro Barcelos, 910",
   "longitude": -51.20925,
   "latitude": -30.02672
@@ -3738,7 +3738,7 @@
  {
   "id": "6ac8e702",
   "nome": "Starbucks",
-  "bairro": "Zona Leste",
+  "bairro": "Moinhos de Vento",
   "endereco": "R. Ramiro Barcelos, 92",
   "longitude": -51.20928,
   "latitude": -30.02671
@@ -3746,7 +3746,7 @@
  {
   "id": "5bc035c0",
   "nome": "Styllo Café",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Avenida João Obino, 300",
   "longitude": -51.18188,
   "latitude": -30.03378
@@ -3754,7 +3754,7 @@
  {
   "id": "e2541129",
   "nome": "The Coffee",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Shopping Iguatemi",
   "longitude": -51.16182,
   "latitude": -30.02695
@@ -3762,7 +3762,7 @@
  {
   "id": "b6745954",
   "nome": "Toquê Gastro Café",
-  "bairro": "Zona Leste",
+  "bairro": "Chácara das Pedras",
   "endereco": "Rua Araponga, 449",
   "longitude": -51.1656,
   "latitude": -30.03251
@@ -3770,7 +3770,7 @@
  {
   "id": "58cff272",
   "nome": "Torra Local",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Botânico",
   "endereco": "Rua Afonso Rodrigues, 252",
   "longitude": -51.18441,
   "latitude": -30.05344
@@ -3778,7 +3778,7 @@
  {
   "id": "d27c11f8",
   "nome": "Torra Local Cafés Especiais",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Rua Afonso Rodrigues 252",
   "longitude": -51.19279,
   "latitude": -30.04579
@@ -3786,7 +3786,7 @@
  {
   "id": "73f08291",
   "nome": "Urban Bistrô e Café",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Av. Carlos Gomes, 1492",
   "longitude": -51.17785,
   "latitude": -30.03408
@@ -3794,7 +3794,7 @@
  {
   "id": "128b0945",
   "nome": "Valkiria Café",
-  "bairro": "Zona Leste",
+  "bairro": "Boa Vista",
   "endereco": "Av. Carlos Gomes, 604",
   "longitude": -51.18192,
   "latitude": -30.02719
@@ -3802,7 +3802,7 @@
  {
   "id": "a0a1d314",
   "nome": "Vert Bistrô",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Av. Taquara, 63",
   "longitude": -51.18738,
   "latitude": -30.04317
@@ -3810,7 +3810,7 @@
  {
   "id": "a7598622",
   "nome": "Z Café",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Avenida Nilópolis, 543 - 2-3",
   "longitude": -51.18651,
   "latitude": -30.03666
@@ -3818,7 +3818,7 @@
  {
   "id": "7640e09d",
   "nome": "Z Café",
-  "bairro": "Zona Leste",
+  "bairro": "Jardim Europa",
   "endereco": "Avenida João Wallig, 1800",
   "longitude": -51.1625,
   "latitude": -30.02403
@@ -3826,7 +3826,7 @@
  {
   "id": "5ca1f78d",
   "nome": "Z Café Nova Carlos Gomes",
-  "bairro": "Zona Leste",
+  "bairro": "Petrópolis",
   "endereco": "Av. Sen. Tarso Dutra, 595",
   "longitude": -51.17537,
   "latitude": -30.04329
@@ -3834,7 +3834,7 @@
  {
   "id": "5a463240",
   "nome": "Z Café Soledade",
-  "bairro": "Zona Leste",
+  "bairro": "Três Figueiras",
   "endereco": "Av. Soledade, 550",
   "longitude": -51.17848,
   "latitude": -30.03216
@@ -3842,7 +3842,7 @@
  {
   "id": "eb8b820e",
   "nome": "Z Café Takeaway",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "PUCRS",
   "longitude": -51.17189,
   "latitude": -30.05959
@@ -3850,7 +3850,7 @@
  {
   "id": "435d0d11",
   "nome": "Z Café TecnoPUC",
-  "bairro": "Zona Leste",
+  "bairro": "Partenon",
   "endereco": "Avenida Ipiranga, 6681 - Tecnopuc Prédio 99A - Térreo",
   "longitude": -51.17172,
   "latitude": -30.05975
@@ -3858,7 +3858,7 @@
  {
   "id": "50381785",
   "nome": "11 Black CafÉ Chopp",
-  "bairro": "Zona Norte",
+  "bairro": "Costa e Silva",
   "endereco": "Avenida Baltazar de Oliveira Garcia, 2968",
   "longitude": -51.11546,
   "latitude": -30.01529
@@ -3866,7 +3866,7 @@
  {
   "id": "4ab0aa20",
   "nome": "Aero Guion",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Avenida Severo Dullius, 90010",
   "longitude": -51.17858,
   "latitude": -29.98834
@@ -3874,7 +3874,7 @@
  {
   "id": "14465425",
   "nome": "AeroCoffee",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "3º Piso, Terminal, 1",
   "longitude": -51.17733,
   "latitude": -29.99009
@@ -3882,7 +3882,7 @@
  {
   "id": "a4255ea3",
   "nome": "Affogato Cat Café",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "Av. João Wallig",
   "longitude": -51.16468,
   "latitude": -30.01682
@@ -3890,7 +3890,7 @@
  {
   "id": "6fcee993",
   "nome": "Applause Caffè",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "Avenida Assis Brasil, 8787",
   "longitude": -51.11151,
   "latitude": -29.97899
@@ -3898,7 +3898,7 @@
  {
   "id": "13966e1c",
   "nome": "Baden Torrefação de Cafés",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "R. Azevedo Sodré, 74",
   "longitude": -51.17075,
   "latitude": -30.0178
@@ -3906,7 +3906,7 @@
  {
   "id": "dba6d93e",
   "nome": "Banca do chileno",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "Av. Assis Brasil, 2765",
   "longitude": -51.1596,
   "latitude": -30.01085
@@ -3914,7 +3914,7 @@
  {
   "id": "30ec0f74",
   "nome": "Banca do Dudu",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Leopoldina",
   "endereco": "Rua Doutor Carlos Maria Bins, 50",
   "longitude": -51.11364,
   "latitude": -30.01606
@@ -3922,7 +3922,7 @@
  {
   "id": "f5574683",
   "nome": "Beabá Café",
-  "bairro": "Zona Norte",
+  "bairro": "São Sebastião",
   "endereco": "Avenida Assis Brasil, 3940",
   "longitude": -51.14846,
   "latitude": -30.01007
@@ -3930,7 +3930,7 @@
  {
   "id": "c03603c9",
   "nome": "Bella Gula Bourbon Wallig",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "Shopping Bourbon Wallig - Av. Assis Brasil, 2611 - Subsolo E",
   "longitude": -51.16052,
   "latitude": -30.01138
@@ -3938,7 +3938,7 @@
  {
   "id": "0a980c1a",
   "nome": "Bella Gula Iguatemi Poa",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": null,
   "longitude": -51.16444,
   "latitude": -30.01602
@@ -3946,7 +3946,7 @@
  {
   "id": "8e3a2a94",
   "nome": "Bonaggio Bar e Restaurante",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "Rua Umbú, 1544",
   "longitude": -51.15898,
   "latitude": -30.01502
@@ -3954,7 +3954,7 @@
  {
   "id": "8d1663b4",
   "nome": "Bullé Café e Armazém",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "Av. João Wallig, 563",
   "longitude": -51.16454,
   "latitude": -30.01684
@@ -3962,7 +3962,7 @@
  {
   "id": "3523670a",
   "nome": "Cafeteria 8 Grãos",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "Rua Açores",
   "longitude": -51.16725,
   "latitude": -30.0108
@@ -3970,7 +3970,7 @@
  {
   "id": "34f52e75",
   "nome": "Cafeteria Essencia",
-  "bairro": "Zona Norte",
+  "bairro": "Farrapos",
   "endereco": "Rua Adelino Machado de Souza, 635",
   "longitude": -51.19442,
   "latitude": -29.98367
@@ -3978,7 +3978,7 @@
  {
   "id": "e0583fc7",
   "nome": "Café com Pão Padaria e Confeitaria",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "Avenida Alcides Maia, 511",
   "longitude": -51.12627,
   "latitude": -29.98593
@@ -3986,7 +3986,7 @@
  {
   "id": "783fbe79",
   "nome": "Café Cultural",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Europa",
   "endereco": "Livraria Cultura",
   "longitude": -51.16268,
   "latitude": -30.02203
@@ -3994,7 +3994,7 @@
  {
   "id": "7579397a",
   "nome": "Café de Casa",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Europa",
   "endereco": "Av. Túlio de Rose, 580 - Sl 103",
   "longitude": -51.15506,
   "latitude": -30.0225
@@ -4002,7 +4002,7 @@
  {
   "id": "dba5c278",
   "nome": "Café di Casa",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "Rua Jari, 359",
   "longitude": -51.16911,
   "latitude": -30.01502
@@ -4010,7 +4010,7 @@
  {
   "id": "48078d0b",
   "nome": "Café do Bairro",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Lindóia",
   "endereco": "Av. Assis Brasil, 3522",
   "longitude": -51.15168,
   "latitude": -30.00979
@@ -4018,7 +4018,7 @@
  {
   "id": "ac6a56e1",
   "nome": "Café do Embarque",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "1º Piso, Terminal 2",
   "longitude": -51.18204,
   "latitude": -29.9911
@@ -4026,7 +4026,7 @@
  {
   "id": "7e02fcc6",
   "nome": "Casa Bauducco",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Av. Severo Dullius 90010 São (João)",
   "longitude": -51.17668,
   "latitude": -29.98976
@@ -4034,7 +4034,7 @@
  {
   "id": "39db70d8",
   "nome": "Cheirin Bão",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Lindóia",
   "endereco": "Av. Assis Brasil",
   "longitude": -51.1517,
   "latitude": -30.00971
@@ -4042,7 +4042,7 @@
  {
   "id": "132bf431",
   "nome": "Coffee House",
-  "bairro": "Zona Norte",
+  "bairro": "Farrapos",
   "endereco": "Rua Humberto Albino Bianchi",
   "longitude": -51.19724,
   "latitude": -29.98366
@@ -4050,7 +4050,7 @@
  {
   "id": "b24589ec",
   "nome": "Confraria do Café",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "Av. Grécia, 1500 - Lj 36",
   "longitude": -51.16071,
   "latitude": -30.01184
@@ -4058,7 +4058,7 @@
  {
   "id": "670cd3d4",
   "nome": "Confraria do Café - Bourbon Country",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Europa",
   "endereco": "Av. Túlio de Rose, 80",
   "longitude": -51.16263,
   "latitude": -30.02235
@@ -4066,7 +4066,7 @@
  {
   "id": "28a2a099",
   "nome": "Croasonho",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "1º Piso, Terminal 1",
   "longitude": -51.17744,
   "latitude": -29.99008
@@ -4074,7 +4074,7 @@
  {
   "id": "dc38ba26",
   "nome": "Croasonho Café",
-  "bairro": "Zona Norte",
+  "bairro": "Boa Vista",
   "endereco": "Rua General Iba Mesquita Ilha Moreira, 305",
   "longitude": -51.17294,
   "latitude": -30.02267
@@ -4082,7 +4082,7 @@
  {
   "id": "68a0f3fc",
   "nome": "D Café",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "Avenida 21 de Abril, 127",
   "longitude": -51.12893,
   "latitude": -29.99193
@@ -4090,7 +4090,7 @@
  {
   "id": "41a733f0",
   "nome": "DeltaExpresso",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Severo Dullius Avenue, 90.010 Anchieta",
   "longitude": -51.17522,
   "latitude": -29.99006
@@ -4098,7 +4098,7 @@
  {
   "id": "dde297c1",
   "nome": "Doce Docê Café",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Lindóia",
   "endereco": "Av Panamericana, 240 (loja 01)",
   "longitude": -51.15119,
   "latitude": -30.00798
@@ -4106,7 +4106,7 @@
  {
   "id": "8a7bf7a0",
   "nome": "Doceria Dalbem",
-  "bairro": "Zona Norte",
+  "bairro": "Vila Ipiranga",
   "endereco": "Rua - Av. Dr. João Simplício Alves de Carvalho, 540",
   "longitude": -51.15783,
   "latitude": -30.01934
@@ -4114,7 +4114,7 @@
  {
   "id": "81d0cbc6",
   "nome": "Dom Henrique Confeitaria Artesanal - Cafeteria / Salgados/ Tortas / Congelados",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "R. Carlos Silveira Martins Pacheco, 16",
   "longitude": -51.15952,
   "latitude": -30.01136
@@ -4122,7 +4122,7 @@
  {
   "id": "f3c34a9e",
   "nome": "Garoupa Café",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "Avenida Assis Brasil, 8787, Sarandi, Porto Alegre - RS, 9114",
   "longitude": -51.11418,
   "latitude": -29.97904
@@ -4130,7 +4130,7 @@
  {
   "id": "1d1309f4",
   "nome": "granbazarcafe_",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "Avenida Francisco Trein, 248",
   "longitude": -51.15802,
   "latitude": -30.01031
@@ -4138,7 +4138,7 @@
  {
   "id": "b26ca93e",
   "nome": "Grão Espresso",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "Carrefour, Avenida Plínio Brasil Milano, 2343, Passo da Arei",
   "longitude": -51.17092,
   "latitude": -30.01358
@@ -4146,7 +4146,7 @@
  {
   "id": "f9314183",
   "nome": "Grão Espresso",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "Avenida Sertório, 6767, LOJA 1, Sarandi - Porto Alegre/RS",
   "longitude": -51.13966,
   "latitude": -29.99779
@@ -4154,7 +4154,7 @@
  {
   "id": "bd019210",
   "nome": "Hora Café",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Leopoldina",
   "endereco": "Avenida Baltazar de Oliveira Garcia, 3201",
   "longitude": -51.11103,
   "latitude": -30.01559
@@ -4162,7 +4162,7 @@
  {
   "id": "34560845",
   "nome": "Juice and Toast",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Desembarque Nacional, Largo Aeroporto Internacional Salgado",
   "longitude": -51.17592,
   "latitude": -29.99015
@@ -4170,7 +4170,7 @@
  {
   "id": "33a4978e",
   "nome": "Kibon Café",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "3º Piso, Terminal, 1",
   "longitude": -51.17723,
   "latitude": -29.99034
@@ -4178,7 +4178,7 @@
  {
   "id": "3693d87e",
   "nome": "Koa Coffee & Co.",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Europa",
   "endereco": "Av. Túlio de Rose, 80 - Lj 314-G",
   "longitude": -51.16246,
   "latitude": -30.02178
@@ -4186,7 +4186,7 @@
  {
   "id": "96eda7a2",
   "nome": "La Caffita",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "Av. Francisco Trein, 439",
   "longitude": -51.15932,
   "latitude": -30.01532
@@ -4194,7 +4194,7 @@
  {
   "id": "fcf7122c",
   "nome": "Lancheria da Dora",
-  "bairro": "Zona Norte",
+  "bairro": "Farrapos",
   "endereco": "Av. Padre Leopoldo Brentano",
   "longitude": -51.19499,
   "latitude": -29.97592
@@ -4202,7 +4202,7 @@
  {
   "id": "fabbcbdb",
   "nome": "Le Monde Café e Studio",
-  "bairro": "Zona Norte",
+  "bairro": "São Sebastião",
   "endereco": "R. Joaquim Silveira, 256 - Lj 6",
   "longitude": -51.14299,
   "latitude": -30.00753
@@ -4210,7 +4210,7 @@
  {
   "id": "3c1c4ca1",
   "nome": "Le Suisse Cafe",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Itu",
   "endereco": "R. Gomes de Freitas, 122",
   "longitude": -51.14301,
   "latitude": -30.01117
@@ -4218,7 +4218,7 @@
  {
   "id": "a873c64a",
   "nome": "Lua De Queijo",
-  "bairro": "Zona Norte",
+  "bairro": "Humaitá",
   "endereco": "R. Padre Diogo Feijó, 629",
   "longitude": -51.19125,
   "latitude": -29.99547
@@ -4226,7 +4226,7 @@
  {
   "id": "4b09e895",
   "nome": "McCafé",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "3º Piso, Terminal 1",
   "longitude": -51.17731,
   "latitude": -29.99033
@@ -4234,7 +4234,7 @@
  {
   "id": "6b85114f",
   "nome": "McCafé",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "Bourbon Wallig",
   "longitude": -51.1608,
   "latitude": -30.01091
@@ -4242,7 +4242,7 @@
  {
   "id": "f3c67161",
   "nome": "McCafé",
-  "bairro": "Zona Norte",
+  "bairro": "Jardim Europa",
   "endereco": "Bourbon Country",
   "longitude": -51.16263,
   "latitude": -30.02233
@@ -4250,7 +4250,7 @@
  {
   "id": "42429f4a",
   "nome": "Mood",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "R. Azevedo Sodré, 25",
   "longitude": -51.17098,
   "latitude": -30.01727
@@ -4258,7 +4258,7 @@
  {
   "id": "da35655c",
   "nome": "Nick lanches",
-  "bairro": "Zona Norte",
+  "bairro": "Arquipélago",
   "endereco": "Rua Caviana, 150",
   "longitude": -51.26106,
   "latitude": -30.01481
@@ -4266,7 +4266,7 @@
  {
   "id": "413bc0c0",
   "nome": "Oh Brüder",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "Rua Bezerra de Menezes, 290",
   "longitude": -51.16831,
   "latitude": -30.01452
@@ -4274,7 +4274,7 @@
  {
   "id": "adb8dd35",
   "nome": "Origem coffee co.",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Arone Locadora de veículos - Aluguel sem caução cartão de cr",
   "longitude": -51.17531,
   "latitude": -29.99009
@@ -4282,7 +4282,7 @@
  {
   "id": "5d0af442",
   "nome": "Padaria E Cafeteria Rosa Mundial",
-  "bairro": "Zona Norte",
+  "bairro": "Santa Rosa de Lima",
   "endereco": "Avenida Bernardino Silveira Pastoriza",
   "longitude": -51.09582,
   "latitude": -29.99083
@@ -4290,7 +4290,7 @@
  {
   "id": "10b5c0e2",
   "nome": "Padaria Lauffer",
-  "bairro": "Zona Norte",
+  "bairro": "Passo das Pedras",
   "endereco": "Av. Vitória, 170",
   "longitude": -51.12807,
   "latitude": -30.02391
@@ -4298,7 +4298,7 @@
  {
   "id": "3d554ec8",
   "nome": "Paneria -CEA",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Av. Severo Dullius, 1395",
   "longitude": -51.17069,
   "latitude": -29.9883
@@ -4306,7 +4306,7 @@
  {
   "id": "fabbd498",
   "nome": "Pastellino Café",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "Av. Sertório, 6600",
   "longitude": -51.14098,
   "latitude": -29.99549
@@ -4314,7 +4314,7 @@
  {
   "id": "357e13ca",
   "nome": "Poa Express",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "2º Piso, Terminal 2",
   "longitude": -51.18137,
   "latitude": -29.99107
@@ -4322,7 +4322,7 @@
  {
   "id": "9031fd7f",
   "nome": "Quiero Café",
-  "bairro": "Zona Norte",
+  "bairro": "Cristo Redentor",
   "endereco": "Av. Assis Brasil, 3621",
   "longitude": -51.15057,
   "latitude": -30.01076
@@ -4330,7 +4330,7 @@
  {
   "id": "7186dd0c",
   "nome": "Quiero Café",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Embarque Doméstico",
   "longitude": -51.17579,
   "latitude": -29.99048
@@ -4338,7 +4338,7 @@
  {
   "id": "1adc6d4e",
   "nome": "Rei do Café",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "R. Zeferino Dias, 803",
   "longitude": -51.13014,
   "latitude": -29.9988
@@ -4346,7 +4346,7 @@
  {
   "id": "ea9a747f",
   "nome": "Rei do Mate",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Av. Severo Dulius 90010 São (João)",
   "longitude": -51.17668,
   "latitude": -29.98976
@@ -4354,7 +4354,7 @@
  {
   "id": "e940b7ae",
   "nome": "Restaurante e Café Laimer",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "Av. Assis Brasil, 6658",
   "longitude": -51.12854,
   "latitude": -29.99303
@@ -4362,7 +4362,7 @@
  {
   "id": "099838bf",
   "nome": "Starbucks",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Aeroporto Salgado Filho",
   "longitude": -51.17535,
   "latitude": -29.99127
@@ -4370,7 +4370,7 @@
  {
   "id": "6510fa4b",
   "nome": "The Best Coffee",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "Avenida Grécia, 1087",
   "longitude": -51.16188,
   "latitude": -30.01347
@@ -4378,7 +4378,7 @@
  {
   "id": "aa2027af",
   "nome": "Tostare Café",
-  "bairro": "Zona Norte",
+  "bairro": "Sarandi",
   "endereco": "Av. Sertório, 8000",
   "longitude": -51.1315,
   "latitude": -29.99994
@@ -4386,7 +4386,7 @@
  {
   "id": "8e550dba",
   "nome": "Trop Cafe",
-  "bairro": "Zona Norte",
+  "bairro": "Aeroporto",
   "endereco": "Avenida Severo Dullius",
   "longitude": -51.17703,
   "latitude": -29.99039
@@ -4394,7 +4394,7 @@
  {
   "id": "25f6b755",
   "nome": "Urb Café",
-  "bairro": "Zona Norte",
+  "bairro": "São Sebastião",
   "endereco": "Avenida Assis Brasil, 4550, São Sebastião, Porto Alegre - RS",
   "longitude": -51.14171,
   "latitude": -30.00744
@@ -4402,7 +4402,7 @@
  {
   "id": "677530e6",
   "nome": "Vive Le Café",
-  "bairro": "Zona Norte",
+  "bairro": "Boa Vista",
   "endereco": "R Anita Garibaldi, 2418",
   "longitude": -51.1722,
   "latitude": -30.02132
@@ -4410,7 +4410,7 @@
  {
   "id": "ca36b8f6",
   "nome": "William & Sons Coffee",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "R. Azevedo Sodré, 82",
   "longitude": -51.17066,
   "latitude": -30.01784
@@ -4418,7 +4418,7 @@
  {
   "id": "6428842c",
   "nome": "Z Café",
-  "bairro": "Zona Norte",
+  "bairro": "Passo da Areia",
   "endereco": "Av. Plínio Brasil Milano, 1689",
   "longitude": -51.17454,
   "latitude": -30.01873
@@ -4426,7 +4426,7 @@
  {
   "id": "0c8feda1",
   "nome": "Armazém do Porto sabores",
-  "bairro": "Zona Sul",
+  "bairro": "Hípica",
   "endereco": "Av. Edgar Píres de Castro, 2228",
   "longitude": -51.16828,
   "latitude": -30.15625
@@ -4434,7 +4434,7 @@
  {
   "id": "c8d784d1",
   "nome": "Bella Café e Bistrô",
-  "bairro": "Zona Sul",
+  "bairro": "Ipanema",
   "endereco": null,
   "longitude": -51.23577,
   "latitude": -30.13159
@@ -4442,7 +4442,7 @@
  {
   "id": "f86b738c",
   "nome": "Bella Gula",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Av. Diário de Notícias, 300",
   "longitude": -51.24559,
   "latitude": -30.08328
@@ -4450,7 +4450,7 @@
  {
   "id": "300441a3",
   "nome": "Bellas Bistro",
-  "bairro": "Zona Sul",
+  "bairro": "Cavalhada",
   "endereco": "Av. da Cavalhada, 3623 - Lj 4",
   "longitude": -51.22782,
   "latitude": -30.10753
@@ -4458,7 +4458,7 @@
  {
   "id": "0934e5da",
   "nome": "Cafeteria e Oficina do Rui",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "Rua Padre Joao Batista Reus",
   "longitude": -51.25825,
   "latitude": -30.11858
@@ -4466,7 +4466,7 @@
  {
   "id": "5c17e662",
   "nome": "Cafeteria Martinez",
-  "bairro": "Zona Sul",
+  "bairro": "Camaquã",
   "endereco": "Avenida Otto Niemeyer, 2016",
   "longitude": -51.23927,
   "latitude": -30.10469
@@ -4474,7 +4474,7 @@
  {
   "id": "0cf1b733",
   "nome": "Cafeteria Preto Passado",
-  "bairro": "Zona Sul",
+  "bairro": "Vila São José",
   "endereco": "Rua Ernesto Araújo, 838",
   "longitude": -51.16379,
   "latitude": -30.07576
@@ -4482,7 +4482,7 @@
  {
   "id": "49e99f04",
   "nome": "Cafofo Do Steel",
-  "bairro": "Zona Sul",
+  "bairro": "Cascata",
   "endereco": "Estrada dos Barcellos, 2278",
   "longitude": -51.1787,
   "latitude": -30.09103
@@ -4490,7 +4490,7 @@
  {
   "id": "077714f0",
   "nome": "Café Bar 1515",
-  "bairro": "Zona Sul",
+  "bairro": "Vila São José",
   "endereco": "R. 9 de Junho, 1515",
   "longitude": -51.16058,
   "latitude": -30.07583
@@ -4498,7 +4498,7 @@
  {
   "id": "8a92db26",
   "nome": "Café Cereja",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "R. Alm. Delamare, 247",
   "longitude": -51.25528,
   "latitude": -30.11374
@@ -4506,7 +4506,7 @@
  {
   "id": "db0c6626",
   "nome": "Café com Pano Cafeteria",
-  "bairro": "Zona Sul",
+  "bairro": "Vila Nova",
   "endereco": "Avenida Rodrigues da Fonseca, 1509",
   "longitude": -51.21159,
   "latitude": -30.11579
@@ -4514,7 +4514,7 @@
  {
   "id": "4f77f192",
   "nome": "Café Convívio -distrito nova são José",
-  "bairro": "Zona Sul",
+  "bairro": "Coronel Aparício Borges",
   "endereco": "Rua Primeiro de Setembro, 1752",
   "longitude": -51.16568,
   "latitude": -30.07876
@@ -4522,7 +4522,7 @@
  {
   "id": "29c45af4",
   "nome": "Café do Bem",
-  "bairro": "Zona Sul",
+  "bairro": "Ipanema",
   "endereco": "Av. Cel. Marcos, 2470",
   "longitude": -51.23434,
   "latitude": -30.13179
@@ -4530,7 +4530,7 @@
  {
   "id": "212df82f",
   "nome": "Café do Canto",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "Avenida Wenceslau Escobar, 1286",
   "longitude": -51.24997,
   "latitude": -30.10173
@@ -4538,7 +4538,7 @@
  {
   "id": "62f8c3ca",
   "nome": "Café do Engenho",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "Avenida Otto Niemeyer, 601",
   "longitude": -51.25315,
   "latitude": -30.11017
@@ -4546,7 +4546,7 @@
  {
   "id": "2a6fd979",
   "nome": "Café do Porto",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Avenida Diário de Notícias, 300",
   "longitude": -51.24587,
   "latitude": -30.08338
@@ -4554,7 +4554,7 @@
  {
   "id": "b8089341",
   "nome": "CafÉ E Prosa",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "Av. Copacabana, 731",
   "longitude": -51.25451,
   "latitude": -30.10451
@@ -4562,7 +4562,7 @@
  {
   "id": "b973c8ec",
   "nome": "Café e Quitutes Da Malük",
-  "bairro": "Zona Sul",
+  "bairro": "Aberta dos Morros",
   "endereco": "Av. Juca Batista, 3550",
   "longitude": -51.19903,
   "latitude": -30.1551
@@ -4570,7 +4570,7 @@
  {
   "id": "56bd43e0",
   "nome": "Café Iberê",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Av. Padre Cacique, 2000",
   "longitude": -51.24556,
   "latitude": -30.07773
@@ -4578,7 +4578,7 @@
  {
   "id": "d673843d",
   "nome": "Café Ipanema",
-  "bairro": "Zona Sul",
+  "bairro": "Ipanema",
   "endereco": "Av. Guaíba",
   "longitude": -51.23037,
   "latitude": -30.13722
@@ -4586,7 +4586,7 @@
  {
   "id": "af75b588",
   "nome": "Café Paris",
-  "bairro": "Zona Sul",
+  "bairro": "Restinga",
   "endereco": "Ac. Z",
   "longitude": -51.14344,
   "latitude": -30.15559
@@ -4594,7 +4594,7 @@
  {
   "id": "15215344",
   "nome": "Cantina",
-  "bairro": "Zona Sul",
+  "bairro": "Belém Novo",
   "endereco": "R. Eustáquio Inácio da Silveira, 261",
   "longitude": -51.17695,
   "latitude": -30.21088
@@ -4602,7 +4602,7 @@
  {
   "id": "f64b98bc",
   "nome": "Casa Anjo Doce",
-  "bairro": "Zona Sul",
+  "bairro": "Camaquã",
   "endereco": "R. Afonso Arinos- Bairro Camaquã",
   "longitude": -51.23965,
   "latitude": -30.10038
@@ -4610,7 +4610,7 @@
  {
   "id": "cdcec08f",
   "nome": "Casa Do Pao De Queijo",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "AV DIÁRIO DE NOTÍCIAS 300 CRISTAL",
   "longitude": -51.24583,
   "latitude": -30.08468
@@ -4618,7 +4618,7 @@
  {
   "id": "6ed02d58",
   "nome": "Casinha do lanche",
-  "bairro": "Zona Sul",
+  "bairro": "Lomba do Pinheiro",
   "endereco": "Av. Santo Dias da Silva, 700",
   "longitude": -51.1343,
   "latitude": -30.09717
@@ -4626,7 +4626,7 @@
  {
   "id": "7834bba1",
   "nome": "Cheirin Bão",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Pontal Shopping",
   "longitude": -51.24758,
   "latitude": -30.08043
@@ -4634,7 +4634,7 @@
  {
   "id": "5d449f8e",
   "nome": "Cheirin Bão Pontal Shopping",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Av. Padre Cacique, n° 2.893, Cristal",
   "longitude": -51.24429,
   "latitude": -30.07733
@@ -4642,7 +4642,7 @@
  {
   "id": "b78089fb",
   "nome": "Coffee House Ipanema",
-  "bairro": "Zona Sul",
+  "bairro": "Pedra Redonda",
   "endereco": "Av. Cel. Marcos, 2071",
   "longitude": -51.23842,
   "latitude": -30.13046
@@ -4650,7 +4650,7 @@
  {
   "id": "7e12fb7f",
   "nome": "Confeitaria Coelho",
-  "bairro": "Zona Sul",
+  "bairro": "Lomba do Pinheiro",
   "endereco": "Rua Coronel Jaime Rolemberg de Lima, 315",
   "longitude": -51.13544,
   "latitude": -30.09989
@@ -4658,7 +4658,7 @@
  {
   "id": "e412d4fd",
   "nome": "Croasonho",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "BarraShoppingSul",
   "longitude": -51.24611,
   "latitude": -30.08517
@@ -4666,7 +4666,7 @@
  {
   "id": "264813e9",
   "nome": "Delícias da Bardollandia",
-  "bairro": "Zona Sul",
+  "bairro": "Vila Nova",
   "endereco": "Estr. Costa Gama, 2933",
   "longitude": -51.17455,
   "latitude": -30.13613
@@ -4674,7 +4674,7 @@
  {
   "id": "e3e04cdb",
   "nome": "Doce Docê",
-  "bairro": "Zona Sul",
+  "bairro": "Teresópolis",
   "endereco": "Bourbon Shopping Teresópolis",
   "longitude": -51.20555,
   "latitude": -30.075
@@ -4682,7 +4682,7 @@
  {
   "id": "718810b9",
   "nome": "Emporio Vanilla",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "R. Armando Barbedo, 325, Lj. 6",
   "longitude": -51.25587,
   "latitude": -30.11236
@@ -4690,7 +4690,7 @@
  {
   "id": "b875f8ae",
   "nome": "Empório Origem",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "Avenida Copacabana, 205",
   "longitude": -51.25901,
   "latitude": -30.10565
@@ -4698,7 +4698,7 @@
  {
   "id": "25151624",
   "nome": "Espaço Bossa",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "Av. Copacabana, 731",
   "longitude": -51.25454,
   "latitude": -30.10437
@@ -4706,7 +4706,7 @@
  {
   "id": "681621ef",
   "nome": "Espaço Reiki Café",
-  "bairro": "Zona Sul",
+  "bairro": "Ipanema",
   "endereco": "R. Otelo Rosa, 624",
   "longitude": -51.22176,
   "latitude": -30.13795
@@ -4714,7 +4714,7 @@
  {
   "id": "d5bec36e",
   "nome": "Fome de Bolo",
-  "bairro": "Zona Sul",
+  "bairro": "Cavalhada",
   "endereco": "Avenida Otto Niemeyer, 2690",
   "longitude": -51.2327,
   "latitude": -30.10245
@@ -4722,7 +4722,7 @@
  {
   "id": "3ff5da22",
   "nome": "GM Café, Bar e Conveniência",
-  "bairro": "Zona Sul",
+  "bairro": "Ponta Grossa",
   "endereco": "Estrada Retiro da Ponta Grossa",
   "longitude": -51.21765,
   "latitude": -30.18419
@@ -4730,7 +4730,7 @@
  {
   "id": "746200bf",
   "nome": "Happy Café & Beer",
-  "bairro": "Zona Sul",
+  "bairro": "Vila Assunção",
   "endereco": "Avenida Guaíba, 4694",
   "longitude": -51.26359,
   "latitude": -30.10459
@@ -4738,7 +4738,7 @@
  {
   "id": "89e44105",
   "nome": "Havanna",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Av. Diário de Notícias, 300",
   "longitude": -51.24613,
   "latitude": -30.08632
@@ -4746,7 +4746,7 @@
  {
   "id": "73015852",
   "nome": "Jardim Secreto Cafe",
-  "bairro": "Zona Sul",
+  "bairro": "Guarujá",
   "endereco": "Avenida da Serraria, 1844",
   "longitude": -51.21985,
   "latitude": -30.15931
@@ -4754,7 +4754,7 @@
  {
   "id": "4baca815",
   "nome": "Lanches da Parada",
-  "bairro": "Zona Sul",
+  "bairro": "Belém Velho",
   "endereco": "Tenda Belém, Rua Doutor Vergara, 5484",
   "longitude": -51.17946,
   "latitude": -30.11451
@@ -4762,7 +4762,7 @@
  {
   "id": "7567cea8",
   "nome": "Le Petit Macarons",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Avenida Diário de Notícias, 300",
   "longitude": -51.2459,
   "latitude": -30.0856
@@ -4770,7 +4770,7 @@
  {
   "id": "befde791",
   "nome": "LE SAVEUR do Querência",
-  "bairro": "Zona Sul",
+  "bairro": "Belém Novo",
   "endereco": "Av. Juca Batista, n°9622",
   "longitude": -51.17812,
   "latitude": -30.19925
@@ -4778,7 +4778,7 @@
  {
   "id": "d7c3a227",
   "nome": "Mais1Café Wenceslau",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "Avenida Wenceslau Escobar, 2966",
   "longitude": -51.25443,
   "latitude": -30.11423
@@ -4786,7 +4786,7 @@
  {
   "id": "e133d741",
   "nome": "Matra Café Bistrô",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "Avenida Wenceslau Escobar, 2320",
   "longitude": -51.25318,
   "latitude": -30.10863
@@ -4794,7 +4794,7 @@
  {
   "id": "38f3b2d0",
   "nome": "Micro confeitaria e lancheria Degus't",
-  "bairro": "Zona Sul",
+  "bairro": "Agronomia",
   "endereco": "Rua Agrovet, 56",
   "longitude": -51.13031,
   "latitude": -30.07547
@@ -4802,7 +4802,7 @@
  {
   "id": "e2a2ccfc",
   "nome": "Mocca Café",
-  "bairro": "Zona Sul",
+  "bairro": "Cavalhada",
   "endereco": "Av. Eduardo Prado, 501 - Lj 1",
   "longitude": -51.22072,
   "latitude": -30.12448
@@ -4810,7 +4810,7 @@
  {
   "id": "108f3276",
   "nome": "Muaá Cafés e Presentes Especiais",
-  "bairro": "Zona Sul",
+  "bairro": "Restinga",
   "endereco": null,
   "longitude": -51.1389,
   "latitude": -30.14603
@@ -4818,7 +4818,7 @@
  {
   "id": "2691888e",
   "nome": "Nick lanches",
-  "bairro": "Zona Sul",
+  "bairro": "Restinga",
   "endereco": "Travessa 2 da Rua B, 67",
   "longitude": -51.12977,
   "latitude": -30.13878
@@ -4826,7 +4826,7 @@
  {
   "id": "5ae3ed86",
   "nome": "Nosso Bistrô & Café",
-  "bairro": "Zona Sul",
+  "bairro": "Hípica",
   "endereco": "Avenida Juca Batista, 4735",
   "longitude": -51.18734,
   "latitude": -30.16023
@@ -4834,7 +4834,7 @@
  {
   "id": "50811583",
   "nome": "Nosso Bistrô Café",
-  "bairro": "Zona Sul",
+  "bairro": "Teresópolis",
   "endereco": "Av. Teresópolis, 3181",
   "longitude": -51.21092,
   "latitude": -30.08111
@@ -4842,7 +4842,7 @@
  {
   "id": "f103c9fd",
   "nome": "Nosso Cafe",
-  "bairro": "Zona Sul",
+  "bairro": "Restinga",
   "endereco": null,
   "longitude": -51.12802,
   "latitude": -30.14396
@@ -4850,7 +4850,7 @@
  {
   "id": "7fb9be6b",
   "nome": "NutriSer Empório & Café",
-  "bairro": "Zona Sul",
+  "bairro": "Cavalhada",
   "endereco": "Rua Doutor Campos Velho, 1357",
   "longitude": -51.23245,
   "latitude": -30.09316
@@ -4858,7 +4858,7 @@
  {
   "id": "3529e8f8",
   "nome": "Petit Café e Tortaria",
-  "bairro": "Zona Sul",
+  "bairro": "Teresópolis",
   "endereco": "Avenida Teresópolis, 3181",
   "longitude": -51.21093,
   "latitude": -30.08118
@@ -4866,7 +4866,7 @@
  {
   "id": "24cd39db",
   "nome": "Positano",
-  "bairro": "Zona Sul",
+  "bairro": "Tristeza",
   "endereco": "R. Vicente Failace, 155",
   "longitude": -51.25731,
   "latitude": -30.10746
@@ -4874,7 +4874,7 @@
  {
   "id": "b0fae612",
   "nome": "Press Café",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Av. Diário de Notícias, 300",
   "longitude": -51.24593,
   "latitude": -30.08428
@@ -4882,7 +4882,7 @@
  {
   "id": "10daee28",
   "nome": "ProKafé",
-  "bairro": "Zona Sul",
+  "bairro": "Lageado",
   "endereco": "Av. Edgar Píres de Castro",
   "longitude": -51.11755,
   "latitude": -30.20315
@@ -4890,7 +4890,7 @@
  {
   "id": "7b374027",
   "nome": "Quiero Café",
-  "bairro": "Zona Sul",
+  "bairro": "Vila Assunção",
   "endereco": "Av. Wenceslau Escobar, 1467",
   "longitude": -51.25102,
   "latitude": -30.10232
@@ -4898,7 +4898,7 @@
  {
   "id": "c726a943",
   "nome": "Quiero Café",
-  "bairro": "Zona Sul",
+  "bairro": "Espírito Santo",
   "endereco": "Av. Juca Batista, 1345",
   "longitude": -51.21475,
   "latitude": -30.14457
@@ -4906,7 +4906,7 @@
  {
   "id": "cb515318",
   "nome": "Quiero Café",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Av. Diário de Notícias, 300",
   "longitude": -51.24583,
   "latitude": -30.08467
@@ -4914,7 +4914,7 @@
  {
   "id": "5764ceb4",
   "nome": "Quiero Café",
-  "bairro": "Zona Sul",
+  "bairro": "Cascata",
   "endereco": "Av. Edvaldo Pereira Paiva, 5497 - Cristal",
   "longitude": -51.17776,
   "latitude": -30.09649
@@ -4922,7 +4922,7 @@
  {
   "id": "504382e5",
   "nome": "Quiosque Do Kiko",
-  "bairro": "Zona Sul",
+  "bairro": "Lageado",
   "endereco": "Av. Edgar Píres de Castro, 8475",
   "longitude": -51.13299,
   "latitude": -30.19025
@@ -4930,7 +4930,7 @@
  {
   "id": "09a6f5f6",
   "nome": "Sabor de Café",
-  "bairro": "Zona Sul",
+  "bairro": "Ipanema",
   "endereco": "Av. Eduardo Prado, 1954",
   "longitude": -51.21894,
   "latitude": -30.13582
@@ -4938,7 +4938,7 @@
  {
   "id": "b81c5a6f",
   "nome": "Spazio Duo Café e Padaria",
-  "bairro": "Zona Sul",
+  "bairro": "Teresópolis",
   "endereco": "Av. Teresópolis, 2557",
   "longitude": -51.20827,
   "latitude": -30.07627
@@ -4946,7 +4946,7 @@
  {
   "id": "90eaf3e3",
   "nome": "Starbucks",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Avenida Dirio De Notcias 300",
   "longitude": -51.24584,
   "latitude": -30.08467
@@ -4954,7 +4954,7 @@
  {
   "id": "08aaa6ff",
   "nome": "The Coffee",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Av. Diário de Notícias, 300 - Lj 2112",
   "longitude": -51.24613,
   "latitude": -30.08487
@@ -4962,7 +4962,7 @@
  {
   "id": "6dffffc5",
   "nome": "The Coffee",
-  "bairro": "Zona Sul",
+  "bairro": "Cristal",
   "endereco": "Av. Padre Cacique, 2893",
   "longitude": -51.24813,
   "latitude": -30.08026
@@ -4970,7 +4970,7 @@
  {
   "id": "86b3489b",
   "nome": "Totta café",
-  "bairro": "Zona Sul",
+  "bairro": "Belém Novo",
   "endereco": "Av. Heitor Viêira, 526",
   "longitude": -51.18221,
   "latitude": -30.2109
@@ -4978,7 +4978,7 @@
  {
   "id": "6d95aa17",
   "nome": "Turquesa Confeitaria Artesanal",
-  "bairro": "Zona Sul",
+  "bairro": "Vila Assunção",
   "endereco": "Avenida Pereira Passos, 975",
   "longitude": -51.25503,
   "latitude": -30.10311
