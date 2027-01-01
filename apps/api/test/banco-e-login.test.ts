@@ -81,6 +81,8 @@ describe('login com Google', () => {
     const outra = await (await entrar()).json();
     await db.update(sessao).set({ expiraEm: new Date(0) });
     expect((await app.request('/v1/eu', com(outra.token))).status).toBe(401);
+    await entrar();
+    expect(await db.select().from(sessao)).toHaveLength(1); // a vencida foi apagada
   });
 });
 

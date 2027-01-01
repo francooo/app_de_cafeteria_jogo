@@ -9,6 +9,7 @@ import { Folha } from '../src/componentes/Folha';
 import { Icone, type NomeIcone } from '../src/componentes/Icone';
 import { MensagemErro } from '../src/componentes/MensagemErro';
 import { TelaInterna } from '../src/componentes/TelaInterna';
+import { BASE } from '../src/sessao/api';
 import { useSessao } from '../src/sessao/Sessao';
 import { cores, raios } from '../src/tema/tokens';
 
@@ -65,6 +66,8 @@ export default function Configuracoes() {
       <Grupo titulo="Conta">
         <Linha icone="pessoa" titulo="Editar perfil" aoTocar={() => router.push('/editar-perfil')} />
         <Linha icone="informacao" titulo="Sobre o jogo" texto="Créditos e fontes dos dados" aoTocar={() => setFolha('sobre')} />
+        <Linha icone="cadeado" titulo="Privacidade" texto="Quais dados o app usa" aoTocar={() => void Linking.openURL(`${BASE}/privacidade`).catch(() => {})} />
+        <Linha icone="certo" titulo="Termos de Uso" aoTocar={() => void Linking.openURL(`${BASE}/termos`).catch(() => {})} />
         <Linha icone="sair" titulo="Sair" texto={eu.email} aoTocar={() => void sair()} ultima />
       </Grupo>
       <View>

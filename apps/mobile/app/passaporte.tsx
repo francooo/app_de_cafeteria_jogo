@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useExplorar } from '../src/cafes/Explorar';
 import { contarBairros } from '../src/cafes/lista';
 import { useVisitas } from '../src/checkin/Visitas';
@@ -14,6 +14,7 @@ import { cores, raios } from '../src/tema/tokens';
 // Tela 46.
 export default function Passaporte() {
   const router = useRouter();
+  const letraGrande = useWindowDimensions().fontScale > 1.15;
   const { cafes, setBairro } = useExplorar();
   const { progresso } = useVisitas();
   const bairros = useMemo(() => passaporte(progresso, contarBairros(cafes)), [progresso, cafes]);
@@ -35,14 +36,14 @@ export default function Passaporte() {
             <Pressable
               key={b.nome} accessibilityRole="button" accessibilityLabel={`${b.nome}, ${foi ? `${conta} visitados` : `${conta}, por visitar`}. Ver no mapa`}
               onPress={() => { setBairro(b.nome); router.dismissTo('/mapa'); }}
-              style={({ pressed }) => [s.cartao, foi && s.visitado, pressed && s.tocado]}
+              style={({ pressed }) => [s.cartao, letraGrande && s.largo, foi && s.visitado, pressed && s.tocado]}
             >
               {flamula ? <Image source={flamula} style={[s.flamula, !foi && s.apagada]} contentFit="contain" /> : (
                 <View style={[s.selo, foi && s.seloVisitado]}><Pino tamanho={19} cor={foi ? cores.mostardaFunda : cores.madeira} /></View>
               )}
               <View style={s.textos}>
-                <Text style={s.nome} maxFontSizeMultiplier={1.2}>{b.nome}</Text>
-                <Text style={s.conta} maxFontSizeMultiplier={1.2}>{conta}</Text>
+                <Text style={s.nome}>{b.nome}</Text>
+                <Text style={s.conta}>{conta}</Text>
               </View>
             </Pressable>
           );
@@ -59,6 +60,7 @@ const s = StyleSheet.create({
   texto: { fontFamily: 'Nunito_700Bold', fontSize: 16, lineHeight: 19, color: cores.espresso },
   grade: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   cartao: { flexGrow: 1, flexBasis: '45%', maxWidth: '48.7%', minHeight: 66, borderRadius: 20, borderWidth: 3, borderColor: '#f8e6d2', backgroundColor: '#f8e6d2', padding: 5, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  largo: { flexBasis: '100%', maxWidth: '100%' },
   visitado: { borderColor: cores.mostarda, backgroundColor: '#fdf0d2' },
   tocado: { transform: [{ scale: 0.98 }] },
   flamula: { width: 35, height: 42 },

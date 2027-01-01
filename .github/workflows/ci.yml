@@ -22,6 +22,24 @@ jobs:
       - run: pnpm teste
       - name: O pacote do app compila
         run: pnpm --filter @bah/mobile exec expo export --platform android
+  simultaneos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_DB: bah_teste, POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Check-ins ao mesmo tempo num Postgres de verdade
+        env: { BANCO_DE_TESTE: 'postgresql://postgres@localhost:5432/bah_teste' }
+        run: pnpm --filter @bah/api exec vitest run test/checkin.test.ts
   vercel:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -28,7 +28,7 @@ const { handler } = JSON.parse(readFileSync('.vc-config.json', 'utf8'));
 console.log('entrada:', handler);
 const modulo = await import(pathToFileURL(handler).href);
 const app = modulo.default?.default ?? modulo.default;
-const casos = [['/v1/saude', 200], ['/v1/eu/progresso', 401], ['/v1/batalha', 401], ['/v1/nada', 404]];
+const casos = [['/v1/saude', 200], ['/v1/eu/progresso', 401], ['/v1/batalha', 401], ['/termos', 503], ['/v1/nada', 404]];
 for (const [caminho, esperado] of casos) {
   const { status } = await app.fetch(new Request('http://local' + caminho));
   console.log(caminho, status);
@@ -36,4 +36,4 @@ for (const [caminho, esperado] of casos) {
 }
 process.exit(0);
 JS
-env -u DATABASE_URL node provar.mjs
+env -u DATABASE_URL -u RESPONSAVEL_NOME -u RESPONSAVEL_EMAIL node provar.mjs

@@ -33,6 +33,8 @@ export default function TelaMapa() {
   const { desligada, posicao, ligar } = useLocalizacao(useCallback(() => router.push('/localizacao'), [router]));
   const { progresso, hoje, lider } = useVisitas();
   const [folha, setFolha] = useState(false);
+  /** Cresce com a letra do sistema: o crédito e os controles ficam sempre acima dele. */
+  const [cartao, setCartao] = useState(82);
 
   const marcas = useMemo(() => cafes.map((c) => ({
     ...paraMundo(c.longitude, c.latitude),
@@ -105,7 +107,7 @@ export default function TelaMapa() {
           : null} />
       </View>
 
-      <View style={[s.controles, { bottom: barra + 142 }]} pointerEvents="box-none">
+      <View style={[s.controles, { bottom: barra + cartao + 54 }]} pointerEvents="box-none">
         <BotaoRedondo icone="centralizar" rotulo="Centralizar" aoTocar={centralizar} estilo={s.sombraForte} />
         <View style={[s.zoom, s.sombraForte]}>
           <BotaoRedondo icone="mais" rotulo="Aproximar" aoTocar={() => camera.zoomPor(1.6)} />
@@ -114,9 +116,9 @@ export default function TelaMapa() {
         </View>
       </View>
       {/* Crédito obrigatório pela licença dos dados. */}
-      <Text style={[s.credito, { bottom: barra + 106 }]} maxFontSizeMultiplier={1.2}>© OpenStreetMap · Overture Maps</Text>
+      <Text style={[s.credito, { bottom: barra + cartao + 18 }]} maxFontSizeMultiplier={1.2}>© OpenStreetMap · Overture Maps</Text>
 
-      <CartaoMissaoMapa estilo={{ bottom: barra + 8 }} aoTocar={() => router.navigate('/missoes')} />
+      <CartaoMissaoMapa estilo={{ bottom: barra + 8 }} aoMedir={setCartao} aoTocar={() => router.navigate('/missoes')} />
 
       <FolhaBairros aberta={folha} aoFechar={() => setFolha(false)} aoEscolher={(b) => { setBairro(b); setFolha(false); }} />
     </View>

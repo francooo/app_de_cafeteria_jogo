@@ -2,12 +2,13 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BotaoContornado } from '../src/componentes/BotaoContornado';
+import { BotaoTexto } from '../src/componentes/BotaoTexto';
 import { Icone, LogoGoogle } from '../src/componentes/Icone';
 import { MensagemErro } from '../src/componentes/MensagemErro';
-import { ErroApi } from '../src/sessao/api';
+import { BASE, ErroApi } from '../src/sessao/api';
 import { googleDisponivel } from '../src/sessao/google';
 import { useSessao } from '../src/sessao/Sessao';
 import { cores } from '../src/tema/tokens';
@@ -70,6 +71,11 @@ export default function Entrar() {
         ) : (
           <Text style={s.frase}>O login no iPhone ainda não está disponível.</Text>
         )}
+        <Text style={s.aceite}>Ao continuar, você aceita os Termos de Uso e a Política de Privacidade.</Text>
+        <View style={s.textos}>
+          <BotaoTexto texto="Termos" aoTocar={() => void Linking.openURL(`${BASE}/termos`).catch(() => {})} />
+          <BotaoTexto texto="Privacidade" aoTocar={() => void Linking.openURL(`${BASE}/privacidade`).catch(() => {})} />
+        </View>
       </ScrollView>
     </View>
   );
@@ -88,5 +94,7 @@ const s = StyleSheet.create({
   orla: { height: 190, marginHorizontal: -16, overflow: 'hidden' },
   orlaImagem: { position: 'absolute', right: 0, top: -40, width: '100%', minWidth: 470, height: 265 },
   orlaPe: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 23 },
+  aceite: { fontFamily: 'Nunito_600SemiBold', fontSize: 15, lineHeight: 21, color: cores.espresso, textAlign: 'center', marginTop: 4 },
+  textos: { flexDirection: 'row', justifyContent: 'center', gap: 28, marginTop: -8 },
   frase: { fontFamily: 'Nunito_600SemiBold', fontSize: 17, lineHeight: 24, color: cores.espresso },
 });
