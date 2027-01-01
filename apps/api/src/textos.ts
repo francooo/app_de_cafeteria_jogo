@@ -8,7 +8,9 @@ export function lerResponsavel(env: Record<string, string | undefined> = process
 }
 
 /** Mude a data sempre que mudar o texto. */
-const VERSAO = '31 de dezembro de 2026';
+const VERSAO = '1º de janeiro de 2027';
+/** A tela de entrar do app repete esta idade. */
+const IDADE_MINIMA = 16;
 const SINAIS: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const limpo = (t: string) => t.replace(/[&<>"']/g, (c) => SINAIS[c]!);
 
@@ -52,6 +54,8 @@ function privacidade(r: Responsavel) {
 <p>O servidor e o banco ficam em São Paulo. Essas empresas atuam em outros países e podem tratar dados técnicos fora do Brasil.</p>
 <h2>Por quanto tempo</h2>
 <p>Enquanto a conta existir. Ao excluir a conta, seus dados saem do banco na hora. Ficam só o total de pontos de cada bairro e os avisos sobre cafés, sem ligação com você. Cópias de segurança e registros técnicos dos serviços acima podem durar mais, por tempo limitado.</p>
+<h2>Idade</h2>
+<p>O app é para quem tem ${IDADE_MINIMA} anos ou mais. Se soubermos que uma conta é de alguém mais novo, vamos excluí-la com os dados dela. Para avisar, escreva para <a href="mailto:${mail}">${mail}</a>.</p>
 <h2>Seus direitos</h2>
 <p>Pela LGPD (Lei 13.709/2018), você pode pedir acesso, correção, cópia e exclusão dos dados, entre outros direitos.</p>
 <ul>
@@ -71,6 +75,8 @@ function termos(r: Responsavel) {
 <p>Ao entrar no app, você aceita estes termos. Quem oferece o app é ${nome}, contato <a href="mailto:${mail}">${mail}</a>.</p>
 <h2>O que é</h2>
 <p>Um jogo gratuito para explorar as cafeterias de Porto Alegre. XP, emblemas e pontos de bairro só valem dentro do jogo: não têm valor em dinheiro nem dão direito a prêmio.</p>
+<h2>Quem pode jogar</h2>
+<p>Você precisa ter ${IDADE_MINIMA} anos ou mais. Se tiver menos de 18, leia estes termos com a pessoa responsável por você e jogue com a autorização dela.</p>
 <h2>Sobre os cafés</h2>
 <p>O jogo não tem vínculo com as cafeterias listadas. A lista vem de dados abertos e pode ter erros ou locais fechados. Confira antes de ir. Você pode avisar de um problema na página de cada café.</p>
 <h2>Jogo limpo</h2>
