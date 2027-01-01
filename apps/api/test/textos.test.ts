@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { criarTextos, lerResponsavel } from '../src/textos.js';
 
@@ -17,5 +18,10 @@ test('com responsável, mostram nome e contato, sem deixar passar HTML', async (
     const t = await r.text();
     expect(t).toContain('A &lt;b&gt;&amp; Cia');
     expect(t).toContain('mailto:oi@exemplo.com');
+    expect(t).toContain('16 anos ou mais');
   }
+});
+
+test('a tela de entrar pede a mesma idade dos termos', () => {
+  expect(readFileSync(new URL('../../mobile/app/entrar.tsx', import.meta.url), 'utf8')).toContain('16 anos ou mais');
 });

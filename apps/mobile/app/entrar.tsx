@@ -71,7 +71,7 @@ export default function Entrar() {
         ) : (
           <Text style={s.frase}>O login no iPhone ainda não está disponível.</Text>
         )}
-        <Text style={s.aceite}>Ao continuar, você aceita os Termos de Uso e a Política de Privacidade.</Text>
+        <Text style={s.aceite}>Ao continuar, você confirma que tem 16 anos ou mais e aceita os Termos de Uso e a Política de Privacidade.</Text>
         <View style={s.textos}>
           <BotaoTexto texto="Termos" aoTocar={() => void Linking.openURL(`${BASE}/termos`).catch(() => {})} />
           <BotaoTexto texto="Privacidade" aoTocar={() => void Linking.openURL(`${BASE}/privacidade`).catch(() => {})} />
