@@ -127,6 +127,81 @@ export const problemaCafe = pgTable('problema_cafe', {
   criadoEm: criadoEm(),
 });
 
+/** Comunidade. Apagar a conta leva junto publicações, comentários, reações, denúncias e bloqueios. */
+export const publicacao = pgTable('publicacao', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  pessoaId: daPessoa(),
+  /** Sorteada pelo app: reenviar não publica de novo. */
+  chaveIdempotencia: uuid('chave_idempotencia').notNull(),
+  texto: text('texto').notNull(),
+  cafeId: text('cafe_id').references(() => cafe.id),
+  /** Nome de uma das ilustrações do app. A API confere a lista. */
+  ilustracao: text('ilustracao'),
+  /** Preenchido quando as denúncias chegam ao limite. Continua visível para quem publicou. */
+  escondidaEm: instante('escondida_em'),
+  criadoEm: criadoEm(),
+}, (t) => [
+  unique('publicacao_idempotencia').on(t.pessoaId, t.chaveIdempotencia),
+  index('publicacao_feed').on(t.criadoEm, t.id),
+  index('publicacao_cafe').on(t.cafeId, t.criadoEm),
+  check('publicacao_texto', sql`char_length(${t.texto}) <= 180 and btrim(${t.texto}) <> ''`),
+]);
+
+const daPublicacao = () => uuid('publicacao_id').notNull().references(() => publicacao.id, { onDelete: 'cascade' });
+
+export const comentario = pgTable('comentario', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  publicacaoId: daPublicacao(),
+  pessoaId: daPessoa(),
+  chaveIdempotencia: uuid('chave_idempotencia').notNull(),
+  texto: text('texto').notNull(),
+  escondidoEm: instante('escondido_em'),
+  criadoEm: criadoEm(),
+}, (t) => [
+  unique('comentario_idempotencia').on(t.pessoaId, t.chaveIdempotencia),
+  index('comentario_publicacao').on(t.publicacaoId, t.criadoEm),
+  check('comentario_texto', sql`char_length(${t.texto}) <= 140 and btrim(${t.texto}) <> ''`),
+]);
+
+export const reacao = pgTable('reacao', {
+  publicacaoId: daPublicacao(),
+  pessoaId: daPessoa(),
+  criadoEm: criadoEm(),
+}, (t) => [primaryKey({ columns: [t.publicacaoId, t.pessoaId] }), index('reacao_pessoa').on(t.pessoaId)]);
+
+/** Aponta para uma publicação, um comentário ou uma pessoa: só um dos três. */
+export const denuncia = pgTable('denuncia', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  /** Quem denunciou. Nunca aparece para ninguém no app. */
+  pessoaId: daPessoa(),
+  publicacaoId: uuid('publicacao_id').references(() => publicacao.id, { onDelete: 'cascade' }),
+  comentarioId: uuid('comentario_id').references(() => comentario.id, { onDelete: 'cascade' }),
+  denunciadaId: uuid('denunciada_id').references(() => pessoa.id, { onDelete: 'cascade' }),
+  motivo: text('motivo', { enum: ['ofensa', 'golpe', 'falsa', 'outro'] }).notNull(),
+  criadoEm: criadoEm(),
+}, (t) => [
+  // Cada pessoa conta uma vez por conteúdo.
+  unique('denuncia_publicacao').on(t.publicacaoId, t.pessoaId),
+  unique('denuncia_comentario').on(t.comentarioId, t.pessoaId),
+  unique('denuncia_denunciada').on(t.denunciadaId, t.pessoaId),
+  index('denuncia_pessoa').on(t.pessoaId),
+  check('denuncia_um_alvo', sql`num_nonnulls(${t.publicacaoId}, ${t.comentarioId}, ${t.denunciadaId}) = 1`),
+  check('denuncia_outra_pessoa', sql`${t.denunciadaId} <> ${t.pessoaId}`),
+  check('denuncia_motivo', sql`${t.motivo} in ('ofensa', 'golpe', 'falsa', 'outro')`),
+]);
+
+/** Uma linha basta para as duas pessoas deixarem de se ver. */
+export const bloqueio = pgTable('bloqueio', {
+  /** Quem bloqueou, e só quem pode desfazer. */
+  pessoaId: daPessoa(),
+  bloqueadaId: uuid('bloqueada_id').notNull().references(() => pessoa.id, { onDelete: 'cascade' }),
+  criadoEm: criadoEm(),
+}, (t) => [
+  primaryKey({ columns: [t.pessoaId, t.bloqueadaId] }),
+  index('bloqueio_bloqueada').on(t.bloqueadaId),
+  check('bloqueio_outra_pessoa', sql`${t.bloqueadaId} <> ${t.pessoaId}`),
+]);
+
 /** Erros do app e da API, sem quem é a pessoa. Apagados depois de 90 dias. */
 export const falha = pgTable('falha', {
   /** Impressão do erro: iguais na mesma versão somam em `vezes`. */
