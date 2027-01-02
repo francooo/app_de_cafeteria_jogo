@@ -61,6 +61,13 @@ jobs:
           fi
       - uses: actions/upload-artifact@v7
         with: { name: bah-cafe-apk, path: bah-cafe.apk, retention-days: 14 }
+      # Traduz as pilhas da tabela de falhas para o nosso código.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mapa-do-codigo
+          path: apps/mobile/android/app/build/generated/sourcemaps/react/release/index.android.bundle.map
+          if-no-files-found: warn
+          retention-days: 90
       - name: Publicar para baixar no celular
         env:
           GH_TOKEN: ${{ github.token }}

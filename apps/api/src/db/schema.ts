@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
-  boolean, check, date, doublePrecision, index, integer, jsonb, pgTable, primaryKey, text, timestamp, unique, uuid,
+  boolean, check, date, doublePrecision, index, integer, jsonb, pgTable, pgView, primaryKey, text, timestamp, unique, uuid,
 } from 'drizzle-orm/pg-core';
 
 const instante = (nome: string) => timestamp(nome, { withTimezone: true });
@@ -126,3 +126,26 @@ export const problemaCafe = pgTable('problema_cafe', {
   resolvidoEm: instante('resolvido_em'),
   criadoEm: criadoEm(),
 });
+
+/** Erros do app e da API, sem quem é a pessoa. Apagados depois de 90 dias. */
+export const falha = pgTable('falha', {
+  /** Impressão do erro: iguais na mesma versão somam em `vezes`. */
+  id: text('id').primaryKey(),
+  origem: text('origem', { enum: ['app', 'api'] }).notNull(),
+  versao: text('versao').notNull(),
+  /** De onde veio a última vez. */
+  sistema: text('sistema').notNull(),
+  tela: text('tela').notNull(),
+  mensagem: text('mensagem').notNull(),
+  pilha: text('pilha').notNull(),
+  vezes: integer('vezes').notNull().default(1),
+  primeiraEm: instante('primeira_em').notNull(),
+  ultimaEm: instante('ultima_em').notNull(),
+}, (t) => [index('falha_ultima').on(t.ultimaEm)]);
+
+/** Para abrir no painel do Neon: os últimos 30 dias, com o mais recente em cima. */
+export const falhasRecentes = pgView('falhas_recentes', {
+  ultimaVez: text('ultima_vez'), vezes: integer('vezes'), origem: text('origem'), versao: text('versao'),
+  sistema: text('sistema'), tela: text('tela'), mensagem: text('mensagem'), pilha: text('pilha'),
+}).as(sql`select to_char(ultima_em at time zone 'America/Sao_Paulo', 'DD/MM/YYYY HH24:MI') as ultima_vez, vezes, origem, versao, sistema, tela, mensagem, pilha
+  from falha where ultima_em > now() - interval '30 days' order by ultima_em desc`);
