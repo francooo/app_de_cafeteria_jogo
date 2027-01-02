@@ -5,18 +5,26 @@ import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
 import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
 import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Modal } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProvedorExplorar } from '../src/cafes/Explorar';
 import { ProvedorVisitas } from '../src/checkin/Visitas';
+import { marcarTela, vigiarFalhas } from '../src/falhas/registrar';
+import { Bloqueio } from '../src/sessao/Bloqueio';
 import { ProvedorSessao, useSessao } from '../src/sessao/Sessao';
+import { ProvedorTranca, useTranca } from '../src/sessao/Tranca';
 import { cores } from '../src/tema/tokens';
 
 void SplashScreen.preventAutoHideAsync();
+vigiarFalhas();
+
+/** O Expo Router mostra esta tela no lugar da que quebrou. */
+export { TelaFalha as ErrorBoundary } from '../src/falhas/TelaFalha';
 
 export default function Layout() {
   const [prontas, erro] = useFonts({
@@ -34,9 +42,11 @@ export default function Layout() {
         <StatusBar style="dark" />
         <ProvedorSessao>
           {/* Se as letras falharem, o app abre com a letra do sistema em vez de travar. */}
-          <ProvedorVisitas>
-            <Telas letrasProntas={prontas || erro !== null} />
-          </ProvedorVisitas>
+          <ProvedorTranca>
+            <ProvedorVisitas>
+              <Telas letrasProntas={prontas || erro !== null} />
+            </ProvedorVisitas>
+          </ProvedorTranca>
         </ProvedorSessao>
       </SafeAreaProvider>
     </GestureHandlerRootView>
@@ -45,11 +55,16 @@ export default function Layout() {
 
 function Telas({ letrasProntas }: { letrasProntas: boolean }) {
   const { carregando, eu } = useSessao();
-  const pode = letrasProntas && !carregando;
+  const { pronta, trancado } = useTranca();
+  const pode = letrasProntas && !carregando && pronta;
+  // O molde da rota, como cafe/[id]: o registro de falhas não leva qual café era.
+  // Durante o desenho, e não num efeito: a tela que quebra ao abrir não chega aos efeitos.
+  marcarTela(useSegments().join('/'));
   useEffect(() => {
     if (pode) void SplashScreen.hideAsync();
   }, [pode]);
   if (!pode) return null;
+  if (trancado === 'inicio') return <Bloqueio />;
 
   return (
     <ProvedorExplorar pessoa={eu?.id ?? null}>
@@ -77,6 +92,10 @@ function Telas({ letrasProntas }: { letrasProntas: boolean }) {
           <Stack.Screen name="excluir-conta" />
         </Stack.Protected>
       </Stack>
+      {/* Por cima de tudo, sem desmontar: um check-in no meio continua de onde estava. */}
+      <Modal visible={trancado === 'volta'} animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={() => {}}>
+        <SafeAreaProvider><Bloqueio /></SafeAreaProvider>
+      </Modal>
     </ProvedorExplorar>
   );
 }

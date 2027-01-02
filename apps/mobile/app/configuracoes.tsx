@@ -11,6 +11,7 @@ import { MensagemErro } from '../src/componentes/MensagemErro';
 import { TelaInterna } from '../src/componentes/TelaInterna';
 import { BASE } from '../src/sessao/api';
 import { useSessao } from '../src/sessao/Sessao';
+import { biometriaDisponivel, useTranca } from '../src/sessao/Tranca';
 import { cores, raios } from '../src/tema/tokens';
 
 const FALHOU = 'Não deu para salvar agora. Confira a internet e tente de novo.';
@@ -20,6 +21,8 @@ export default function Configuracoes() {
   const router = useRouter();
   const { eu, mudar, sair } = useSessao();
   const { apagarProgresso } = useVisitas();
+  const { ligada, ligar, desligar } = useTranca();
+  const [temBiometria, setTemBiometria] = useState(false);
   const [localizacao, setLocalizacao] = useState(false);
   const [folha, setFolha] = useState<'apagar' | 'sobre' | null>(null);
   const [ocupado, setOcupado] = useState(false);
@@ -27,7 +30,10 @@ export default function Configuracoes() {
 
   // A permissão é do sistema: a tela só mostra como ela está.
   useFocusEffect(useCallback(() => {
-    const ler = () => void Location.getForegroundPermissionsAsync().then((p) => setLocalizacao(p.granted)).catch(() => {});
+    const ler = () => {
+      void Location.getForegroundPermissionsAsync().then((p) => setLocalizacao(p.granted)).catch(() => {});
+      void biometriaDisponivel().then(setTemBiometria).catch(() => {});
+    };
     ler();
     const app = AppState.addEventListener('change', (e) => { if (e === 'active') ler(); });
     return () => app.remove();
@@ -38,6 +44,15 @@ export default function Configuracoes() {
     setErro(null);
     void mudar(dados).catch(() => setErro(FALHOU));
   };
+  async function trocarBiometria() {
+    setErro(null);
+    try {
+      if (ligada) await desligar();
+      else if ((await ligar()) !== 'ok') setErro('A biometria não foi confirmada. Nada mudou.');
+    } catch {
+      setErro('Não deu para mudar a biometria. Tente de novo.');
+    }
+  }
   async function apagar() {
     setOcupado(true);
     setErro(null);
@@ -63,6 +78,11 @@ export default function Configuracoes() {
       <Grupo titulo="Permissões">
         <Linha icone="centralizar" titulo="Localização" texto="Só com o app aberto. Muda nos ajustes do aparelho" chave={localizacao} aoTocar={() => void Linking.openSettings().catch(() => {})} ultima />
       </Grupo>
+      {(temBiometria || ligada) && (
+        <Grupo titulo="Segurança">
+          <Linha icone="digital" titulo="Entrar com biometria" texto="Pede a digital, o rosto ou a senha do celular ao abrir" chave={ligada} aoTocar={() => void trocarBiometria()} ultima />
+        </Grupo>
+      )}
       <Grupo titulo="Conta">
         <Linha icone="pessoa" titulo="Editar perfil" aoTocar={() => router.push('/editar-perfil')} />
         <Linha icone="informacao" titulo="Sobre o jogo" texto="Créditos e fontes dos dados" aoTocar={() => setFolha('sobre')} />

@@ -6,3 +6,4 @@ export * from './emblemas.ts';
 export * from './missoes.ts';
 export * from './nivel.ts';
 export * from './tipos.ts';
+export * from './falhas.ts';

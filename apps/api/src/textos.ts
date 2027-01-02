@@ -37,8 +37,11 @@ function privacidade(r: Responsavel) {
 <li><b>Perfil:</b> nome no jogo, avatar, time e preferências de avisos.</li>
 <li><b>Jogo:</b> cafés visitados com dia e hora, precisão do GPS na visita, XP, missões e emblemas.</li>
 <li><b>Sessão:</b> um código que mantém você conectado por até 90 dias.</li>
+<li><b>Registro de falhas:</b> se o app falhar, recebemos a tela, a versão do app e do sistema e a descrição técnica do erro. Não vai junto quem você é nem onde está. Apagamos depois de 90 dias.</li>
 <li><b>Avisos sobre cafés:</b> os problemas que você informa sobre um café da lista.</li>
 </ul>
+<h2>Biometria</h2>
+<p>Entrar com biometria é opcional. Quem confere a digital ou o rosto é o seu celular: o app só recebe a resposta, sim ou não, e não guarda nem envia sua biometria.</p>
 <h2>Localização</h2>
 <p>O app só usa a localização com ele aberto e se você permitir. No aparelho, ela mostra os cafés perto de você. No check-in, a posição é enviada para conferir a distância até o café, e o servidor não a guarda. Se você estiver sem internet, a visita espera no aparelho até ser enviada.</p>
 <p>A lista de visitas mostra em quais cafés você esteve e quando. Só você a vê no app.</p>

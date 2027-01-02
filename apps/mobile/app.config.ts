@@ -4,7 +4,7 @@ const config: ExpoConfig = {
   name: 'Bah, Café!',
   slug: 'bah-cafe',
   scheme: 'bahcafe',
-  version: '1.0.0',
+  version: '1.1.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/marca/icone.png',
@@ -25,6 +25,7 @@ const config: ExpoConfig = {
     'expo-font',
     // O token de sessão não vai para o backup do Google: a chave que o abre não sai do aparelho.
     ['expo-secure-store', { configureAndroidBackup: true }],
+    ['expo-local-authentication', { faceIDPermission: 'Use o rosto para entrar no Bah, Café!' }],
     ['expo-location', {
       locationWhenInUsePermission: 'O Bah, Café! mostra os cafés à sua volta e confirma a visita na hora do check-in.',
       locationAlwaysAndWhenInUsePermission: false,
