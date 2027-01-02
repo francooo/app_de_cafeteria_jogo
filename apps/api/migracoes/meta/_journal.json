@@ -15,6 +15,13 @@
       "when": 1798853196945,
       "tag": "0001_falhas",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798896665561,
+      "tag": "0002_comunidade",
+      "breakpoints": true
     }
   ]
 }
